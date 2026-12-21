@@ -34,7 +34,7 @@ If you enjoy the map, please support the people who made the poster and **[buy t
 - Pubs and bars: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 - Boundaries and postcodes: Office for National Statistics, Open Government Licence. Contains OS data © Crown copyright and database right.
 - Extra venue addresses: food hygiene ratings, CAMRA and venue listings.
-- Map library: [Leaflet](https://leafletjs.com), BSD 2-Clause licence (see `LEAFLET-LICENSE.txt`).
+- Map library: [Leaflet](https://leafletjs.com), BSD 2-Clause licence (licence text in `third-party-notices.txt`).
 - Fonts: Lilita One and Nunito, SIL Open Font Licence.
 
 ## Get in touch
