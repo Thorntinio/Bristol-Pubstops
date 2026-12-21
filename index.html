@@ -5,13 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bristol Pubstops</title>
 <meta name="claude:search" content="A cartoon-styled personal pub-crawl tracker for Bristol, with a sky-blue background, cream cloud cards and chunky outlined lettering. It shows a map of every pub with switchable boundary lines including the Pubstops of Bristol tube-style poster, big counts, and a beer-glass progress bar of pubs visited. Details sit in small info pop-ups.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Lilita One";font-style:normal;font-weight:400;font-display:swap;src:url(lilita-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-style:normal;font-weight:400;font-display:swap;src:url(nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-style:normal;font-weight:600;font-display:swap;src:url(nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-style:normal;font-weight:700;font-display:swap;src:url(nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-style:normal;font-weight:800;font-display:swap;src:url(nunito-latin-800-normal.woff2) format("woff2")}
+</style>
 <meta name="description" content="Unofficial fan map of every pub and bar in Bristol, and the Pubstops of Bristol poster stops Jack has been to.">
 <meta property="og:title" content="Bristol Pubstops">
 <meta property="og:description" content="Every pub and bar in Bristol, and how many Pubstops Jack has been to.">
-<meta property="og:image" content="logo.jpg">
-<link rel="icon" href="logo.jpg">
+<meta property="og:url" content="https://thorntinio.github.io/Bristol-Pubstops/">
+<meta property="og:image" content="https://thorntinio.github.io/Bristol-Pubstops/logo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="pint-icon.png">
+<link rel="apple-touch-icon" href="pint-icon.png">
 <link rel="stylesheet" href="leaflet.css">
 <style>
 :root{color-scheme:light;--sky:#69cde9;--card:#fff6e2;--cloud:#fff3d9;--ink:#16222b;--muted:#4f5d66;--line:#14181c;--land:#fff6e2;--sea:#a6e2f3;--park:#d3e8b4;--mway:#6f8fc4;--coast:#14181c;--out:#a69e88;--dist:#c7b68a;--track:#fffdf6;--beer:#eb7c16;--beer2:#f6a640;--foam:#fffaf0;
