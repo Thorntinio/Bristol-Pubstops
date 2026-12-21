@@ -1,0 +1,132 @@
+{
+"updated": "2026-12-21",
+"list": "Bristol Pubstops - Yet to Post",
+"places": [
+{
+"n": "The Rising Sun Windmill Hill",
+"id": "0x48718e82073a0163:0xc6843ec1beccbb75",
+"lat": 51.43871,
+"lon": -2.59416
+},
+{
+"n": "Seven Stars",
+"id": "0x48718e797f4e4373:0x51fe2a15c7b9003",
+"lat": 51.45227,
+"lon": -2.58973
+},
+{
+"n": "Masonic at Bristol",
+"id": "0x48718c2d8ebc1a93:0x793852254290bba6",
+"lat": 51.44052,
+"lon": -2.60632
+},
+{
+"n": "The Old Globe",
+"id": "0x48718c2baa37f559:0x5077ef1ad9725242",
+"lat": 51.44151,
+"lon": -2.59792
+},
+{
+"n": "Ashton",
+"id": "0x48718c4c4cd01fad:0xed7ff1a93ee730ff",
+"lat": 51.44009,
+"lon": -2.62829
+},
+{
+"n": "The Famous Royal Navy Volunteer",
+"id": "0x48718e788e56b41f:0x86dcd201a5ea99b8",
+"lat": 51.4517,
+"lon": -2.5945
+},
+{
+"n": "Highbury Vaults",
+"id": "0x48718dde9d98cc11:0xcf3aee7ec69d3c98",
+"lat": 51.4617,
+"lon": -2.6025
+},
+{
+"n": "Shakespeare Tavern",
+"id": "0x48718dd675aecfd5:0x3aee2d7f05df9e92",
+"lat": 51.44967,
+"lon": -2.59706
+},
+{
+"n": "Terrace at 43",
+"id": "0x48718d868f81f069:0x34324b024e6c8d53",
+"lat": 51.48081,
+"lon": -2.63893
+},
+{
+"n": "The Brunel",
+"id": "0x48718db80b660767:0x4c4bdad93dc8aec4",
+"lat": 51.45547,
+"lon": -2.62086
+},
+{
+"n": "The Jukebox",
+"id": "0x48718d0075912d0b:0xbdc7f26aed788963",
+"lat": 51.44475,
+"lon": -2.64426
+},
+{
+"n": "OMG Bristol Bar",
+"id": "0x48718d4e4df0974b:0x2e4cbac8b5379992",
+"lat": 51.47184,
+"lon": -2.68726
+},
+{
+"n": "Tobacco Factory",
+"id": "0x48718c349b9cbac3:0x928e48763525834b",
+"lat": 51.44212,
+"lon": -2.61354
+},
+{
+"n": "The Mall",
+"id": "0x0:0x416f26b866b8cd6b",
+"lat": null,
+"lon": null
+},
+{
+"n": "The Quadrant",
+"id": "0x48718dc7e53fc20f:0x5d204a43c1c42344",
+"lat": 51.45485,
+"lon": -2.6196
+},
+{
+"n": "The Bristol Fringe",
+"id": "0x48718db80175800f:0xcf674fda1b95e0d4",
+"lat": 51.45442,
+"lon": -2.62072
+},
+{
+"n": "The Albion",
+"id": "0x48718dc7c3b2beef:0xb648bef07885b935",
+"lat": 51.45517,
+"lon": -2.61875
+},
+{
+"n": "The Lion",
+"id": "0x48718dceb867f4db:0x286bd1e999087a79",
+"lat": 51.45041,
+"lon": -2.61295
+},
+{
+"n": "The W.G. Grace - JD Wetherspoon",
+"id": "0x48718ddd330517cd:0x356d5019d7629051",
+"lat": 51.46326,
+"lon": -2.60876
+},
+{
+"n": "The Robert Fitzharding - JD Wetherspoon",
+"id": "0x48718c2c7b92ace1:0x7533d4e148e11af",
+"lat": 51.44119,
+"lon": -2.60116
+},
+{
+"n": "The Lanes",
+"id": "0x48718e770a0919b1:0xb47ee7f35f7d627f",
+"lat": 51.45647,
+"lon": -2.59284
+}
+]
+}

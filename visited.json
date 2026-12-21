@@ -1,0 +1,606 @@
+{
+"updated": "2026-12-19",
+"list": "Bristol Pubstops - Complete",
+"places": [
+{
+"n": "The Rising Sun Windmill Hill",
+"id": "0x48718e82073a0163:0xc6843ec1beccbb75",
+"lat": 51.43871,
+"lon": -2.59416
+},
+{
+"n": "Seven Stars",
+"id": "0x48718e797f4e4373:0x51fe2a15c7b9003",
+"lat": 51.45227,
+"lon": -2.58973
+},
+{
+"n": "The Old Globe",
+"id": "0x48718c2baa37f559:0x5077ef1ad9725242",
+"lat": 51.44151,
+"lon": -2.59792
+},
+{
+"n": "Ashton",
+"id": "0x48718c4c4cd01fad:0xed7ff1a93ee730ff",
+"lat": 51.44009,
+"lon": -2.62829
+},
+{
+"n": "The Famous Royal Navy Volunteer",
+"id": "0x48718e788e56b41f:0x86dcd201a5ea99b8",
+"lat": 51.4517,
+"lon": -2.5945
+},
+{
+"n": "Highbury Vaults",
+"id": "0x48718dde9d98cc11:0xcf3aee7ec69d3c98",
+"lat": 51.4617,
+"lon": -2.6025
+},
+{
+"n": "Shakespeare Tavern",
+"id": "0x48718dd675aecfd5:0x3aee2d7f05df9e92",
+"lat": 51.44967,
+"lon": -2.59706
+},
+{
+"n": "Terrace at 43",
+"id": "0x48718d868f81f069:0x34324b024e6c8d53",
+"lat": 51.48081,
+"lon": -2.63893
+},
+{
+"n": "The Brunel",
+"id": "0x48718db80b660767:0x4c4bdad93dc8aec4",
+"lat": 51.45547,
+"lon": -2.62086
+},
+{
+"n": "The Jukebox",
+"id": "0x48718d0075912d0b:0xbdc7f26aed788963",
+"lat": 51.44475,
+"lon": -2.64426
+},
+{
+"n": "OMG Bristol Bar",
+"id": "0x48718d4e4df0974b:0x2e4cbac8b5379992",
+"lat": 51.47184,
+"lon": -2.68726
+},
+{
+"n": "Tobacco Factory",
+"id": "0x48718c349b9cbac3:0x928e48763525834b",
+"lat": 51.44212,
+"lon": -2.61354
+},
+{
+"n": "The Mall",
+"id": "0x0:0x416f26b866b8cd6b",
+"lat": null,
+"lon": null
+},
+{
+"n": "The Quadrant",
+"id": "0x48718dc7e53fc20f:0x5d204a43c1c42344",
+"lat": 51.45485,
+"lon": -2.6196
+},
+{
+"n": "The Bristol Fringe",
+"id": "0x48718db80175800f:0xcf674fda1b95e0d4",
+"lat": 51.45442,
+"lon": -2.62072
+},
+{
+"n": "The Albion",
+"id": "0x48718dc7c3b2beef:0xb648bef07885b935",
+"lat": 51.45517,
+"lon": -2.61875
+},
+{
+"n": "The Lion",
+"id": "0x48718dceb867f4db:0x286bd1e999087a79",
+"lat": 51.45041,
+"lon": -2.61295
+},
+{
+"n": "The W.G. Grace - JD Wetherspoon",
+"id": "0x48718ddd330517cd:0x356d5019d7629051",
+"lat": 51.46326,
+"lon": -2.60876
+},
+{
+"n": "The Robert Fitzharding - JD Wetherspoon",
+"id": "0x48718c2c7b92ace1:0x7533d4e148e11af",
+"lat": 51.44119,
+"lon": -2.60116
+},
+{
+"n": "The Lanes",
+"id": "0x48718e770a0919b1:0xb47ee7f35f7d627f",
+"lat": 51.45647,
+"lon": -2.59284
+},
+{
+"n": "On Point Brew Co",
+"id": "0x48718d17c8df5a4f:0x9bcdb6c20e1cb451",
+"lat": 51.45531,
+"lon": -2.66866
+},
+{
+"n": "The Lansdown",
+"id": "0x48718dcf57d5d701:0x9d00ce451441461c",
+"lat": 51.45441,
+"lon": -2.61365
+},
+{
+"n": "The White Lion",
+"id": "0x48718db7131d74e3:0x70f5b985b60d9380",
+"lat": 51.45275,
+"lon": -2.62432
+},
+{
+"n": "Steam Stokes Croft",
+"id": "0x48718f4b7cab26b1:0x98960a9633baae63",
+"lat": 51.40608,
+"lon": -2.51165
+},
+{
+"n": "Hen & Chicken",
+"id": "0x48718c33a4d2f225:0xe3f1a158e7ae76d3",
+"lat": 51.44069,
+"lon": -2.61089
+},
+{
+"n": "The Spotted Cow",
+"id": "0x48718c326acdbc45:0xe0ffee83a0907502",
+"lat": 51.4401,
+"lon": -2.60815
+},
+{
+"n": "Masonic at Bristol",
+"id": "0x48718c2d8ebc1a93:0x793852254290bba6",
+"lat": 51.44052,
+"lon": -2.60632
+},
+{
+"n": "The Croft",
+"id": "0x48718e7364645555:0x2b3c8a30bc5ee219",
+"lat": 51.46368,
+"lon": -2.58999
+},
+{
+"n": "Carouse Wines",
+"id": "0x48718f54db0a74b5:0xf018be64d501fa51",
+"lat": 51.40532,
+"lon": -2.49643
+},
+{
+"n": "The Rising Sun",
+"id": "0x48718c351540e9f5:0x16ff45eb2cd74276",
+"lat": 51.44243,
+"lon": -2.61768
+},
+{
+"n": "Port Of Call",
+"id": "0x48718de954b89bcd:0x6169206940d4d623",
+"lat": 51.47009,
+"lon": -2.61543
+},
+{
+"n": "The Victoria Park",
+"id": "0x48718e86cb05f7e7:0x6b880db7fcd19fbd",
+"lat": 51.44074,
+"lon": -2.58815
+},
+{
+"n": "The Cadbury",
+"id": "0x48718e0d2001cc8d:0x77c8e58907d63b93",
+"lat": 51.46681,
+"lon": -2.58763
+},
+{
+"n": "Bar 57",
+"id": "0x48718d6fb696695b:0xc74af845832b38dd",
+"lat": 51.47214,
+"lon": -2.66097
+},
+{
+"n": "Bruhaha - The Farm Tap",
+"id": "0x48718fcac5755147:0x2f421b83a3338e86",
+"lat": 51.4682,
+"lon": -2.54683
+},
+{
+"n": "The Lazy Dog",
+"id": "0x48718e1c7fe19a91:0x1597c304bbca0f07",
+"lat": 51.48144,
+"lon": -2.58282
+},
+{
+"n": "The Oxford",
+"id": "0x48718e89ab18092d:0x4e882de3a5239f2e",
+"lat": 51.44225,
+"lon": -2.57911
+},
+{
+"n": "Junction",
+"id": "0x48718d4bc729471f:0x8c0b18f661bb4910",
+"lat": 51.46677,
+"lon": -2.6909
+},
+{
+"n": "Kongs of King Street",
+"id": "0x48718e788fbe74fd:0x62f4041572327e6f",
+"lat": 51.45166,
+"lon": -2.59462
+},
+{
+"n": "Brozen Bar - Bristol",
+"id": "0x48718e78124df6bb:0x70475de4184ae08c",
+"lat": 51.45373,
+"lon": -2.59474
+},
+{
+"n": "The Old Fish Market, Bristol",
+"id": "0x48718e783662eb05:0x5955a95ebdd3eaec",
+"lat": 51.45372,
+"lon": -2.59304
+},
+{
+"n": "The Old Duke",
+"id": "0x48718e78fa6c82df:0x3ebd917be8c31326",
+"lat": 51.45183,
+"lon": -2.59312
+},
+{
+"n": "The Apple",
+"id": "0x48718e79b6078c51:0x51bf1e2b842473c8",
+"lat": 51.45354,
+"lon": -2.59219
+},
+{
+"n": "The Bristol Improv Theatre",
+"id": "0x48718dc46805778f:0x6dfc7894fd2fcbde",
+"lat": 51.45843,
+"lon": -2.61235
+},
+{
+"n": "Goldbrick House",
+"id": "0x48718d92e766afad:0x2c3c01615d40db33",
+"lat": 51.47302,
+"lon": -2.62374
+},
+{
+"n": "The Dame",
+"id": "0x48718daed5f12ecb:0x1456849f2b057085",
+"lat": 51.45122,
+"lon": -2.63831
+},
+{
+"n": "The Coronation",
+"id": "0x48718dd4b2f2c5d7:0x6b172a33b32e905",
+"lat": 51.44434,
+"lon": -2.6001
+},
+{
+"n": "King Street Brew House",
+"id": "0x48718e78f68dffb3:0x8df47970e4ee2001",
+"lat": 51.45203,
+"lon": -2.59352
+},
+{
+"n": "The Ostrich",
+"id": "0x48718f281dbadb9d:0x4f7eb1224f019d0f",
+"lat": 51.41308,
+"lon": -2.54253
+},
+{
+"n": "Smoke & Mirrors",
+"id": "0x48718dd708036097:0x3dd00297cfa806ab",
+"lat": 51.45281,
+"lon": -2.5987
+},
+{
+"n": "O'Neill's Bristol",
+"id": "0x48718d11f288cc93:0xc85900dce66f354e",
+"lat": 51.45804,
+"lon": -2.65918
+},
+{
+"n": "Walkabout - Bristol",
+"id": "0x48718e7819ad8d2b:0xabd7a52e893e9303",
+"lat": 51.45431,
+"lon": -2.59441
+},
+{
+"n": "Left Handed Giant Brewpub",
+"id": "0x48718f86191071e7:0x46820e67f61a7602",
+"lat": 51.4564,
+"lon": -2.5022
+},
+{
+"n": "Hole In The Wall Bristol",
+"id": "0x48718efb4a58ff2d:0x9878b1a6021125e5",
+"lat": 51.43492,
+"lon": -2.55222
+},
+{
+"n": "Seamus O'Donnells",
+"id": "0x48718e78341c8e15:0x9da4f14ba6970c6b",
+"lat": 51.45384,
+"lon": -2.59297
+},
+{
+"n": "The Beer Emporium",
+"id": "0x48718e788fbe74fd:0x7648f2d5a8770016",
+"lat": 51.45166,
+"lon": -2.59462
+},
+{
+"n": "The Star and Dove",
+"id": "0x48718e888299b633:0x899af8e19b4278ad",
+"lat": 51.44141,
+"lon": -2.58217
+},
+{
+"n": "Arnolfini Café Bar",
+"id": "0x48718dd60d071385:0xe92ac95f0dbb5785",
+"lat": 51.45006,
+"lon": -2.5967
+},
+{
+"n": "The Channings",
+"id": "0x48718dc4033cb2c9:0x9821cbb9337351aa",
+"lat": 51.45906,
+"lon": -2.61445
+},
+{
+"n": "Gatsby's",
+"id": "0x48718d70de91ebe1:0x804ef71f3edd5e59",
+"lat": 51.47217,
+"lon": -2.65427
+},
+{
+"n": "Small Bar",
+"id": "0x48718e788440afcb:0x4d6c80ad935768c8",
+"lat": 51.45179,
+"lon": -2.595
+},
+{
+"n": "The Hare On The Hill",
+"id": "0x48718e7492c6029d:0x1cba5b176c74de4a",
+"lat": 51.46354,
+"lon": -2.59192
+},
+{
+"n": "The White Bear Social Club",
+"id": "0x48718ddeb0637a2b:0x87b5fac830707767",
+"lat": 51.46055,
+"lon": -2.60154
+},
+{
+"n": "Steam",
+"id": "0x48718dc2a17d496d:0xd6de72e2f12a1480",
+"lat": 51.46468,
+"lon": -2.61034
+},
+{
+"n": "The Berkeley - JD Wetherspoon",
+"id": "0x48718dc52b3c56c3:0xb096c38035650f27",
+"lat": 51.45694,
+"lon": -2.6084
+},
+{
+"n": "Barrelhouse",
+"id": "0x48718d70e55995af:0x4f0862b96d2ea9eb",
+"lat": 51.47252,
+"lon": -2.65526
+},
+{
+"n": "Quinton House",
+"id": "0x48718dc527aadaa1:0x49caf7ba67713dd1",
+"lat": 51.45698,
+"lon": -2.60928
+},
+{
+"n": "The Cocktail Club - Triangle Bristol",
+"id": "0x48718de17ab861b3:0xa4163ba722e63533",
+"lat": 51.46989,
+"lon": -2.60098
+},
+{
+"n": "The Kings Arms",
+"id": "0x48718de94f19b13d:0xe7c7b0027f1516ec",
+"lat": 51.46963,
+"lon": -2.61463
+},
+{
+"n": "Coyote Ugly Bristol",
+"id": "0x48718db6d6a2d6ed:0x617bb2d4596fec4",
+"lat": 51.45126,
+"lon": -2.62586
+},
+{
+"n": "The Clyde",
+"id": "0x48718de6222fbcff:0xfa513b7a001dc4e8",
+"lat": 51.46884,
+"lon": -2.60901
+},
+{
+"n": "Racks Bar & Kitchen",
+"id": "0x48718dc497eb7ecf:0x40fe722dda336bd",
+"lat": 51.45903,
+"lon": -2.61014
+},
+{
+"n": "The Eldon House",
+"id": "0x48718dc57cbe2da7:0x351db2d4081a5fcc",
+"lat": 51.45474,
+"lon": -2.61052
+},
+{
+"n": "Bristol Beacon",
+"id": "0x48718dd81496b275:0xf20b0104c163b29e",
+"lat": 51.456,
+"lon": -2.59712
+},
+{
+"n": "Drawbridge",
+"id": "0x48718dd7a6a0a131:0x1dcb38d870d13cd7",
+"lat": 51.45305,
+"lon": -2.59832
+},
+{
+"n": "Somerset House Clifton",
+"id": "0x48718dc7e4966949:0x1081aed42fa579c6",
+"lat": 51.45467,
+"lon": -2.61957
+},
+{
+"n": "Piano Bar",
+"id": "0x48718dd7a37d940f:0xf4a0e3ffab6ea821",
+"lat": 51.45312,
+"lon": -2.5981
+},
+{
+"n": "The Den & Terrace",
+"id": "0x48718dc499abeea5:0xa6835171c25beaa",
+"lat": 51.45924,
+"lon": -2.61029
+},
+{
+"n": "The Mothers' Ruin",
+"id": "0x48718e7836b0c3c1:0xd764d30388b0d57c",
+"lat": 51.45385,
+"lon": -2.59306
+},
+{
+"n": "Revolution Bristol",
+"id": "0x48718e7839adea1b:0x44e32a2c9ed2e465",
+"lat": 51.45373,
+"lon": -2.59352
+},
+{
+"n": "The Hatchet Inn",
+"id": "0x48718dd742873bb9:0x340e793dff97535d",
+"lat": 51.4539,
+"lon": -2.60035
+},
+{
+"n": "The Ill Repute",
+"id": "0x48718f0542cd2897:0x1b5e13d8de33839b",
+"lat": 51.43636,
+"lon": -2.53324
+},
+{
+"n": "The Alma Tavern & Theatre",
+"id": "0x48718dc22bbcf833:0x62b87f7942f38455",
+"lat": 51.46249,
+"lon": -2.61473
+},
+{
+"n": "Coach & Horses",
+"id": "0x48718de950d2e275:0xadcc37badef33ef",
+"lat": 51.46962,
+"lon": -2.61528
+},
+{
+"n": "The Full Moon Pub & Hostel",
+"id": "0x48718e737ecb0eeb:0x9d17d738b461e0ce",
+"lat": 51.46306,
+"lon": -2.59001
+},
+{
+"n": "The Pipe & Slippers",
+"id": "0x48718e735b3282ff:0xb67a3d0d00a88e11",
+"lat": 51.46459,
+"lon": -2.58976
+},
+{
+"n": "Sidney & Eden",
+"id": "0x48718f6acf127e21:0xb6348543cf65b04a",
+"lat": 51.42673,
+"lon": -2.51863
+},
+{
+"n": "The Golden Lion",
+"id": "0x48718e045d6fd3bb:0x76c7bc409f5f007b",
+"lat": 51.47987,
+"lon": -2.58949
+},
+{
+"n": "Bomba Tapas & Cocktails",
+"id": "0x48718f7573e409ad:0xe03d5cc0e0d087aa",
+"lat": 51.44498,
+"lon": -2.51832
+},
+{
+"n": "The Bristol Flyer",
+"id": "0x48718e08b562271f:0x9f32288655d91d17",
+"lat": 51.47462,
+"lon": -2.59158
+},
+{
+"n": "The Green Man",
+"id": "0x48718ddf23c64925:0xc7d5e07372584846",
+"lat": 51.4611,
+"lon": -2.59898
+},
+{
+"n": "Batida",
+"id": "0x48718dd68f2a99b9:0xb49156f3af1ef378",
+"lat": 51.45031,
+"lon": -2.59884
+},
+{
+"n": "Local.",
+"id": "0x48718c2c5e08b01d:0x1dbe9d52a3ffa718",
+"lat": 51.44122,
+"lon": -2.60228
+},
+{
+"n": "The Steam Crane",
+"id": "0x48718c2c61ffd175:0x9d18613c89738b7d",
+"lat": 51.44154,
+"lon": -2.60188
+},
+{
+"n": "Gin & Juice",
+"id": "0x48718da21bf2bded:0xd560357e313cc542",
+"lat": 51.46344,
+"lon": -2.63936
+},
+{
+"n": "Brewhouse & Kitchen - Bristol",
+"id": "0x48718ddd48d3a44f:0x577071a3c7184c2b",
+"lat": 51.46405,
+"lon": -2.60837
+},
+{
+"n": "The Whitmore Tap, Bristol",
+"id": "0x48718d4d2c21900b:0x71d5ee89280dad05",
+"lat": 51.47137,
+"lon": -2.69579
+},
+{
+"n": "Vittoria",
+"id": "0x48718ddcd4858f0f:0xcd59c014c51264a1",
+"lat": 51.46212,
+"lon": -2.60864
+},
+{
+"n": "The Open Arms",
+"id": "0x48718dd8e2c43ebb:0x3ae3770ba8244fd",
+"lat": 51.45808,
+"lon": -2.59905
+},
+{
+"n": "The Robin Hood",
+"id": "0x48718dde9f866891:0x4e3a3cd563788a8c",
+"lat": 51.46125,
+"lon": -2.6024
+}
+]
+}

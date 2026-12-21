@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bristol Pubstops</title>
+<meta name="claude:search" content="A cartoon-styled personal pub-crawl tracker for Bristol, with a sky-blue background, cream cloud cards and chunky outlined lettering. It shows a map of every pub with switchable boundary lines including the Pubstops of Bristol tube-style poster, big counts, and a beer-glass progress bar of pubs visited. Details sit in small info pop-ups.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Unofficial fan map of every pub and bar in Bristol, and the Pubstops of Bristol poster stops Jack has been to.">
+<meta property="og:title" content="Bristol Pubstops">
+<meta property="og:description" content="Every pub and bar in Bristol, and how many Pubstops Jack has been to.">
+<meta property="og:image" content="logo.jpg">
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="leaflet.css">
+<style>
+:root{color-scheme:light;--sky:#69cde9;--card:#fff6e2;--cloud:#fff3d9;--ink:#16222b;--muted:#4f5d66;--line:#14181c;--land:#fff6e2;--sea:#a6e2f3;--park:#d3e8b4;--mway:#6f8fc4;--coast:#14181c;--out:#a69e88;--dist:#c7b68a;--track:#fffdf6;--beer:#eb7c16;--beer2:#f6a640;--foam:#fffaf0;
+ --bush:#5daa3c;--bush2:#4a9430;--bush3:#3b7d27;--c-council:#d7301f;--c-bs:#8c5a2b;--c-outer:#2166ac;--c-inner:#f2b705;--c-pubstops:#2c7e2a;--c-greater:#7b3fa0;--c-briz:#d03a8c;--on-inner:#16222b;
+ --disp:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--mugg:#3b5874;--bush:#2c5a2e;--bush2:#244d27;--bush3:#1c3f20;--sky:#163a56;--card:#22364d;--cloud:#2a4561;--ink:#fff3d9;--muted:#bccbd5;--line:#05080b;--land:#2a3d55;--sea:#0f2a40;--park:#2c5540;--mway:#7d97c9;--coast:#05080b;--out:#64727d;--dist:#41556c;--track:#162737;--foam:#fff3d9;
+ --c-council:#ff6b55;--c-bs:#d29a64;--c-outer:#6fb0f0;--c-inner:#fac53a;--c-pubstops:#5cc05a;--c-greater:#c08be0;--c-briz:#ff7fc0}}
+:root[data-theme=dark]{--mugg:#3b5874;color-scheme:dark;--bush:#2c5a2e;--bush2:#244d27;--bush3:#1c3f20;--sky:#163a56;--card:#22364d;--cloud:#2a4561;--ink:#fff3d9;--muted:#bccbd5;--line:#05080b;--land:#2a3d55;--sea:#0f2a40;--park:#2c5540;--mway:#7d97c9;--coast:#05080b;--out:#64727d;--dist:#41556c;--track:#162737;--foam:#fff3d9; --c-council:#ff6b55;--c-bs:#d29a64;--c-outer:#6fb0f0;--c-inner:#fac53a;--c-pubstops:#5cc05a;--c-greater:#c08be0;--c-briz:#ff7fc0}
+:root[data-theme=light]{color-scheme:light;--mugg:#dff0f5;--bush:#5daa3c;--bush2:#4a9430;--bush3:#3b7d27;--sky:#69cde9;--card:#fff6e2;--cloud:#fff3d9;--ink:#16222b;--muted:#4f5d66;--line:#14181c;--land:#fff6e2;--sea:#a6e2f3;--park:#d3e8b4;--mway:#6f8fc4;--coast:#14181c;--out:#a69e88;--dist:#c7b68a;--track:#fffdf6;--foam:#fffaf0;--c-council:#d7301f;--c-bs:#8c5a2b;--c-outer:#2166ac;--c-inner:#f2b705;--c-pubstops:#2c7e2a;--c-greater:#7b3fa0;--c-briz:#d03a8c}
+[data-theme=dark] #ground::before,[data-theme=dark] #ground::after{filter:brightness(.5) saturate(.8)}
+[data-theme=light] #ground::before,[data-theme=light] #ground::after{filter:none}
+.about.about{justify-content:space-between}.about>span{display:flex;align-items:center;gap:8px}
+.i.set svg{width:17px;height:17px;display:block}
+.opt{margin:10px 0 0}.opt>b{display:block;margin-bottom:5px}.opt>div{display:flex;flex-wrap:wrap;gap:6px}
+.opt button{border:2.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:400 14px var(--disp);padding:5px 12px;cursor:pointer}
+.opt button[aria-pressed=true]{background:var(--c-pubstops);color:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--sky)}
+body{margin:0;background:transparent;position:relative;color:var(--ink);font:600 15px/1.45 Nunito,system-ui,-apple-system,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--line)}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:.01em;font-synthesis:none}
+.stroke{paint-order:stroke fill;-webkit-text-stroke:var(--sw,4px) var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(min-width:900px){#pubs>summary{cursor:default}#pubs>summary::-webkit-details-marker{display:none}#pubs>summary{list-style:none}#pubs .list{max-height:none}}
+</style>
+</head>
+<body>
+<div id="ground" aria-hidden="true"></div>
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr)}
+.top{position:relative;padding:14px 14px 4px;overflow:hidden}
+.right{padding:4px 12px 4px}
+.more{padding:8px 14px 24px}
+@media(min-width:900px){.top{overflow:visible;clip-path:inset(0 -100vw 0 0)}.right{position:relative;z-index:2}}
+@media(min-width:900px){.app{grid-template-columns:420px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100svh}.top{grid-column:1;grid-row:1;padding:18px 20px 4px}.more{grid-column:1;grid-row:2;overflow:visible;padding:4px 20px 14px}.right{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:12px;padding:16px 16px 14px 4px;min-height:0}}
+#ground{position:absolute;left:0;right:0;z-index:-1;pointer-events:none;background:linear-gradient(var(--bush2),var(--bush3) 70%)}
+#ground::before{content:'';position:absolute;left:0;right:0;top:-44px;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 60'%3E%3Cpath d='M0 60V34c6-14 22-18 32-8 6-16 28-20 38-4 8-12 26-14 34 0 10-14 32-12 38 4 8-6 16-4 18 2V60z' fill='%235daa3c' stroke='%2314181c' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M18 40c4-5 10-6 14-2M78 34c5-5 12-5 16 0M126 36c4-4 9-4 12 0' fill='none' stroke='%2314181c' stroke-width='2.2' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") repeat-x;background-size:150px 56px;background-position:0 0}
+#ground::after{content:'';position:absolute;left:0;right:0;top:-18px;height:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 60'%3E%3Cpath d='M0 60V34c6-14 22-18 32-8 6-16 28-20 38-4 8-12 26-14 34 0 10-14 32-12 38 4 8-6 16-4 18 2V60z' fill='%234a9430' stroke='%2314181c' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M18 40c4-5 10-6 14-2M78 34c5-5 12-5 16 0M126 36c4-4 9-4 12 0' fill='none' stroke='%2314181c' stroke-width='2.2' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") repeat-x;background-size:110px 44px;background-position:40px 0}
+@media (prefers-color-scheme:dark){#ground::before{filter:brightness(.5) saturate(.8)}#ground::after{filter:brightness(.5) saturate(.8)}}
+.cloud{position:absolute;pointer-events:none;z-index:0;fill:var(--cloud)}
+.top>*:not(.cloud){position:relative;z-index:1}
+.head{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.logo{flex:none;width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);background:var(--card);display:grid;place-items:center;font:400 20px var(--disp)}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+h1{margin:0;white-space:nowrap;line-height:1}
+h1 .disp{font-size:31px;color:#fff;--sw:6px}
+h1 small{font:500 16px Nunito,sans-serif;color:var(--ink);margin-left:6px}
+.i{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border-radius:50%;border:2.5px solid var(--line);background:var(--card);color:var(--ink);font:400 15px var(--disp);cursor:pointer;position:relative;vertical-align:middle}
+.i::before{content:"";position:absolute;inset:-8px}
+.i:hover,.i[aria-expanded=true]{background:var(--c-inner);color:var(--on-inner)}
+</style>
+<div class="app">
+<header class="top">
+<svg class="cloud" viewBox="0 0 160 70" style="width:150px;right:-34px;top:2px" aria-hidden="true"><path d="M22 64a20 20 0 0 1 6-39 30 30 0 0 1 54-12 24 24 0 0 1 38 14 20 20 0 0 1 18 37z"/></svg>
+<svg class="cloud" viewBox="0 0 160 70" style="width:96px;left:-30px;top:150px" aria-hidden="true"><path d="M22 64a20 20 0 0 1 6-39 30 30 0 0 1 54-12 24 24 0 0 1 38 14 20 20 0 0 1 18 37z"/></svg>
+<svg class="cloud" viewBox="0 0 160 70" style="width:124px;right:-26px;top:320px" aria-hidden="true"><path d="M22 64a20 20 0 0 1 6-39 30 30 0 0 1 54-12 24 24 0 0 1 38 14 20 20 0 0 1 18 37z"/></svg>
+<div class="head">
+<div class="logo" id="logo" aria-hidden="true">BP</div>
+<h1><span class="disp stroke">Bristol Pubstops</span><small>with Jack</small></h1>
+</div>
+
+<style>
+.stat{--c:var(--c-council)}
+.hero{container-type:inline-size;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 12px 16px;margin:0 0 12px;box-sizing:border-box;height:122px;position:relative;overflow:hidden}
+.hero .q{flex:none;margin:0;font-size:clamp(15px,5.4cqi,20px);line-height:1.08;color:var(--ink)}
+.hero .big{flex:none;text-align:center;font-size:clamp(48px,19cqi,76px);line-height:.92;color:var(--c);--sw:7px;font-variant-numeric:tabular-nums}
+.hero .lab{flex:0 1 auto;max-width:34%;align-self:stretch;justify-content:center;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:11.5px;color:var(--muted);padding-top:20px}
+.hero .lab b{font:800 12.5px/1.15 Nunito,system-ui,sans-serif;color:var(--ink)}
+.hero .lab .i{position:absolute;top:10px;right:10px;margin:0}
+.hero .lab span{line-height:1.2}
+.been{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 12px;margin:0 0 12px;box-sizing:border-box;height:125px;overflow:hidden;--glass:color-mix(in srgb,var(--sea) 40%,var(--card))}
+.pint{position:relative;flex:none;width:86px;height:93px}.pint .pl{position:absolute;left:0;top:0;width:100%;height:100%;display:block}.pint .sh{position:absolute;inset:0;filter:drop-shadow(0 -1.5px 0 var(--line))}#phead,#pbeer{-webkit-clip-path:inset(100% 0 0 0);clip-path:inset(100% 0 0 0)}
+.pint .gl{fill:var(--glass)}
+.pint .rim{fill:none;stroke:var(--line);stroke-width:4.5;stroke-linejoin:round}
+.pint .dimp{fill:#fff;fill-opacity:.24;stroke:var(--line);stroke-width:2.4}
+.pint .glint{fill:#fff;opacity:.55}
+.pint .foam{fill:var(--foam);stroke:var(--line);stroke-width:2.6;stroke-linejoin:round}
+.pint .bub{fill:#fff;opacity:0;animation:rise 2.4s ease-in infinite}
+@keyframes rise{0%{transform:translateY(7px);opacity:0}25%{opacity:.85}100%{transform:translateY(-3px);opacity:0}}
+
+.bt{flex:1;min-width:0}
+.brow{display:flex;align-items:baseline;gap:6px;margin:0 0 4px}
+.brow .n{flex:none;font-size:48px;line-height:.9;color:var(--beer);--sw:5px}
+.brow .of{font:400 24px var(--disp);color:var(--muted)}
+.brow2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brow2 .pct{font:400 24px/1 var(--disp);color:var(--ink)}
+.brow2 .tag{font:400 17px var(--disp);color:var(--ink)}
+.bsub{margin:5px 0 0;font-size:12px;line-height:1.3;color:var(--muted)}
+.tog{position:absolute;top:10px;right:10px;z-index:1001;display:flex;align-items:center;gap:8px;min-height:42px;padding:5px 13px 5px 8px;border-width:2.5px;border-radius:22px;box-shadow:3px 3px 0 var(--line);cursor:pointer;font:400 17px var(--disp);user-select:none}
+.tog:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
+.tog:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.tog input{position:absolute;opacity:0;width:1px;height:1px}
+.tog s{position:relative;flex:none;width:44px;height:26px;border-radius:13px;border:2.5px solid var(--line);background:var(--out);transition:background .15s}
+.tog s::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;border:2px solid var(--line);box-sizing:border-box;transition:transform .15s}
+.tog input:checked+s{background:var(--beer)}.tog input:checked+s::after{transform:translateX(18px)}
+.tog input:focus-visible+s{outline:3px solid var(--line);outline-offset:3px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px;margin:6px 0 4px;align-items:stretch}
+@media(min-width:900px){.facts{margin:0;max-width:600px;grid-template-rows:auto auto;grid-auto-rows:0;align-content:start;min-height:128px}}
+.facts div{background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:6px 10px 7px;box-shadow:3px 3px 0 var(--line)}
+.facts dd{margin:0;font:400 27px/1.05 var(--disp);color:var(--ink);font-variant-numeric:tabular-nums}
+.facts dt{font-size:11px;color:var(--muted);line-height:1.2;font-weight:700}
+.facts>.i{align-self:center}.facts .pills{display:flex;flex-wrap:wrap;gap:3px;margin:3px 0 3px}.facts .pills i{display:block;width:13px;height:8px;border-radius:5px;border:1.5px solid var(--line)}.facts dt i.sw{display:inline-block;width:14px;height:8px;border-radius:4px;border:1.5px solid var(--line);margin-right:4px;vertical-align:0}.facts dd small{font:700 14px Nunito,system-ui,sans-serif;color:var(--muted);margin-left:2px}.facts .split{grid-column:1/4;display:flex;padding:6px 4px 7px}.facts .split span{flex:1 1 0;min-width:0;padding:0 8px;border-left:2px dashed color-mix(in srgb,var(--line) 30%,transparent)}.facts .split span:first-child{border-left:0}.facts .split b{display:block;font:400 27px/1.05 var(--disp);color:var(--ink);font-variant-numeric:tabular-nums}.facts .split small{display:block;font-size:11px;color:var(--muted);line-height:1.2;font-weight:700}.facts.pv{grid-template-rows:auto auto}.pop ul.lines{list-style:none;margin:0 0 8px;padding:0;columns:2;column-gap:14px}.pop ul.lines li{display:flex;align-items:center;gap:6px;break-inside:avoid;padding:1px 0}.pop ul.lines i{flex:none;width:18px;height:8px;border-radius:4px;border:1.5px solid var(--line)}.pop ul.lines span{flex:1}.pop ul.lines em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--muted)}
+.facts>.i{grid-column:4;grid-row:1}
+</style>
+<section class="stat" id="stat" aria-live="polite">
+<div class="hero card"><p class="q disp" id="q">How many<br>pubs &amp; bars<br>in Bristol?</p><b class="big disp stroke" id="n"></b><div class="lab"><b id="lname"></b><span id="lab"></span><button class="i" type="button" data-info="line" aria-label="About this boundary" aria-expanded="false">i</button></div></div>
+<div class="been card" id="been" hidden>
+<div class="pint" id="bbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Share visited"><img class="pl" src="pint-empty.webp" alt=""><div class="sh"><img class="pl" id="phead" src="pint-head.webp" alt=""></div><div class="sh"><img class="pl" id="pbeer" src="pint-full.webp" alt=""></div></div>
+<div class="bt">
+<div class="brow"><b class="n disp stroke" id="bx"></b><span class="of">/ <span id="by"></span></span></div>
+<div class="brow2"><b class="pct" id="bpct"></b><span class="tag">been to</span><button class="i" type="button" data-info="been" aria-label="About your visits" aria-expanded="false">i</button></div>
+<p class="bsub" id="bmore"></p>
+</div>
+</div>
+</section>
+</header>
+
+<style>
+.mapcard{position:relative;aspect-ratio:1/1;overflow:hidden;padding:0}
+@media(min-width:900px){.mapcard{flex:1;aspect-ratio:auto;min-height:0}}
+#map{position:absolute;inset:0;background:var(--sea)}#pmap{position:absolute;inset:0;background:#fff;z-index:600}.mapcard.poster #map{visibility:hidden}#pmap[hidden]{display:none}.mapcard.poster .legend,.mapcard.poster .tog{display:none}.buy{display:none}.mapcard.poster .buy{display:flex;position:absolute;top:10px;right:10px;z-index:1001;align-items:center;gap:6px;min-height:42px;padding:5px 14px;border-width:2.5px;border-radius:22px;box-shadow:3px 3px 0 var(--line);font:400 17px var(--disp);color:var(--ink);text-decoration:none}.mapcard.poster .buy:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}.legal{margin:10px 2px 0;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.78);font-weight:600}.legal a{color:inherit}.legal .i{width:19px;height:19px;font-size:12px;vertical-align:-4px;background:transparent;color:inherit;border:1.5px solid currentColor}.pbeen{mix-blend-mode:multiply}#pmap .leaflet-overlay-pane svg{mix-blend-mode:multiply}.plegend{position:absolute;left:10px;bottom:12px;z-index:700;background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:3px 10px;font-size:11.5px;font-weight:700;color:var(--muted);box-shadow:3px 3px 0 var(--line)}.plegend i{display:inline-block;width:22px;height:11px;border-radius:6px;background:#2fb344;opacity:.6;vertical-align:-1px;margin-right:6px}.plegend b{display:block;color:var(--ink);font-size:12px}.plegend i.up{background:#ed7811;opacity:.55}.mapcard:not(.poster) .plegend{display:none}body.posterview #chips{display:none}
+.leaflet-container{font-family:Nunito,sans-serif;background:var(--sea)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink);font:400 18px var(--disp);z-index:500;pointer-events:none}
+.place{color:var(--muted);font-size:11.5px;font-weight:800;white-space:nowrap;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 3px var(--land);pointer-events:none;transform:translate(-50%,-50%);width:max-content}
+.place.big{font:400 14px var(--disp);color:var(--ink);letter-spacing:.02em}
+.place.nation{font:400 17px var(--disp);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.place.parkl{color:#4f7a35;font-size:10.5px;font-style:italic}.place.mshield{font:800 10px var(--body,Nunito),sans-serif;color:#fff;background:var(--mway);padding:0 4px;border-radius:4px;text-shadow:none;border:1.5px solid var(--line)}
+.place.pc{font-size:11px;color:var(--muted);font-weight:800}
+.poi{color:var(--ink);opacity:.38;transform:translate(-50%,-50%);line-height:0;padding:5px;cursor:pointer}
+.poi:hover{opacity:.6}
+.poi-pop .leaflet-popup-content{margin:6px 10px;font-size:12px}
+.z-lo .poi{display:none}.z-lo .leaflet-bridge-pane{display:none}.csb{filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.z-lo .place.sm{display:none}.z-hi .place.big.far{display:none}.z-noxs .place.xs{display:none}.z-xs .place.mid{display:none}
+.leaflet-popup-content{font-size:13px;line-height:1.4;margin:10px 14px}
+.leaflet-popup-content b{font:400 17px var(--disp)}
+.leaflet-popup-content-wrapper{background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:14px;box-shadow:3px 3px 0 var(--line)}
+.leaflet-popup-tip{background:var(--line)}
+.leaflet-bar{border:3px solid var(--line)!important;border-radius:12px!important;box-shadow:3px 3px 0 var(--line)!important;overflow:hidden}
+.leaflet-bar a{background:var(--card);color:var(--ink);border-color:var(--line);font:400 20px/30px var(--disp)}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--card) 85%,transparent)!important;color:var(--muted);font-size:10px;border-top-left-radius:8px}
+.leaflet-control-attribution a{color:inherit}
+.legend{position:absolute;left:10px;bottom:24px;width:max-content;max-width:calc(100% - 20px);z-index:600;background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:4px 10px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.8;box-shadow:3px 3px 0 var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:5px;margin-right:9px}
+@media(max-width:899px){.legend{left:8px;bottom:20px;max-width:calc(100% - 16px);font-size:10.5px;line-height:1.7;padding:3px 8px}.legend span{margin-right:7px}}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+@media(max-width:899px){.chips{flex-wrap:nowrap;overflow-x:auto;margin:12px -12px 4px;padding:2px 12px 8px;scrollbar-width:none}.chips button{flex:none}}
+@media(min-width:900px){.chips{margin:0}}
+.chips .by{flex:none;align-self:center;font:400 19px var(--disp);color:var(--ink);margin-right:2px}
+.chips button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:2.5px solid var(--line);border-radius:22px;background:var(--card);cursor:pointer;font:400 16px var(--disp);color:var(--ink);box-shadow:3px 3px 0 var(--line)}
+.chips button i{flex:none;width:18px;height:7px;border-radius:4px;background:var(--c);border:1.5px solid var(--line)}
+.chips button[aria-pressed=true]{background:var(--c);color:#fff}
+.chips button[aria-pressed=true][data-k=inner]{color:var(--on-inner)}
+.chips button[aria-pressed=true] i{background:var(--card)}
+.chips button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+</style>
+<section class="right">
+<div class="mapcard card">
+<div id="map" role="region" aria-label="Map of pubs in and around Bristol"></div>
+<div id="pmap" role="region" aria-label="The Pubstops of Bristol poster" hidden></div>
+<div class="plegend" id="plegend"><b id="plegh" hidden>Been to</b><div><i></i><span id="plegt">Been to</span></div><div hidden><i class="up"></i><span id="plegu">Not posted yet</span></div></div>
+<div class="loading" id="loading">Loading the map…</div>
+<div class="legend" id="legend"></div>
+<a class="buy card" href="https://pubstops.co.uk/index.php?route=product/product&amp;product_id=213" target="_blank" rel="noopener">Buy this poster <span aria-hidden="true">↗</span></a>
+<label class="tog card" id="togwrap" hidden><input type="checkbox" role="switch" id="beenOn"><s aria-hidden="true"></s>Been to</label>
+</div>
+<div class="chips" id="chips" role="group" aria-label="Boundary"></div>
+<dl class="facts" id="facts" aria-live="polite"></dl>
+</section>
+
+<aside class="more">
+<style>
+.box{padding:4px 14px;margin:0 0 12px}
+summary{cursor:pointer;font:400 17px var(--disp);color:var(--ink);min-height:44px;display:flex;align-items:center}
+.find{width:100%;font-size:16px;min-height:42px;padding:8px 12px;border:2.5px solid var(--line);border-radius:12px;background:var(--track);margin:2px 0 6px}
+.chk{display:flex;align-items:center;gap:8px;min-height:40px;font-size:13px;color:var(--muted);cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--beer)}
+.list{list-style:none;margin:0 0 8px;padding:0;max-height:340px;overflow-y:auto}
+.list li button{display:flex;justify-content:flex-start;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1.5px dashed var(--dist);padding:8px 2px;cursor:pointer;font-size:14px;font-weight:700}
+.chk .mugi{display:inline-block;width:20px;height:22px;vertical-align:middle;margin:-4px 0 0 3px}
+.list li .mugi{display:block;width:21px;height:23px;flex:none;align-self:center;margin:-3px 3px -3px 6px}
+.list li em{margin-left:auto;font-style:normal;font-size:11px;color:var(--muted);flex:none;align-self:center;font-weight:700}
+
+.about{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin:4px 0 0;font:400 15px var(--disp);color:var(--ink)}
+</style>
+<details class="box card" id="pubs">
+<summary id="listsum">Pubs</summary>
+<input class="find" id="find" type="search" placeholder="Find a pub" aria-label="Find a pub">
+<label class="chk" id="onlywrap" hidden><input type="checkbox" id="onlybeen"> Only places I’ve been to <img class="mugi" src="pint-s.webp" alt=""></label>
+<ul class="list" id="list"></ul>
+</details>
+<p class="about"><span><button class="i set" type="button" data-info="settings" aria-label="Settings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M10.3 2.5h3.4l.5 2.6 1.8.9 2.3-1.4 2.4 2.4-1.4 2.3.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.4 2.3-2.4 2.4-2.3-1.4-1.8.8-.5 2.7h-3.4l-.5-2.7-1.8-.8-2.3 1.4-2.4-2.4 1.4-2.3-.8-1.9-2.6-.5v-3.4l2.6-.5.8-1.9-1.4-2.3 2.4-2.4 2.3 1.4 1.8-.9z"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>Settings</span><span>About the data <button class="i" type="button" data-info="about" aria-label="About this map" aria-expanded="false">i</button></span></p>
+<p class="legal">Unofficial, non-profit fan project, not affiliated with JJM Designs Ltd. Pubstops® and the poster © JJM Designs Ltd: please don’t reproduce it. Support them and <a href="https://pubstops.co.uk/index.php?route=product/product&amp;product_id=213" target="_blank" rel="noopener">buy the poster</a>. <button class="i" type="button" data-info="legal" aria-label="Copyright and credits" aria-expanded="false">i</button></p>
+</aside>
+</div>
+
+<style>
+.pop{position:absolute;z-index:2000;width:min(320px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:16px;box-shadow:4px 4px 0 var(--line);padding:12px 14px;font-size:13px;line-height:1.5;font-weight:600}
+.pop p{margin:0 0 7px}.pop p:last-child{margin:0}.pop b{font:400 15px var(--disp)}.pop a{color:inherit}
+</style>
+<div class="pop" id="pop" role="dialog" aria-modal="false" hidden></div>
+
+<script src="leaflet.js"></script>
+<script>
+{
+const KS=['council','bs','outer','inner','pubstops','greater','briz'];
+const COL={};const setCol=()=>KS.forEach(k=>COL[k]=getComputedStyle(document.documentElement).getPropertyValue('--c-'+k).trim());setCol();
+const SHORT={council:'Council area',bs:'BS postcodes (All)',briz:'BS postcodes (Briz)',outer:'Ring Road',inner:'City Centre',pubstops:'Pubstops poster',greater:'Greater Bristol'};
+const LAB={council:'pubs and bars inside the line',bs:'pubs and bars inside the line',outer:'pubs and bars inside the line',inner:'pubs and bars inside the line',pubstops:'stops on the poster',greater:'pubs and bars inside the line',briz:'pubs and bars inside the line'};
+const DESC={
+ council:'Bristol City Council’s area on land, from Avonmouth to Hengrove. The River Avon along its edge (at Avonmouth, the Gorge and Hanham) is left out.',
+ briz:'The BS districts people think of as Bristol: BS1 to BS16 (the city itself; there is no BS12), with BS8 only east of the river, plus the three just over the council line where the city carries straight on: BS30 (Longwell Green, Warmley, Cadbury Heath, Oldland), BS32 (Bradley Stoke) and BS34 (Filton, Patchway, Stoke Gifford). In the north-west and along the Avon the line keeps to the shore and the Bristol bank instead of running out into the Severn. Left out are BS8 west of the river (Leigh Woods, Abbots Leigh, Failand) and the separate towns and villages: Portishead, Keynsham, Thornbury, Yate, Winterbourne and Frampton Cotterell, Long Ashton, the Chew Valley, Nailsea, Clevedon, Weston-super-Mare and beyond.',
+ bs:'All 37 BS postcode districts, from Thornbury and Yate down to Weston-super-Mare, Cheddar and Wedmore.',
+ outer:'The A4174 Avon Ring Road, closed by the Portway (A4) and M5 to the west and by the M4 from junction 20 to 19 to the north, with the M32 linking it back to the ring road.',
+ inner:'The centre inside the old Inner Circuit road: Lewins Mead, Rupert Street, Bond Street, Temple Way, Redcliffe Way, Queen Square and the Centre.',
+ pubstops:'Every stop on the 7th edition (2025) Pubstops of Bristol poster. The green zone is drawn around all 460 of them, following the Greater Bristol line round Avonmouth and Henbury and the Ring Road line from Shirehampton to Clifton wherever no pub sits between them.',
+ greater:'The Ring Road area, plus: south Bristol out to the council boundary (Ashton Gate, Bishopsworth, Hartcliffe, Withywood, Hengrove, Stockwood) with Whitchurch village; across the Clifton Suspension Bridge to Leigh Woods, Ashton Court and the Ashton; the riverside from Sea Mills to Shirehampton and Avonmouth’s homes (not the docks); north up to the M4 from junction 20 to Coxgrove Hill; then down the old Bristol–Gloucester railway path (keeping Lyde Green in) to the ring road, which is the border as far as the Bristol & Bath Railway Path at Warmley; and the east just outside the ring road (Warmley, Cadbury Heath, Longwell Green, Oldland Common).'};
+// faint wayfinding markers, shown only when zoomed in far enough for local names
+const POIS=[
+ ...[['Temple Meads',51.4491,-2.5813],['Parkway',51.5136,-2.5424],['Lawrence Hill',51.4581,-2.5645],['Stapleton Road',51.4673,-2.5662],
+  ['Montpelier',51.4682,-2.5885],['Redland',51.4682,-2.5994],['Clifton Down',51.4645,-2.6117],['Sea Mills',51.4801,-2.6497],
+  ['Shirehampton',51.4845,-2.6788],['Portway P&R',51.4915,-2.6866],['Avonmouth',51.5005,-2.6993],['St Andrews Road',51.5127,-2.6964],
+  ['Severn Beach',51.5600,-2.6646],['Pilning',51.5566,-2.6272],['Bedminster',51.4400,-2.5941],['Parson Street',51.4333,-2.6074],
+  ['Filton Abbey Wood',51.5049,-2.5624],['Patchway',51.5260,-2.5626],['Bristol Brabazon',51.5175,-2.5792],['Ashley Down',51.4785,-2.5830],['Keynsham',51.4178,-2.4950],
+  ['Yate',51.5408,-2.4325],['Nailsea & Backwell',51.4195,-2.7504],['Yatton',51.3910,-2.8278],['Worle',51.3581,-2.9096],
+  ['Weston Milton',51.3484,-2.9425],['Weston-super-Mare',51.3442,-2.9719]].map(([n,la,lo])=>[n+' station',la,lo,'rail']),
+ ['Bristol Airport',51.3827,-2.7191,'air'],
+ ['Second Severn Crossing (Prince of Wales Bridge)',51.5795,-2.7040,'bridge'],['The Wave (surf lake)',51.5482,-2.5992,'wave'],
+ ['Cabot Tower',51.4527,-2.6066,'tower'],['Wills Memorial Building',51.4567,-2.6047,'tower'],['Purdown BT Tower',51.4870,-2.5710,'mast'],
+ ['SS Great Britain',51.4492,-2.6084,'ship'],['Bristol Cathedral',51.4517,-2.6007,'church'],['St Mary Redcliffe',51.4486,-2.5907,'church'],
+ ['University of Bristol',51.4584,-2.6030,'uni'],['UWE Bristol (Frenchay Campus)',51.5030,-2.5545,'uni'],
+ ['Blaise Castle',51.5040,-2.6405,'castle'],['Ashton Court Mansion',51.4447,-2.6440,'castle'],['Clifton Observatory',51.4565,-2.6262,'tower'],
+ ['Cabot Circus',51.4589,-2.5850,'shop'],['The Mall, Cribbs Causeway',51.5240,-2.5960,'shop'],
+ ['Avonmouth Docks',51.5040,-2.7075,'anchor'],['Royal Portbury Dock',51.4960,-2.7300,'anchor'],
+ ['The Bristol Zoo Project',51.5313,-2.6083,'zoo'],
+ ['Ashton Gate Stadium',51.4400,-2.6203,'stadfr'],['Gloucestershire County Cricket Ground',51.4792,-2.5862,'stadcr'],['Memorial Stadium',51.4862,-2.5830,'stadf'],
+ ...[['Bristol Royal Infirmary',51.4588,-2.5965],['Southmead Hospital',51.4952,-2.5913],['South Bristol Community Hospital',51.4152,-2.5862],
+  ['Weston General Hospital',51.3237,-2.9719]].map(([n,la,lo])=>[n,la,lo,'hosp'])];
+const POI_SVG={rail:'<svg viewBox="2.4 5.6 19.2 12.8" width="18" height="12"><path d="M6.195 6.158l6.076 2.794H2.835v1.884h9.499l-4.616 2.246H2.835v1.868h4.883l5.778 2.795h4.333l-6.092-2.795h9.469v-1.868h-9.453l4.616-2.246h4.837V8.952h-4.868l-5.777-2.794H6.195z" fill="currentColor"/></svg>',
+ stadfr:'<svg viewBox="0 0 31.5 16" width="34" height="17"><path d="M1.4 6.2v3.4a6.6 3.4 0 0 0 13.2 0V6.2a6.6 3.4 0 0 1-13.2 0z" fill="currentColor" opacity=".35"/><path d="M1.4 6.2v3.4a6.6 3.4 0 0 0 13.2 0V6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="8" cy="6.2" rx="6.6" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="8" cy="6.4" rx="3.6" ry="1.6" fill="currentColor" opacity=".55"/><g transform="translate(20.2 5) scale(1.3) translate(-19.8 -5.2)"><circle cx="19.8" cy="5.2" r="2.8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M19.8 4.15l1 .73-.38 1.17h-1.24l-.38-1.17z" fill="currentColor"/><path d="M19.8 4.15V2.6M20.8 4.88l1.4-.5M20.42 6.05l.85 1.2M19.18 6.05l-.85 1.2M18.8 4.88l-1.4-.5" stroke="currentColor" stroke-width=".6"/></g><g transform="translate(26.2 11) scale(1.3) translate(-25.6 -10.6)"><g transform="rotate(-30 25.6 10.6)"><ellipse cx="25.6" cy="10.6" rx="3.5" ry="2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M24.3 10.6h2.6M24.9 10v1.2M25.6 10v1.2M26.3 10v1.2" stroke="currentColor" stroke-width=".6"/></g></g></svg>',
+ stadf:'<svg viewBox="0 0 25 16" width="27" height="17"><path d="M1.4 6.2v3.4a6.6 3.4 0 0 0 13.2 0V6.2a6.6 3.4 0 0 1-13.2 0z" fill="currentColor" opacity=".35"/><path d="M1.4 6.2v3.4a6.6 3.4 0 0 0 13.2 0V6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="8" cy="6.2" rx="6.6" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="8" cy="6.4" rx="3.6" ry="1.6" fill="currentColor" opacity=".55"/><g transform="translate(20.2 8) scale(1.3) translate(-19.8 -5.2)"><circle cx="19.8" cy="5.2" r="2.8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M19.8 4.15l1 .73-.38 1.17h-1.24l-.38-1.17z" fill="currentColor"/><path d="M19.8 4.15V2.6M20.8 4.88l1.4-.5M20.42 6.05l.85 1.2M19.18 6.05l-.85 1.2M18.8 4.88l-1.4-.5" stroke="currentColor" stroke-width=".6"/></g></svg>',
+ stadcr:'<svg viewBox="0 0 28 16" width="30" height="17"><path d="M1.4 6.2v3.4a6.6 3.4 0 0 0 13.2 0V6.2a6.6 3.4 0 0 1-13.2 0z" fill="currentColor" opacity=".35"/><path d="M1.4 6.2v3.4a6.6 3.4 0 0 0 13.2 0V6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="8" cy="6.2" rx="6.6" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="8" cy="6.4" rx="3.6" ry="1.6" fill="currentColor" opacity=".55"/><path d="M19.5 6.5v8M22.5 6.5v8M25.5 6.5v8M19 6h3.4M22.6 6h3.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>',
+ bridge:'<svg viewBox="0 0 22 12" width="20" height="11"><path d="M1 9h20M4 9V2M18 9V2M4 2.5Q11 10 18 2.5M7 9V6.2M11 9V7.2M15 9V6.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ tower:'<svg viewBox="0 0 10 16" width="9" height="15"><path d="M3 15V5h4v10M2 15h6M3 5l2-3 2 3M5 2V1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ mast:'<svg viewBox="0 0 10 16" width="9" height="15"><path d="M5 1v14M3.2 15h3.6M3 4.5h4M3.4 8h3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ ship:'<svg viewBox="0 0 18 12" width="17" height="11"><path d="M1.5 7h15l-2 3.5H3.5zM5 7V4h6v3M7 4V1.5M10.5 4V2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ church:'<svg viewBox="0 0 12 16" width="11" height="15"><path d="M3 15V8l3-3 3 3v7M2 15h8M6 5V1M4.6 2.4h2.8M5 15v-2.5h2V15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ castle:'<svg viewBox="0 0 14 14" width="13" height="13"><path d="M2 13V4h2v1.5h1.5V4h3v1.5H10V4h2v9zM6 13v-3h2v3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ shop:'<svg viewBox="0 0 12 14" width="11" height="13"><path d="M2 5h8l-.7 8H2.7zM4 5V3.5a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ anchor:'<svg viewBox="0 0 14 14" width="13" height="13"><path d="M7 4v9M4.5 6h5M2 9a5 4 0 0 0 10 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="2.6" r="1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ zoo:'<svg viewBox="0 0 14 14" width="13" height="13"><circle cx="7" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3.2" cy="5" r="1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="3" r="1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="3" r="1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11.6" cy="5.2" r="1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ wave:'<svg viewBox="0 0 18 12" width="17" height="11"><path d="M1 9c2-2 3.5-2 5.5 0s3.5 2 5.5 0 3.5-2 5 0M3 6.2C4 2.5 8 1 11 3c-2 .2-3 1.5-2.6 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ uni:'<svg viewBox="0 0 18 13" width="17" height="12"><path d="M1.5 5L9 1.8 16.5 5 9 8.2zM4.5 6.4v3.3c2.6 2 6.4 2 9 0V6.4M16.5 5v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ air:'<svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 1.5c.7 0 1 .6 1 1.3v3.6l5.5 3v1.4L9 9.3v3l1.6 1.2v1L8 13.8l-2.6.7v-1L7 12.3v-3l-5.5 1.5V9.4L7 6.4V2.8c0-.7.3-1.3 1-1.3z" fill="currentColor"/></svg>',
+ hosp:'<svg viewBox="0 0 16 16" width="12" height="12"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 4.5v7M10.8 4.5v7M5.2 8h5.6" stroke="currentColor" stroke-width="1.7"/></svg>'};
+const PLACES=[
+ ['Bristol',51.4545,-2.5925,'big far'],['Weston-super-Mare',51.346,-2.977,'big'],['Clevedon',51.438,-2.854,'big'],['Portishead',51.484,-2.768,'big'],
+ ['Bath',51.3811,-2.3590,'big'],['Wales',51.627,-2.90,'big nation'],
+ ['Nailsea',51.431,-2.758,'big'],['Thornbury',51.609,-2.523,'big'],['Yate',51.540,-2.411,'big'],['Keynsham',51.414,-2.498,'big'],['Cheddar',51.277,-2.779,'big'],
+ ['Winterbourne',51.522,-2.498,'sm'],['Pill',51.480,-2.689,'sm'],['Long Ashton',51.430,-2.652,'sm'],['Yatton',51.388,-2.825,'sm'],['Chew Magna',51.366,-2.609,'sm'],
+ ['Clifton',51.460,-2.620,'sm'],['Redland',51.472,-2.602,'sm'],['Bishopston',51.478,-2.592,'sm'],['Horfield',51.495,-2.585,'sm'],['Southmead',51.505,-2.596,'sm'],
+ ['Henbury',51.510,-2.630,'sm'],['Avonmouth',51.503,-2.700,'sm'],['Shirehampton',51.490,-2.680,'sm'],['Westbury-on-Trym',51.493,-2.620,'sm'],['Filton',51.510,-2.570,'sm'],
+ ['Stoke Gifford',51.518,-2.540,'sm'],['Bradley Stoke',51.533,-2.550,'sm'],['Fishponds',51.481,-2.527,'sm'],['Downend',51.493,-2.498,'sm'],['Emersons Green',51.499,-2.478,'sm'],
+ ['Kingswood',51.457,-2.505,'sm'],['Easton',51.462,-2.565,'sm'],['St George',51.459,-2.540,'sm'],['Hanham',51.445,-2.517,'sm'],['Brislington',51.435,-2.550,'sm'],
+ ['Knowle',51.429,-2.575,'sm'],['Bedminster',51.438,-2.598,'sm'],['Southville',51.444,-2.605,'sm'],['Bishopsworth',51.415,-2.617,'sm'],['Hartcliffe',51.409,-2.595,'sm'],
+ ['Whitchurch',51.405,-2.560,'sm'],['Longwell Green',51.440,-2.488,'sm'],['City centre',51.4545,-2.5925,'sm mid'],
+ ['Broadmead',51.4586,-2.5893,'xs'],['Old City',51.4545,-2.5935,'xs'],['Castle Park',51.4560,-2.5875,'xs'],['Queen Square',51.4514,-2.5958,'xs'],
+ ['Redcliffe',51.4472,-2.5900,'xs'],['Temple Meads',51.4490,-2.5808,'xs'],['Harbourside',51.4503,-2.6005,'xs'],['Cabot Circus',51.4594,-2.5845,'xs']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let beenOn=true;try{beenOn=localStorage.getItem('beenOn')!=='0'}catch(e){}
+let ADDR=0,D,V=null,map,cur='pubstops',marks=[],dots=[],shapes={},cases={},land,border,feat=[],others,dists,distLabels=[],S={};
+let openKey=null,openBtn=null,pinned=false;
+const STOPW=new Set(['the','bristol','jd','wetherspoon','pub','inn','tavern','bar','and','kitchen','hostel','clifton','theatre','triangle','social','club','house','hotel','at','co']);
+const ALIAS={'bruhaha farm tap':'farm'};
+const lev=(a,b)=>{let v=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=v[0];v[0]=i;for(let j=1;j<=b.length;j++){const t=v[j];v[j]=Math.min(v[j]+1,v[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return v[b.length]};
+const cmpk=s=>key(s).replace(/\bfourth\b/g,'iv').replace(/ /g,'');
+const sameName=(x,y)=>{const a=cmpk(x),b=cmpk(y);return a===b||(a&&b&&(a.includes(b)||b.includes(a)))||lev(a,b)<=2};
+// a venue that now trades under another name than on the poster: "Current (prev. Poster)"
+const dn=r=>r[6]&&!sameName(r[2],r[6])?`${r[2]} (prev. ${r[6]})`:r[2];
+const key=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(w=>w&&!STOPW.has(w)).join(' ');
+const kmd=(a,b,c,d)=>Math.hypot((a-c)*111.2,(b-d)*69.3);
+function fmt(x,d=0){return Number(x).toLocaleString('en-GB',{maximumFractionDigits:d,minimumFractionDigits:d})}
+const inK=(m,i)=>m.r[3][i]==='1';
+const cnt=k=>{const i=D.order.indexOf(k);return marks.filter(m=>inK(m,i)).length};
+function mix(a,b,t){const h=x=>{x=x.replace('#','');if(x.length===3)x=x.replace(/./g,'$&$&');return[0,2,4].map(j=>parseInt(x.slice(j,j+2),16))},A=h(a),Bc=h(b);return'#'+A.map((v,j)=>Math.round(v*t+Bc[j]*(1-t)).toString(16).padStart(2,'0')).join('')}
+function lum(c){const x=c.replace('#','');return(0.299*parseInt(x.slice(0,2),16)+0.587*parseInt(x.slice(2,4),16)+0.114*parseInt(x.slice(4,6),16))/255}
+/* wide screens: the pub list is always open, and reaches down to the foot of the stats beside the map */
+const WIDE=matchMedia('(min-width:900px)');
+function sizeList(){const pubs=$('pubs'),list=$('list'),facts=$('facts'),more=document.querySelector('.more');if(!pubs||!list||!facts)return;
+ if(!WIDE.matches){list.style.height='';return}
+ if(!pubs.open)pubs.open=true;
+ list.style.height='0px';
+ // everything under the list (box padding, the box below, Settings / About) has to fit above the foot of the stats too
+ const about=document.querySelector('.legal')||document.querySelector('.about'),lb=list.getBoundingClientRect().bottom,tail=(about?about.getBoundingClientRect().bottom:pubs.getBoundingClientRect().bottom)-lb;
+ list.style.height=Math.max(160,Math.round(facts.getBoundingClientRect().bottom-list.getBoundingClientRect().top-tail))+'px'}
+$('pubs').addEventListener('click',e=>{if(WIDE.matches&&e.target.closest('summary'))e.preventDefault()});
+$('pubs').addEventListener('toggle',()=>{if(WIDE.matches&&!$('pubs').open)$('pubs').open=true});
+WIDE.addEventListener('change',sizeList);addEventListener('resize',sizeList);
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(sizeList));ro.observe(document.querySelector('.top'));ro.observe($('facts'))}
+function showBeen(){$('onlywrap').hidden=!beenOn;sizeList()}
+
+/* two saved lists: "Complete" (posted on Jack's site) and the visited-but-not-posted-yet list. Both count as been to
+   everywhere; a place only on the second list is marked unposted (orange on the poster). */
+function mergeLists(v,u){
+ const ok=x=>x&&Array.isArray(x.places);
+ if(!ok(v)&&!ok(u))return v;
+ const out=ok(v)?Object.assign({},v,{places:v.places.slice()}):{updated:u.updated,list:u.list,places:[]};
+ if(ok(u)){const up=new Set(u.places.map(p=>p.id)),ids=new Set(out.places.map(p=>p.id));out.places=out.places.map(p=>up.has(p.id)?Object.assign({},p,{unposted:true}):p);for(const p of u.places)if(!ids.has(p.id))out.places.push(Object.assign({},p,{unposted:true}));out.unposted=u.places.length;out.updated2=u.updated}
+ return out}
+function matchVisited(){
+ if(!V||!Array.isArray(V.places))return;
+ const keys=marks.map(m=>[key(m.r[2]),m.r[6]?key(m.r[6]):''].filter(Boolean));
+ const isX=i=>marks[i].r[4]===3;
+ const taken=new Set();V.miss=[];
+ for(const p of V.places){
+  let k=key(p.n);k=ALIAS[k]||k;
+  const kt=k.split(' '),cand=[];
+  if(k)marks.forEach((m,i)=>{if(taken.has(i))return;
+   if(keys[i].some(c=>{if(c===k)return true;const ct=c.split(' ');const [s,l]=ct.length<=kt.length?[ct,kt]:[kt,ct];return s.length>=2&&s.every(w=>l.includes(w))}))cand.push(i)});
+  const main=cand.filter(i=>!isX(i));
+  if(main.length)cand.splice(0,cand.length,...main);
+  if(!cand.length){V.miss.push(p);continue}
+  let pick=null;
+  if(typeof p.lat==='number'&&typeof p.lon==='number'){const nr=cand.map(i=>[kmd(p.lat,p.lon,marks[i].r[0],marks[i].r[1]),i]).sort((a,b)=>a[0]-b[0]);if(nr[0][0]<0.5)pick=nr[0][1]}
+  if(pick===null){const pref=cand.filter(i=>marks[i].r[4]>=1),pool=pref.length?pref:cand;pick=pool.map(i=>[kmd(51.4545,-2.5925,marks[i].r[0],marks[i].r[1]),i]).sort((a,b)=>a[0]-b[0])[0][1]}
+  taken.add(pick);marks[pick].been=p.n;marks[pick].unposted=!!p.unposted;
+ }
+}
+
+function pal(){return{sea:css('--sea'),park:css('--park'),mway:css('--mway'),land:css('--land'),coast:css('--coast'),out:css('--out'),dist:css('--dist'),card:css('--card'),ink:css('--ink'),line:css('--line')}}
+
+function chips(){
+ $('chips').innerHTML='<span class="by" aria-hidden="true">By:</span>'+['pubstops','council','outer','greater','inner','briz','bs'].filter(k=>D.order.includes(k)).map(k=>`<button type="button" id="b-${k}" data-k="${k}" style="--c:var(--c-${k})" aria-pressed="${k===cur}"><i></i>${SHORT[k]}</button>`).join('');
+ $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.k,true)});
+}
+
+// Unselected areas: each line in a muted, greyed version of its own colour, dashed; where two or more share a
+// stretch, that stretch is one solid line whose dashes take turns in each area's colour.
+function drawOthers(p){
+ others.clearLayers();if(!D.segs)return;
+ const N=lum(p.land)<.4?'#9aa5ad':'#55595c',d=7;
+ for(const q of D.segs){
+  if(q.k.includes(cur))continue;  // under the selected line
+  const ks=q.k.filter(k=>COL[k]),n=ks.length;
+  ks.forEach((k,i)=>L.polyline(q.c,{interactive:false,color:mix(COL[k],N,.55),opacity:.9,weight:n>1?2.6:2,lineCap:'butt',lineJoin:'round',
+   dashArray:n>1?`0 ${i*d} ${d} ${(n-1-i)*d}`:'7 6'}).addTo(others));
+ }
+}
+
+function styleFeat(p){p=p||pal();
+ const zs=Math.max(.6,Math.min(2.2,(map.getZoom()-9)/3+.6));
+ feat.forEach(l=>l.setStyle(l._k==='water'?{fillColor:p.sea,fillOpacity:1,stroke:false}:l._k==='river'?{color:p.sea,weight:3.2*zs,opacity:1,fill:false,lineCap:'round'}
+  :l._k==='park'?{fillColor:p.park,fillOpacity:map.getZoom()>=12?.9:0,stroke:false}:l._k==='mcase'?{color:p.land,weight:4.6*zs,opacity:1,fill:false}:{color:p.mway,weight:2.6*zs,opacity:.95,fill:false}));
+}
+function styleAll(){
+ const p=pal(),i=D.order.indexOf(cur);
+ land.setStyle({fillColor:p.land,fillOpacity:1,color:p.coast,weight:1.3});
+ dists.setStyle({color:p.dist,weight:2.2,fill:false,dashArray:'0.1 5',lineCap:'round',lineJoin:'round'});  // postcode district lines: dotted, so they don't read as another area's dashed line
+ styleFeat(p);
+ if(border)border.setStyle({color:p.out,weight:1.6,opacity:.9,fill:false,dashArray:'8 5'});
+ const showD=cur==='bs'||cur==='briz';
+ if(showD&&!map.hasLayer(dists)){dists.addTo(map);distLabels.forEach(l=>l.addTo(map))}
+ if(!showD&&map.hasLayer(dists)){map.removeLayer(dists);distLabels.forEach(l=>map.removeLayer(l))}
+ for(const k of D.order){
+  const on=k===cur;
+  cases[k].setStyle(on?{color:p.line,weight:8.5,opacity:1,fill:false}:{opacity:0,weight:0,fill:false});
+  shapes[k].setStyle(on?{color:COL[k],weight:4.5,opacity:1,fill:true,fillColor:COL[k],fillOpacity:.1,dashArray:null}
+                        :D.segs?{opacity:0,weight:0,fill:false,dashArray:null}:{color:p.out,weight:1.4,opacity:.7,fill:false,dashArray:'6 6'});
+  if(on){cases[k].bringToFront();shapes[k].bringToFront()}
+ }
+ drawOthers(p);
+ const ps=cur==='pubstops',C=COL[cur],B=!!(beenOn&&V&&V.places),L1=p.line,front=[],W=mix(C,p.card,lum(p.card)<.4?.45:.3);
+ marks.forEach(m=>{
+  const r=m.r,k=r[4],inside=r[3][i]==='1',been=!!m.been;
+  if(k>=2){const vis=!ps||k===2||(beenOn&&been);if(vis&&!map.hasLayer(m))m.addTo(map);if(!vis&&map.hasLayer(m))map.removeLayer(m);if(!vis)return}
+  let st;
+  const fill=!B||been?C:W;
+  if(!inside)st={radius:2.6,fillColor:p.out,fillOpacity:.9,color:p.out,weight:0,dashArray:null};
+  else if(!ps)st={radius:4.4,fillColor:fill,fillOpacity:1,color:L1,weight:1.1,dashArray:null};
+  else if(k===1)st={radius:5.6,fillColor:fill,fillOpacity:1,color:L1,weight:1.6,dashArray:null};
+  else if(k===2)st={radius:5.6,fillColor:fill,fillOpacity:1,color:L1,weight:1.6,dashArray:null};
+  else st={radius:3.3,fillColor:fill,fillOpacity:1,color:L1,weight:.9,dashArray:null};
+  m.setStyle(st);
+  if(inside){m.bringToFront();if(B&&been)front.push(m)}
+ });
+ front.forEach(m=>m.bringToFront());
+ const sw=(s,t)=>`<span><i style="${s}"></i>${t}</span>`,
+  dot=(bg,o='solid',sz=10)=>`width:${sz}px;height:${sz}px;background:${bg};border:1.5px ${o} ${L1};box-sizing:border-box`,
+  grey=`width:7px;height:7px;background:${p.out}`;
+ let lg;
+ if(ps)lg=B
+  ?sw(dot(C),'Been to')+sw(dot(W),'Not been yet')+sw(dot('transparent','solid',7),'Not on poster')+sw(grey,'Outside zone')
+  :sw(dot(C),'On poster')+sw(dot(C,'solid',7),'Not on poster, within zone')+sw(grey,'Outside zone');
+ else lg=B
+  ?sw(dot(C),'Been to')+sw(dot(W),'Not been yet')+sw(grey,'Outside')
+  :sw(dot(C),'Inside')+sw(grey,'Outside');
+ $('legend').innerHTML=lg;
+}
+
+/* the pint: the empty glass with the full one revealed from the bottom up.
+   Up to 88% the beer rises with a wavy head of foam on it; the last stretch tops it off,
+   the foam rising out of the glass into the full head. Fractions are of the picture's height. */
+const PT={top:.321,bot:.913,head:.075,split:.88,body:77}; // body: the glass ends and the handle starts at 77% across
+let pintP=0,pintRaf=0;
+function wave(y,amp,ph,r=100){const pts=[];for(let i=0;i<=20;i++){const x=i*r/20;pts.push(`${x}% ${((y+amp*Math.sin(i*1.3+ph))*100).toFixed(2)}%`)}return pts}
+function clip(el,v){el.style.webkitClipPath=v;el.style.clipPath=v}
+function pintDraw(p){
+ const beer=$('pbeer'),head=$('phead');if(!beer)return;
+ if(p<=0.001){clip(beer,'inset(100% 0 0 0)');clip(head,'inset(100% 0 0 0)');return}
+ if(p>=.999){clip(beer,'none');clip(head,'inset(100% 0 0 0)');return}
+ let c;
+ if(p<PT.split){const t=p/PT.split;c=PT.bot-t*(PT.bot-PT.top)}
+ else{const u=(p-PT.split)/(1-PT.split);c=PT.top*(1-u)}
+ // the beer: everything below the level, inside the glass body only (not the handle)
+ clip(beer,`inset(${(c*100).toFixed(2)}% ${100-PT.body}% 0 0)`);
+ // the foam head: a band just above the level, with a wavy top
+ const hh=PT.head*Math.min(1,p*6);
+ clip(head,`polygon(${wave(c-hh,.009,1.7).join(',')},100% ${(c*100+.5).toFixed(2)}%,0 ${(c*100+.5).toFixed(2)}%)`);
+}
+function pintTo(target){cancelAnimationFrame(pintRaf);const from=pintP,t0=performance.now(),dur=1400;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){pintP=target;pintDraw(target);return}
+ const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);pintP=from+(target-from)*e;pintDraw(pintP);if(k<1)pintRaf=requestAnimationFrame(step)};
+ pintRaf=requestAnimationFrame(step)}
+/* stretch the big number so its digits run from the top of the question's first line to the foot of its last */
+const _mc=document.createElement('canvas').getContext('2d');
+function alignBig(){
+ const q=$('q'),n=$('n');if(!q||!n||!n.textContent)return;
+ n.style.transform='';
+ const ink=(el,text,lines)=>{const cs=getComputedStyle(el);_mc.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const m=_mc.measureText(text),fs=parseFloat(cs.fontSize),lh=parseFloat(cs.lineHeight)||fs*1.2,
+   fa=m.fontBoundingBoxAscent??fs*.8,fd=m.fontBoundingBoxDescent??fs*.2,bl=(lh-(fa+fd))/2+fa,r=el.getBoundingClientRect();
+  return {top:r.top+bl-m.actualBoundingBoxAscent,bot:r.top+bl+(lines-1)*lh+(lines>1?0:m.actualBoundingBoxDescent),r}};
+ const a=ink(q,'H',3),b=ink(n,n.textContent,1),sw=(parseFloat(getComputedStyle(n).webkitTextStrokeWidth)||0)/2;b.top-=sw;b.bot+=sw;const h=b.bot-b.top;if(!(h>0))return;
+ const s=Math.min(1.6,Math.max(1,(a.bot-a.top)/h)),dy=a.top-b.r.top-(b.top-b.r.top)*s;
+ n.style.transformOrigin='50% 0';n.style.transform=`translateY(${dy.toFixed(1)}px) scaleY(${s.toFixed(3)})`;
+}
+addEventListener('resize',alignBig);if(document.fonts)document.fonts.ready.then(alignBig);
+/* the poster's lines: a line is complete once every stop on it is been to (posted or not yet).
+   An interchange stop counts for each line it serves. */
+function lineProg(){
+ const st=D.pstops||[],been=i=>{const r=st[i]?st[i][3]:-1,m=r>=0?marks[r]:null;return !!(m&&m.been)};
+ const rows=(D.plines||[]).map(([n,c,ids])=>({n,c,t:ids.length,x:ids.filter(been).length}));
+ return {rows,done:rows.filter(r=>r.t&&r.x===r.t).length,total:rows.length}}
+/* pubs and bars inside the Pubstops zone that aren't on the poster: those in the map data, plus any place from your
+   saved lists that the map didn't know and pinned from its address (so it only grows when a new place is saved) */
+function notOnPoster(){const i=D.order.indexOf('pubstops');return (D.not_on_poster_in_zone||0)+marks.filter(m=>m.r[4]===3&&m.r[3][i]==='1').length}
+function notOnPB(){const n=notOnPoster()-(D.not_on_poster_in_zone||0);return `Pubs and bars inside the Pubstops zone (the green line on the map) that the poster leaves out: ${fmt(D.not_on_poster_in_zone||0)} from the map data`+(n?`, plus ${fmt(n)} from your saved lists that weren’t in it`:'')+`. A place you save that the map doesn’t already know is added here, so this only grows when you add a new one.`}
+function bestLine(lp){return lp.rows.filter(r=>r.t&&r.x<r.t).sort((a,b)=>b.x/b.t-a.x/a.t||b.t-a.t)[0]}   // complete lines are shown as pills instead, so this is the best one still to finish
+function stat(){
+ const k=cur,c=cnt(k),a=(D.land_area||D.areas)[k],tot=cnt('bs'),ps=k==='pubstops',i=D.order.indexOf(k);
+ $('stat').style.setProperty('--c','var(--c-'+k+')');
+ $('n').textContent=fmt(ps?D.poster_total:c);alignBig();drawPosterMarks();requestAnimationFrame(sizeList);
+ $('lname').textContent=SHORT[k];
+ $('lab').textContent=LAB[k];
+ const facts=ps
+  ?[[UL,fmt(ua(a),ua(a)<10?1:0)],['per '+UL,fmt(c/ua(a),c/ua(a)<1?2:1)],['of all in BS',fmt(100*c/tot)+'%'],['On poster',fmt(D.poster_matched+D.est.length)],['Not on poster, within zone',fmt(notOnPoster())]]
+  :[[UL,fmt(ua(a),ua(a)<10?1:0)],['per '+UL,fmt(c/ua(a),c/ua(a)<1?2:1)],['of all in BS',fmt(100*c/tot)+'%']];
+ let lead='';
+ if(PREF.view==='poster'){   // poster view: counts only, no land-area figures
+  const t=D.ptypes||{},lp=lineProg();
+  const pills=lp.rows.filter(r=>r.t&&r.x===r.t).map(r=>`<i class="pill" style="background:${esc(r.c)}" title="${esc(r.n)} line"></i>`).join('');
+  facts.splice(0,4,['lines complete',fmt(lp.done),' / '+fmt(lp.total),'',pills?`<span class="pills" aria-label="Complete: ${esc(lp.rows.filter(r=>r.t&&r.x===r.t).map(r=>r.n).join(', '))}">${pills}</span>`:''],(b=>b?[`${b.n} · most complete`,fmt(100*b.x/b.t)+'%','',b.c]:['every line complete','🍺'])(bestLine(lp)));
+  facts[facts.length-1]=['Not on poster but in Bristol',fmt(notOnPoster())];
+  lead=`<div class="split">${[['p','pubs'],['b','bars'],['r','restaurants & cafés'],['v','venues']].map(([k,l])=>`<span><b>${fmt(t[k]||0)}</b><small>${esc(l)}</small></span>`).join('')}</div>`}
+ $('facts').classList.toggle('pv',!!lead);
+ $('facts').innerHTML=lead+facts.map(([t,v,x,c,h])=>`<div><dd>${esc(v)}${x?`<small>${esc(x)}</small>`:''}</dd>${h||''}<dt>${c?`<i class="sw" style="background:${c}"></i>`:''}${esc(t)}</dt></div>`).join('')+'<button class="i" type="button" data-info="facts" aria-label="About these figures" aria-expanded="false">i</button>';
+ const has=beenOn&&V&&Array.isArray(V.places);
+ $('been').hidden=!has;
+ if(has){
+  const pool=marks.filter(m=>ps?(m.r[4]===1||m.r[4]===2):inK(m,i)),x=pool.filter(m=>m.been).length,y=ps?D.poster_total:c,pct=y?100*x/y:0;
+  const more=ps?marks.filter(m=>m.been&&inK(m,i)&&(m.r[4]===0||m.r[4]===3)).length:0;
+  S={x,y,more,ps};
+  $('bx').textContent=fmt(x);$('by').textContent=fmt(y);
+  $('bbar').setAttribute('aria-valuenow',Math.round(pct));$('bpct').textContent=fmt(pct)+'%';
+  pintTo(x?Math.min(pct,100)/100:0);
+  $('bmore').textContent=more?`+${more} more inside the zone, not on the poster`:'';$('bmore').hidden=!more;
+ }
+ $('listsum').textContent=ps?`Pubs and bars in the zone · ${fmt(D.poster_total+notOnPoster())}`:`Pubs and bars inside the line · ${fmt(c)}`;
+ list();
+ if(openKey&&openKey!=='about'&&openKey!=='settings')closePop();
+}
+
+function list(){
+ const i=D.order.indexOf(cur),q=$('find').value.trim().toLowerCase(),only=beenOn&&$('onlybeen').checked;
+ const rows=marks.filter(m=>m.r[3][i]==='1'&&(cur!=='pubstops'||m.r[4]<3||(beenOn&&m.been))&&(!only||m.been)&&(!q||dn(m.r).toLowerCase().includes(q))).sort((a,b)=>a.r[2].localeCompare(b.r[2]));
+ $('list').innerHTML=rows.length?rows.map(m=>`<li><button type="button" data-i="${m.idx}">${esc(dn(m.r))}${(()=>{const t=[];if(cur==='pubstops')t.push(['Not on poster','On poster','On poster','Not on poster'][m.r[4]]);else if(m.r[4]===3)t.push('Not in pub data');const mug=beenOn&&m.been?(m.unposted?'<img class="mugi" src="pint-es.webp" alt="Been, not posted yet" title="Not posted yet">':'<img class="mugi" src="pint-s.webp" alt="Been">'):beenOn?'<span class="mugi" aria-hidden="true"></span>':'';return (t.length?'<em>'+t.join(' · ')+'</em>':'')+mug})()}</button></li>`).join(''):'<li style="padding:8px 2px;color:var(--muted);font-size:13px">Nothing matches that name inside this line.</li>';
+}
+
+/* info pop-ups: tap to pin, hover to peek */
+/* settings: units and theme, remembered on this device */
+/* second view: the Pubstops poster itself, pan and zoom like the map */
+/* the poster's stops: an invisible box over each stop's name, tied to the same pub as on the map; been-to ones are
+   highlighted like a marker pen, and any stop can be tapped for its name */
+let pLayer=null,pSig='';
+function drawPosterMarks(){
+ if(!pmap||!D||!D.pstops||!marks.length)return;
+ const sig=marks.map(m=>m.been?(m.unposted?2:1):0).join('');if(sig===pSig&&pLayer)return;pSig=sig;
+ if(pLayer)pLayer.remove();pLayer=L.layerGroup().addTo(pmap);
+ const H=1417;let n=0,nu=0;
+ for(const [i,name,box,row] of D.pstops){
+  if(!Array.isArray(box))continue;
+  const m=row>=0?marks[row]:null,been=!!(m&&m.been),up=been&&m.unposted;if(been){n++;if(up)nu++}
+  const polys=typeof box[0]==='number'?[[[box[0]-3,box[1]-3],[box[0]+box[2]+3,box[1]-3],[box[0]+box[2]+3,box[1]+box[3]+3],[box[0]-3,box[1]+box[3]+3]]]:box;
+  const shp=L.polygon(polys.map(p=>p.map(([x,y])=>[H-y,x])),{stroke:false,fillColor:up?'#ed7811':'#2fb344',fillOpacity:been?(up?.45:.5):0,className:been?'pbeen':'',smoothFactor:0});
+  shp.bindPopup(()=>`<b>${esc(m?dn(m.r):name)}</b>`+(m&&m.r[2]!==name&&!(m.r[6])?`<br>On the poster as ${esc(name)}`:'')+`<br>${been?(up?'<b>You’ve been here</b><br>Not posted yet':'<b>You’ve been here</b>'):'Not been yet'}`,{closeButton:false});
+  shp.addTo(pLayer);
+ }
+ const t=document.getElementById('plegt'),t2=document.getElementById('plegu'),th=document.getElementById('plegh');
+ if(t)t.textContent=nu?`Posted · ${n-nu}`:`Been to · ${n} of ${D.pstops.length}`;
+ if(t2){t2.textContent=`Not posted yet · ${nu}`;t2.parentNode.hidden=!nu}
+ if(th){th.textContent=`Been to · ${n} of ${D.pstops.length}`;th.hidden=!nu}
+}
+let pmap=null;
+function pfit(){const el=document.getElementById('pmap'),W=1984,H=1417,h=el.clientHeight||H,z=Math.log2(h/H);pmap.options.minZoom=Math.min(z,Math.log2((el.clientWidth||W)/W))-.75;pmap.setView([H/2,W/2],z,{animate:false})}   // set directly: setMinZoom would start a zoom animation that lands after this
+function setView(){const pv=PREF.view==='poster',box=document.querySelector('.mapcard'),el=document.getElementById('pmap');if(!el)return;
+ el.hidden=!pv;box.classList.toggle('poster',pv);document.body.classList.toggle('posterview',pv);
+ if(pv&&typeof cur!=='undefined'&&cur!=='pubstops'){const b=document.getElementById('b-pubstops');if(b)b.click()}   // the poster is the Pubstops zone
+ if(pv&&!pmap&&window.L){const W=1984,H=1417,b=[[0,0],[H,W]];
+  pmap=L.map(el,{crs:L.CRS.Simple,minZoom:-4,maxZoom:2,zoomSnap:0,zoomDelta:.5,attributionControl:false,maxBoundsViscosity:.8});
+  L.imageOverlay('poster.webp',b,{alt:'Pubstops of Bristol poster'}).addTo(pmap);pmap.setMaxBounds(L.latLngBounds(b).pad(.3));
+  pmap._pb=b;pmap.setView([H/2,W/2],-2);
+  // open with the poster's height filling the box, and keep it so while the page settles, until it's first touched
+  ['pointerdown','wheel','touchstart','keydown'].forEach(e=>el.addEventListener(e,()=>{pmap._touched=1},{passive:true}));
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(pmap&&!pmap._touched&&!el.hidden&&el.clientHeight){pmap.invalidateSize();pfit()}}).observe(el)}
+ if(pv&&pmap)setTimeout(()=>{pmap.invalidateSize();drawPosterMarks();if(!pmap._touched)pfit()},0);
+ if(!pv&&typeof map!=='undefined'&&map)setTimeout(()=>map.invalidateSize(),0)}
+const PREF=(()=>{try{return JSON.parse(localStorage.getItem('pubstops-prefs'))||{}}catch(e){return {}}})();
+let UL='km²';const ua=a=>PREF.units==='mi'?a*0.386102:a;
+function applyPrefs(){UL=PREF.units==='mi'?'sq mi':'km²';if(typeof setView==='function')setView();
+ if(PREF.theme==='dark'||PREF.theme==='light')document.documentElement.dataset.theme=PREF.theme;else delete document.documentElement.dataset.theme;}
+applyPrefs();
+function savePrefs(){try{localStorage.setItem('pubstops-prefs',JSON.stringify(PREF))}catch(e){}}
+function settingsHTML(){const o=(g,v,t,cur)=>`<button type="button" data-set="${g}" data-v="${v}" aria-pressed="${cur===v}">${t}</button>`,u=PREF.units||'km',th=PREF.theme||'system';
+ return `<p><b>Settings</b></p><div class="opt"><b>Units</b><div>${o('units','km','Kilometres',u)}${o('units','mi','Miles',u)}</div></div>`+
+  `<div class="opt"><b>Map view</b><div>${o('view','map','Map',PREF.view||'map')}${o('view','poster','Pubstops',PREF.view||'map')}</div></div>`+
+  `<div class="opt"><b>Appearance</b><div>${o('theme','system','System',th)}${o('theme','light','Light',th)}${o('theme','dark','Dark',th)}</div></div>`}
+function info(k){
+ const ps=cur==='pubstops';
+ if(k==='settings')return settingsHTML();
+ if(k==='legal')return `<p><b>Unofficial fan project</b><br>Bristol Pubstops is a personal, non-commercial project by Jack. It is not affiliated with, endorsed by or sponsored by JJM Designs Ltd or Pubstops.</p><p><b>Copyright and trade marks</b><br>The “Pubstops of Bristol” poster, its design and artwork, and the Pubstops® name and logo shown on it belong to JJM Designs Ltd. The poster is shown here for personal, non-commercial reference only. No ownership of it is claimed, and all rights remain with JJM Designs Ltd.</p><p><b>Please don’t reproduce it</b><br>Do not copy, download, print, share or otherwise reproduce the poster, or any part of its design, from this site.</p><p><b>No money is made</b><br>This site has no adverts, sales, sponsorship or affiliate links, and earns nothing from the link below.</p><p><b>Support JJM Designs</b><br>If you enjoy this map, please support the people who made the poster and <a href="https://pubstops.co.uk/index.php?route=product/product&amp;product_id=213" target="_blank" rel="noopener">buy the Bristol poster from pubstops.co.uk</a>.</p><p><b>Changes and removal</b><br>If you hold the rights and would like anything changed or taken down, please get in touch on Instagram at <a href="https://www.instagram.com/bristolpubstops" target="_blank" rel="noopener">@BristolPubstops</a> and it will be done promptly.</p><p>Map data credits are under <b>About the data</b>.</p>`;
+ if(k==='about')return `<p><b>Bristol Pubstops</b><br>Maps every pub in and around Bristol and counts them inside five lines.</p>
+  <p><b>Pubs and bars</b><br>Every named pub in OpenStreetMap, extracted 26 October 2026. Plus bars and venues it doesn’t tag as pubs that are on the Pubstops poster or on your saved list, pinned from their address. Other bars aren’t included.</p><p><b>Addresses</b><br>Looked up from food hygiene, CAMRA and venue listings, and placed by postcode using the ONS Postcode Directory (Feb 2026).</p>
+  <p><b>Lines</b><br>Council area from ONS, clipped to the coast and the tidal Avon. BS postcodes from district outlines; Briz is 18 of them (BS8 only east of the river), kept to the shore and the Bristol bank of the Avon. The background map of England and Wales is from ONS council outlines. The tidal Avon and New Cut come from the same outlines; the harbour, Feeder Canal, parks and motorways are traced by hand for reference. The Ring Road and City Centre are traced by hand. Greater Bristol joins the Ring Road, the south of the council area, South Gloucestershire ward outlines (ONS, 2013) and built-up areas from postcodes for Avonmouth and Whitchurch. The Pubstops zone is drawn around the poster’s stops. Where two lines run close through open ground, one follows the other; they only part where a pub or bar sits between them, so tidying the lines never moved a venue in or out. Areas are land only.</p>
+  <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) and the Office for National Statistics (OGL). Contains OS data © Crown copyright and database right.</p>`;
+ if(k==='line')return `<p><b>${esc(SHORT[cur])}</b><br>${esc(DESC[cur])}</p>`+((cur==='outer'||cur==='inner')?'<p>This line is traced by hand from the roads’ route, so a pub right beside it may fall the other way.</p>':cur==='greater'?'<p>Part of this line follows the hand-traced Ring Road, so a pub right beside it may fall the other way.</p>':'');
+ if(k==='facts'&&PREF.view==='poster'){const t=D.ptypes||{},lp=lineProg(),rows=lp.rows.slice().sort((a,b)=>b.x/b.t-a.x/a.t||a.t-b.t);
+  return `<p><b>Lines complete</b><br>A line is complete once you’ve been to every stop on it (posted or not yet). A stop where lines meet counts for each of them. ${fmt(lp.done)} of ${fmt(lp.total)} so far, and the <b>most complete</b> is the unfinished one with the biggest share of its stops been to. Each finished line gets a coloured pill beside the count:</p>`
+  +`<ul class="lines">${rows.map(r=>`<li><i style="background:${r.c}"></i><span>${esc(r.n)}</span><em>${fmt(r.x)} / ${fmt(r.t)}</em></li>`).join('')}</ul>`
+  +`<p><b>Pubs, bars, restaurants &amp; venues</b><br>Of the ${fmt(D.poster_total)} stops on the poster, `+`${fmt(t.p||0)} are pubs, ${fmt(t.b||0)} are bars (brewery taprooms included), ${fmt(t.r||0)} are restaurants and cafés, and ${fmt(t.v||0)} are venues: arts centres, music and sports venues, and clubs.</p>`+`<p>Every stop that OpenStreetMap tags as a pub counts as a pub. The others were sorted by what each place is, so a few could go either way.</p>`+`<p><b>Not on poster but in Bristol</b><br>${notOnPB()}</p>`}
+ if(k==='facts'){const a=(D.land_area||D.areas).pubstops,c=cnt('pubstops');return ps
+  ?`<p><b>${UL}</b> is the land the green zone covers (water left out), about ${fmt(a/(D.land_area||D.areas).council,1)} times the council area. <b>Per ${UL}</b> and <b>of all in BS</b> count every pub and bar inside the zone (${fmt(c)}), as for the other lines; that’s ${fmt(D.poster_total/ua(a),1)} poster stops per ${UL}.</p><p><b>On poster</b><br>${fmt(D.poster_matched-ADDR)} matched by name to a pub in the map data, and ${fmt(ADDR)} bars and venues pinned from their address (to the postcode, usually within about 100 m).</p><p><b>Not on poster, within zone</b><br>${notOnPB()}</p>`
+  :`<p><b>${UL}</b> is the land area inside the line (water left out), and <b>per ${UL}</b> how densely packed the pubs and bars are. <b>Of all in BS</b> is this line’s share of the ${fmt(cnt('bs'))} pubs and bars in the BS postcode area.</p><p>The counts include ${fmt(cnt(cur)-D.counts[cur])} bars and venues the pub data leaves out: poster stops and places from your list pinned from their address.</p>`;}
+ if(k==='been'){
+  const dt=V&&V.updated?new Date(V.updated+'T12:00:00'):null;
+  return `<p><b>${fmt(S.x||0)} of ${fmt(S.y||0)}</b><br>${S.ps?'Poster stops':'Pubs and bars inside this line'} that are on your Google Maps list “${esc(V&&V.list||'saved places')}”.</p>`+
+   (S.more?`<p>${S.ps?`${S.more} other place${S.more>1?'s':''} you’ve been inside the zone aren’t on the poster.`:`${S.more} other place${S.more>1?'s':''} you’ve been inside this line are bars or venues that aren’t in the pub data. They’re coloured in on the map but aren’t counted in the pint.`}</p>`:'')+
+   `<p>${V?V.places.length:0} saved places in all${dt&&!isNaN(dt)?`, updated ${esc(dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}`:''}${V&&V.unposted?`, ${V.unposted} of them on the “yet to post” list (orange on the poster)`:''}. Both lists refresh every Monday morning.</p>`;
+ }
+ return '';
+}
+function place(btn){
+ const pop=$('pop'),r=btn.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,row=(btn.closest('.facts')||btn).getBoundingClientRect();
+ const x=Math.min(Math.max(12,r.left+r.width/2-w/2),window.innerWidth-w-12);
+ let y=row.bottom+10;if(y+h>window.innerHeight-8&&row.top-h-10>8)y=row.top-h-10;
+ pop.style.left=(x+window.scrollX)+'px';pop.style.top=(y+window.scrollY)+'px';
+}
+function openPop(btn,pin){
+ const pop=$('pop');
+ if(openBtn&&openBtn!==btn)openBtn.setAttribute('aria-expanded','false');
+ pop.innerHTML=info(btn.dataset.info);pop.hidden=false;openKey=btn.dataset.info;openBtn=btn;pinned=!!pin;btn.setAttribute('aria-expanded','true');place(btn);
+}
+function closePop(){$('pop').hidden=true;if(openBtn)openBtn.setAttribute('aria-expanded','false');openKey=null;openBtn=null;pinned=false}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.i');
+ if(b){e.stopPropagation();if(openBtn===b&&pinned)closePop();else openPop(b,true);return}
+ if(!e.target.closest('#pop'))closePop();
+});
+const hov=matchMedia('(hover:hover) and (pointer:fine)');
+document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.i');if(b&&!b.classList.contains('set')&&hov.matches&&!pinned)openPop(b,false)});
+document.addEventListener('mouseout',e=>{const b=e.target.closest&&e.target.closest('.i');if(b&&!b.classList.contains('set')&&hov.matches&&!pinned&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('#pop')))closePop()});
+$('pop').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;e.stopPropagation();PREF[b.dataset.set]=b.dataset.v;savePrefs();applyPrefs();
+ if(typeof stat==='function'&&D)stat();$('pop').innerHTML=settingsHTML();if(openBtn)place(openBtn)});
+$('pop').addEventListener('mouseleave',()=>{if(!pinned)closePop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openBtn){const b=openBtn;closePop();b.focus()}});
+addEventListener('resize',()=>{if(openBtn)place(openBtn)});
+document.querySelector('.more').addEventListener('scroll',()=>{if(openBtn)place(openBtn)},{passive:true});
+
+function fit(k,fly){const o={paddingTopLeft:[12,12],paddingBottomRight:[12,$('legend').offsetHeight+28]},b=shapes[k].getBounds();fly?map.flyToBounds(b,{...o,duration:.6}):map.fitBounds(b,o)}
+function select(k,fly){
+ cur=k;
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ styleAll();stat();
+ if(fly)fit(k,true);
+}
+
+function popup(m){
+ const r=m.r,ins=D.order.filter((k,i)=>r[3][i]==='1').map(k=>SHORT[k]);
+ const been=beenOn&&m.been?'<br><b>You’ve been here</b>':'';
+ if(r[4]===3)return `<b>${esc(r[2])}</b>${been}<br>Not in the pub data or on the poster`+(r[7]?`<br>Pinned from its address: ${esc(r[7])}`:'<br>Pinned from its street address');
+ 
+ return `<b>${esc(dn(r))}</b><br>${ins.length?esc(ins.join(' · ')):'Outside all five lines'}`+(r[4]===1?'<br>On the Pubstops poster':'')+(r[7]?`<br>Pinned from its address: ${esc(r[7])}`:'')+been;
+}
+
+function zoomCls(){const z=map.getZoom(),c=map.getContainer().classList;c.toggle('z-lo',z<12);c.toggle('z-hi',z>=12);c.toggle('z-noxs',z<14);c.toggle('z-xs',z>=14)}
+
+/* saved places the map data doesn't know: the weekly update adds each new venue's postcode (pc) or position (pin) */
+function inRing(x,y,ring){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,yi]=ring[i],[xj,yj]=ring[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function inPoly(x,y,poly){if(!inRing(x,y,poly[0]))return false;for(let h=1;h<poly.length;h++)if(inRing(x,y,poly[h]))return false;return true}
+function inGeom(x,y,g){return g.type==='Polygon'?inPoly(x,y,g.coordinates):g.type==='MultiPolygon'?g.coordinates.some(q=>inPoly(x,y,q)):false}
+async function pinMissing(){
+ const want=V.miss.filter(p=>p&&(Array.isArray(p.pin)||typeof p.pc==='string'));
+ if(!want.length)return;
+ let PCS={};
+ if(want.some(p=>!Array.isArray(p.pin)))PCS=await fetch('postcodes.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+ const pinned=new Set();
+ for(const p of want){
+  let ll=Array.isArray(p.pin)&&p.pin.length===2&&p.pin.every(v=>typeof v==='number'&&isFinite(v))?p.pin:null;
+  if(!ll&&p.pc){const c=PCS[String(p.pc).toUpperCase().replace(/\s+/g,' ').trim()];if(Array.isArray(c))ll=c}
+  if(!ll||Math.abs(ll[0]-51.45)>1||Math.abs(ll[1]+2.6)>1.5)continue;
+  const [la,lo]=ll,r=[la,lo,p.n,D.order.map(k=>inGeom(lo,la,D.shapes[k])?'1':'0').join(''),3,null,null,(p.addr||'')+(p.pc&&p.addr&&!String(p.addr).includes(p.pc)?', '+p.pc:'')];
+  const m=L.circleMarker([la,lo],{radius:3});m.r=r;m.idx=marks.length;m.been=p.n;m.unposted=!!p.unposted;m.bindPopup(()=>popup(m));marks.push(m);pinned.add(p);
+ }
+ V.miss=V.miss.filter(p=>!pinned.has(p));
+}
+
+async function build(){
+ map=L.map('map',{preferCanvas:true,zoomSnap:.25,minZoom:9,maxZoom:17,attributionControl:true}).setView([51.455,-2.59],11);
+ map.attributionControl.setPrefix(false).addAttribution('© OpenStreetMap contributors · ONS');
+ land=L.geoJSON(D.land,{interactive:false}).addTo(map);
+ border=D.border?L.geoJSON(D.border,{interactive:false}).addTo(map):null;
+ if(D.features){const F=D.features,g=(x,k)=>{const l=L.geoJSON(x,{interactive:false}).addTo(map);l._k=k;feat.push(l)};
+  g(F.water,'water');g(F.rivers,'river');F.parks.forEach(p=>g(p.g,'park'));F.motorways.forEach(m=>g(m.g,'mcase'));F.motorways.forEach(m=>g(m.g,'mway'));
+  F.parks.forEach(p=>{const c=L.geoJSON(p.g).getBounds().getCenter();L.marker(c,{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="place sm parkl">${esc(p.n)}</div>`,iconSize:null})}).addTo(map)});
+  [...F.motorways.map(m=>{const cs=m.g.coordinates,c=cs[Math.floor(cs.length*(m.n==='M32'?.5:.35))];return [m.n,c[1],c[0]]}),['M5',51.6250,-2.4510],['M5',51.3700,-2.9050],['M4',51.5000,-2.4250]].forEach(([n,la,lo])=>{const m={n};L.marker([la,lo],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="place mshield">${m.n}</div>`,iconSize:null})}).addTo(map)});}
+ dists=L.geoJSON({type:'FeatureCollection',features:D.districts.map(d=>({type:'Feature',properties:{},geometry:d.g}))},{interactive:false});
+ distLabels=D.districts.map(d=>L.marker(d.c,{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="place pc">${esc(d.n)}</div>`,iconSize:null})}));
+ others=L.layerGroup().addTo(map);  // the unselected areas' lines, drawn under the selected one
+ for(const k of D.order){cases[k]=L.geoJSON(D.shapes[k],{interactive:false}).addTo(map);shapes[k]=L.geoJSON(D.shapes[k],{interactive:false}).addTo(map)}
+ /* Clifton Suspension Bridge: a full-colour picture spanning the gorge, shown when zoomed in.
+    It scales with the map but a little less than it: slightly bigger when zoomed out, slightly smaller when zoomed in */
+ {const lat=51.4549,lon=-2.6279,w0=550,iw=1344,ih=756,deck=520,z0=14,k=.5,cos=Math.cos(lat*Math.PI/180);
+  {const bp=map.createPane('bridge');bp.style.zIndex=450;bp.style.pointerEvents='none';}
+  const bounds=z=>{const w=w0*Math.pow(2,-k*(z-z0)),dl=w/(111320*cos),hm=w*ih/iw/111320;
+   return [[lat-hm*(ih-deck)/ih,lon-dl/2],[lat+hm*deck/ih,lon+dl/2]]};
+  const csb=L.imageOverlay('clifton.webp',bounds(map.getZoom()),{pane:'bridge',alt:'Clifton Suspension Bridge',className:'csb'}).addTo(map);
+  map.on('zoomanim',e=>csb.setBounds(bounds(e.zoom)));map.on('zoomend',()=>csb.setBounds(bounds(map.getZoom())));}
+ POIS.forEach(([n,la,lo,k])=>L.marker([la,lo],{keyboard:false,title:n,alt:n,icon:L.divIcon({className:'poi-w',html:`<div class="poi">${POI_SVG[k]}</div>`,iconSize:null})}).bindPopup(`<b>${esc(n)}</b>`,{closeButton:false,className:'poi-pop'}).addTo(map));
+ PLACES.forEach(([n,la,lo,c])=>L.marker([la,lo],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="place ${c}">${esc(n)}</div>`,iconSize:null})}).addTo(map));
+ const rows=D.pubs.concat(D.est.map(([la,lo,n,f])=>[la,lo,n,f,2]),(D.extra||[]).map(([la,lo,n,f])=>[la,lo,n,f,3]));
+ marks=rows.map((r,idx)=>{const m=L.circleMarker([r[0],r[1]],{radius:3});m.r=r;m.idx=idx;m.bindPopup(()=>popup(m));return r[4]>=2?m:m.addTo(map)});
+ map.on('zoomend',zoomCls);map.on('zoomend',()=>styleFeat());
+ map.on('movestart',()=>{if(openBtn&&!pinned)closePop()});
+ zoomCls();
+ if(V&&Array.isArray(V.places)){
+  matchVisited();
+  await pinMissing();
+  $('togwrap').hidden=false;$('beenOn').checked=beenOn;
+  $('beenOn').addEventListener('change',e=>{beenOn=e.target.checked;try{localStorage.setItem('beenOn',beenOn?'1':'0')}catch(_){}showBeen();styleAll();stat()});
+  showBeen();
+ }
+ chips();select('pubstops',false);fit('pubstops',false);
+ $('onlybeen').addEventListener('change',list);
+ $('find').addEventListener('input',list);
+ // easier tapping: a tap on empty map opens the nearest dot within reach (larger reach on touch screens);
+ // if two dots are almost exactly as close, nothing opens so the user can zoom in
+ map.on('click',e=>{const R=matchMedia('(pointer:coarse)').matches?26:14,pt=e.containerPoint;let best=null,d1=1e9,d2=1e9;
+  for(const m of marks){if(!map.hasLayer(m))continue;const d=pt.distanceTo(map.latLngToContainerPoint(m.getLatLng()));
+   if(d<d1){d2=d1;d1=d;best=m}else if(d<d2)d2=d}
+  if(best&&d1<=R&&(d2>R||d2-d1>3))best.openPopup()});
+ $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=marks[+b.dataset.i];if(!map.hasLayer(m))return;map.flyTo(m.getLatLng(),Math.max(map.getZoom(),15),{duration:.6});m.openPopup()});
+ const re=()=>{setCol();styleAll()};
+ new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',re);
+ $('loading').remove();
+}
+
+/* logo: the artifact's own picture, with the monogram as a fallback */
+{const im=new Image();im.alt='';im.onload=()=>{$('logo').textContent='';$('logo').appendChild(im)};im.src='logo.jpg';}
+
+Promise.all([fetch('mapdata.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('visited.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('unposted.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,v,u])=>{D=d;V=mergeLists(v,u);ADDR=D.pubs.filter(r=>r[5]==='addr').length;return build()})
+ .catch(e=>{console.error(e&&e.stack||e);$('loading').textContent='The map data didn’t load. Reload the page to try again.'});
+}
+
+// green bushes from just above the bottom of the map box to the foot of the page
+function placeGround(){const g=document.getElementById('ground'),m=document.querySelector('.mapcard');if(!g||!m)return;
+ const top=m.getBoundingClientRect().bottom+scrollY-70;g.style.top=top+'px';g.style.height=Math.max(0,document.documentElement.scrollHeight-top)+'px'}
+addEventListener('resize',placeGround);addEventListener('load',placeGround);new ResizeObserver(placeGround).observe(document.body);
+</script>
+</body>
+</html>
