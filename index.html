@@ -743,7 +743,9 @@ function stat(){
   const pool=marks.filter(m=>(ps&&PREF.view!=='map')||PREF.view==='poster'?(m.r[4]===1||m.r[4]===2):m.r[3][i]==='1'),x=pool.filter(m=>m.been).length,gone=pool.filter(m=>isClosed(m)&&!m.been).length;
   const y=PREF.view==='poster'?D.poster_total+Object.keys(D.moved||{}).length-gone:(ps&&PREF.view!=='map'?D.poster_total+Object.keys(D.moved||{}).length:pool.length)-gone,pct=y?100*x/y:0;
   const more=ps?marks.filter(m=>m.been&&inK(m,i)&&(m.r[4]===0||m.r[4]===3)).length:0;
-  S={x,y,more,ps};
+  const cl=pool.filter(m=>isClosed(m)),nm=m=>dn(m.r);
+  S={x,y,more,ps,view:PREF.view,N:PV?D.poster_total:c,gone:cl.filter(m=>!m.been).map(nm),kept:cl.filter(m=>m.been).map(nm),
+     mv:PREF.view==='map'?[]:pool.filter(m=>(D.moved||{})[m.idx]).map(nm)};
   $('bx').textContent=fmt(x);$('by').textContent=fmt(y);
   $('bbar').setAttribute('aria-valuenow',Math.round(pct));$('bpct').textContent=fmt(pct)+'%';
   pintTo(x?Math.min(pct,100)/100:0);
@@ -821,7 +823,7 @@ function info(k){
   <p><b>Pubs and bars</b><br>Every named pub in OpenStreetMap, extracted 26 October 2026. Plus bars and venues it doesn’t tag as pubs that are on the Pubstops poster or on your saved list, pinned from their address. Other bars aren’t included.</p><p><b>Addresses</b><br>Looked up from food hygiene, CAMRA and venue listings, and placed by postcode using the ONS Postcode Directory (Feb 2026).</p>
   <p><b>Lines</b><br>Council area from ONS, clipped to the coast and the tidal Avon. BS postcodes from district outlines; Briz is 18 of them (BS8 only east of the river), kept to the shore and the Bristol bank of the Avon. The background map of England and Wales is from ONS council outlines. The tidal Avon and New Cut come from the same outlines; the harbour, Feeder Canal, parks and motorways are traced by hand for reference. The Ring Road and City Centre are traced by hand. Greater Bristol joins the Ring Road, the south of the council area, South Gloucestershire ward outlines (ONS, 2013) and built-up areas from postcodes for Avonmouth and Whitchurch. The Pubstops zone is drawn around the poster’s stops. Where two lines run close through open ground, one follows the other; they only part where a pub or bar sits between them, so tidying the lines never moved a venue in or out. Areas are land only.</p>
   <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) and the Office for National Statistics (OGL). Contains OS data © Crown copyright and database right.</p>`;
- if(k==='line')return `<p><b>${esc(SHORT[cur])}</b><br>${esc(DESC[cur])}</p>`+((cur==='outer'||cur==='inner')?'<p>This line is traced by hand from the roads’ route, so a pub right beside it may fall the other way.</p>':cur==='greater'?'<p>Part of this line follows the hand-traced Ring Road, so a pub right beside it may fall the other way.</p>':'');
+ if(k==='line')return `<p><b>${esc(SHORT[cur])}</b><br>${esc(DESC[cur])}</p>`+((cur==='outer'||cur==='inner')?'<p>This line is traced by hand from the roads’ route, so a pub right beside it may fall the other way.</p>':cur==='greater'?'<p>This line is self-defined: everything within the Ring Road, plus any urban area that connects to it from outside the Ring Road. That takes in Avonmouth, Bishopsworth, Hartcliffe, Whitchurch, Longwell Green, Oldland Common, Warmley and Lyde Green.</p><p>Part of this line follows the hand-traced Ring Road, so a pub right beside it may fall the other way.</p>':'');
  if(k==='facts'&&(PREF.view==='poster'||PREF.view==='hybrid')){const t=D.ptypes||{},lp=lineProg(),rows=lp.rows.slice().sort((a,b)=>b.x/b.t-a.x/a.t||a.t-b.t);
   return `<p><b>Lines complete</b><br>A line is complete once you’ve been to every stop on it (posted or not yet). A stop where lines meet counts for each of them. ${fmt(lp.done)} of ${fmt(lp.total)} so far, and the <b>most complete</b> is the unfinished one with the biggest share of its stops been to. Each finished line gets a coloured pill beside the count:</p>`
   +`<ul class="lines">${rows.map(r=>`<li><i style="background:${r.c}"></i><span>${esc(r.n)}</span><em>${fmt(r.x)} / ${fmt(r.t)}</em></li>`).join('')}</ul>`
@@ -830,9 +832,21 @@ function info(k){
   ?`<p><b>${UL}</b> is the land the green zone covers (water left out), about ${fmt(a/(D.land_area||D.areas).council,1)} times the council area. <b>Per ${UL}</b> and <b>of all in BS</b> count every pub and bar inside the zone (${fmt(c)}), as for the other lines; that’s ${fmt(D.poster_total/ua(a),1)} poster stops per ${UL}.</p><p><b>On poster</b><br>${fmt(D.poster_matched-ADDR)} matched by name to a pub in the map data, and ${fmt(ADDR)} bars and venues pinned from their address (to the postcode, usually within about 100 m).</p><p><b>Not on poster, within zone</b><br>${notOnPB()}</p>`
   :`<p><b>${UL}</b> is the land area inside the line (water left out), and <b>per ${UL}</b> how densely packed the pubs and bars are. <b>Of all in BS</b> is this line’s share of the ${fmt(cnt('bs'))} pubs and bars in the BS postcode area.</p><p>The counts include ${fmt(cnt(cur)-D.counts[cur])} bars and venues the pub data leaves out: poster stops and places from your list pinned from their address.</p>`;}
  if(k==='been'){
+  const list=a=>a.map(esc).join(', ');
+  const mismatch=()=>{   // why the big number and the 'been to' total differ, for this view and line
+   const h='<p><b>Numbers Don’t Match?</b><br>';
+   if(S.view==='map'){
+    if(S.y===S.N)return h+`They match here: both count the ${fmt(S.N)} pubs and bars inside this line that are still open.</p>`;
+    return h+`The big number (${fmt(S.N)}) counts the pubs and bars inside this line that are still open. Your total (${fmt(S.y)}) also keeps the closed place${S.kept.length>1?'s':''} you went to while ${S.kept.length>1?'they were':'it was'} open: ${list(S.kept)}. Closed places you never went to are left out of both.</p>`}
+   const parts=[];
+   if(S.mv.length)parts.push(`+${S.mv.length} for ${list(S.mv)}’s new spot: ${S.mv.length>1?'they have':'it has'} moved since the poster was made, and the old spot is still the poster’s stop`);
+   if(S.gone.length)parts.push(`−${S.gone.length} for the closed stop${S.gone.length>1?'s':''} you never went to: ${list(S.gone)}`);
+   const keep=S.kept.length?` Closed stops you went to while they were open still count: ${list(S.kept)}.`:'';
+   if(!parts.length)return h+`They match here: your total is the poster’s ${fmt(S.N)} stops.${keep}</p>`;
+   return h+`The big number is always the poster’s ${fmt(S.N)} stops. Your total (${fmt(S.y)}) is the stops you can still visit:<br>`+parts.map(t=>'· '+t).join('<br>')+`.${keep}</p>`};
   const dt=V&&V.updated?new Date(V.updated+'T12:00:00'):null;
-  return `<p><b>${fmt(S.x||0)} of ${fmt(S.y||0)}</b><br>${S.ps?'Poster stops':'Pubs and bars inside this line'} that are on your Google Maps list “${esc(V&&V.list||'saved places')}”.</p>`+
-   (S.more?`<p>${S.ps?`${S.more} other place${S.more>1?'s':''} you’ve been inside the zone aren’t on the poster.`:`${S.more} other place${S.more>1?'s':''} you’ve been inside this line are bars or venues that aren’t in the pub data. They’re coloured in on the map but aren’t counted in the pint.`}</p>`:'')+
+  return `<p><b>${fmt(S.x||0)} of ${fmt(S.y||0)}</b><br>${S.ps&&S.view!=='map'?'Poster stops':'Pubs and bars inside this line'} that are on your Google Maps list “${esc(V&&V.list||'saved places')}”.</p>`+
+   (S.more&&!(S.view==='map')?`<p>${S.ps?`${S.more} other place${S.more>1?'s':''} you’ve been inside the zone aren’t on the poster.`:`${S.more} other place${S.more>1?'s':''} you’ve been inside this line are bars or venues that aren’t in the pub data. They’re coloured in on the map but aren’t counted in the pint.`}</p>`:'')+
    `<p>${V?V.places.length:0} saved places in all${dt&&!isNaN(dt)?`, updated ${esc(dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}`:''}${V&&V.unposted?`, ${V.unposted} of them on the “yet to post” list (orange on the poster)`:''}. Both lists refresh every Monday morning.</p>`;
  }
  return '';
@@ -857,7 +871,8 @@ document.addEventListener('click',e=>{
 const hov=matchMedia('(hover:hover) and (pointer:fine)');
 document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.i');if(b&&!b.classList.contains('set')&&hov.matches&&!pinned)openPop(b,false)});
 document.addEventListener('mouseout',e=>{const b=e.target.closest&&e.target.closest('.i');if(b&&!b.classList.contains('set')&&hov.matches&&!pinned&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('#pop')))closePop()});
-$('pop').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;e.stopPropagation();PREF[b.dataset.set]=b.dataset.v;savePrefs();applyPrefs();
+$('pop').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;e.stopPropagation();const toMap=b.dataset.set==='view'&&b.dataset.v==='map'&&PREF.view!=='map';PREF[b.dataset.set]=b.dataset.v;savePrefs();applyPrefs();
+ if(toMap&&D&&shapes.greater){select('greater',true)}   // switching to Map: Greater Bristol
  if(typeof stat==='function'&&D)stat();$('pop').innerHTML=settingsHTML();if(openBtn)place(openBtn)});
 $('pop').addEventListener('mouseleave',()=>{if(!pinned)closePop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openBtn){const b=openBtn;closePop();b.focus()}});
@@ -952,7 +967,7 @@ async function build(){
   $('beenOn').addEventListener('change',e=>{beenOn=e.target.checked;try{localStorage.setItem('beenOn',beenOn?'1':'0')}catch(_){}showBeen();styleAll();stat()});
   showBeen();
  }
- chips();select('pubstops',false);fit('pubstops',false);
+ {const k0=PREF.view==='map'&&D.order.includes('greater')?'greater':'pubstops';chips();select(k0,false);fit(k0,false)}   // Map view opens on Greater Bristol
  $('onlybeen').addEventListener('change',list);
  $('find').addEventListener('input',list);
  // easier tapping: a tap on empty map opens the nearest dot within reach (larger reach on touch screens);
