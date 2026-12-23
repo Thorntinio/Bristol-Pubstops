@@ -110,7 +110,7 @@ h1 small{font:500 16px Nunito,sans-serif;color:#fff;margin-left:6px;text-shadow:
 .brow2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .brow2 .pct{font:400 24px/1 var(--disp);color:var(--ink)}
 .brow2 .tag{font:400 17px var(--disp);color:var(--ink)}
-.bsub{margin:5px 0 0;font-size:12px;line-height:1.3;color:var(--muted)}
+.bsub{margin:5px 0 0;font-size:12px;line-height:1.3;color:var(--muted)}#bmore{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.1px}
 .tog{position:absolute;top:10px;right:10px;z-index:1001;display:flex;align-items:center;gap:8px;min-height:42px;padding:5px 13px 5px 8px;border-width:2.5px;border-radius:22px;box-shadow:3px 3px 0 var(--line);cursor:pointer;font:400 17px var(--disp);user-select:none}
 .tog:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
 .tog:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
@@ -143,7 +143,7 @@ h1 small{font:500 16px Nunito,sans-serif;color:#fff;margin-left:6px;text-shadow:
 <style>
 .mapcard{position:relative;aspect-ratio:1/1;overflow:hidden;padding:0}
 @media(min-width:900px){.mapcard{flex:1;aspect-ratio:auto;min-height:0}}
-#map{position:absolute;inset:0;background:var(--sea)}#pmap{position:absolute;inset:0;background:#fff;z-index:600}.mapcard.poster #map{visibility:hidden}#pmap[hidden]{display:none}.mapcard.poster .legend,.mapcard.poster .tog{display:none}.buy{display:none}.mapcard.poster .buy{display:flex;position:absolute;top:10px;right:10px;z-index:1001;align-items:center;gap:6px;min-height:42px;padding:5px 14px;border-width:2.5px;border-radius:22px;box-shadow:3px 3px 0 var(--line);font:400 17px var(--disp);color:var(--ink);text-decoration:none}.mapcard.poster .buy:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}.legal{margin:10px 2px 0;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.78);font-weight:600}.legal a{color:inherit}.legal .i{width:19px;height:19px;font-size:12px;vertical-align:-4px;background:transparent;color:inherit;border:1.5px solid currentColor}.pbeen{mix-blend-mode:multiply}#pmap .leaflet-overlay-pane svg{mix-blend-mode:multiply}.plegend{position:absolute;left:10px;bottom:12px;z-index:700;background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:3px 10px;font-size:11.5px;font-weight:700;color:var(--muted);box-shadow:3px 3px 0 var(--line)}.plegend i{display:inline-block;width:22px;height:11px;border-radius:6px;background:#2fb344;opacity:.6;vertical-align:-1px;margin-right:6px}.plegend b{display:block;color:var(--ink);font-size:12px}.plegend i.up{background:#ed7811;opacity:.55}.mapcard:not(.poster) .plegend{display:none}body.posterview #chips{display:none}
+#map{position:absolute;inset:0;background:var(--sea)}#pmap{position:absolute;inset:0;background:#fff;z-index:600}.mapcard.poster #map{visibility:hidden}#pmap[hidden]{display:none}.mapcard.poster .legend,.mapcard.poster .tog{display:none}.buy{display:none}.mapcard.poster .buy{display:flex;position:absolute;top:10px;right:10px;z-index:1001;align-items:center;gap:6px;min-height:42px;padding:5px 14px;border-width:2.5px;border-radius:22px;box-shadow:3px 3px 0 var(--line);font:400 17px var(--disp);color:var(--ink);text-decoration:none}.mapcard.poster .buy:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}.legal{margin:10px 2px 0;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.78);font-weight:600}.legal a{color:inherit}.legal .i{width:19px;height:19px;font-size:12px;vertical-align:-4px;background:transparent;color:inherit;border:1.5px solid currentColor}.pbeen{mix-blend-mode:multiply}#pmap .leaflet-overlay-pane svg{mix-blend-mode:multiply}.plegend{position:absolute;left:10px;bottom:12px;z-index:700;background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:3px 10px;font-size:11.5px;font-weight:700;color:var(--muted);box-shadow:3px 3px 0 var(--line)}.plegend i{display:inline-block;width:22px;height:11px;border-radius:6px;background:#2fb344;opacity:.6;vertical-align:-1px;margin-right:6px}.plegend b{display:block;color:var(--ink);font-size:12px}.plegend i.up{background:#ed7811;opacity:.55}.mapcard:not(.poster) .plegend{display:none}body.posterview #chips,.hybridview #chips{display:none}
 .leaflet-container{font-family:Nunito,sans-serif;background:var(--sea)}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink);font:400 18px var(--disp);z-index:500;pointer-events:none}
 .place{color:var(--muted);font-size:11.5px;font-weight:800;white-space:nowrap;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 3px var(--land);pointer-events:none;transform:translate(-50%,-50%);width:max-content}
@@ -151,7 +151,7 @@ h1 small{font:500 16px Nunito,sans-serif;color:#fff;margin-left:6px;text-shadow:
 .place.nation{font:400 17px var(--disp);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
 .place.parkl{color:#4f7a35;font-size:10.5px;font-style:italic}.place.mshield{font:800 10px var(--body,Nunito),sans-serif;color:#fff;background:var(--mway);padding:0 4px;border-radius:4px;text-shadow:none;border:1.5px solid var(--line)}
 .place.pc{font-size:11px;color:var(--muted);font-weight:800}
-.poi{color:var(--ink);opacity:.38;transform:translate(-50%,-50%);line-height:0;padding:5px;cursor:pointer}
+.place.tri-l{margin-top:-19px}.rawnote{background:var(--card,#fff);color:var(--ink);border:2px solid #1b1b1b;border-radius:10px;padding:5px 9px;font:700 12px/1.3 Nunito,sans-serif;box-shadow:2px 2px 0 #1b1b1b;max-width:190px;display:flex;align-items:center;gap:7px}@media (max-width:620px){.leaflet-bottom.leaflet-right .rawnote{margin-bottom:6px;margin-right:6px;max-width:150px;font-size:11px;padding:4px 7px}.leaflet-bottom.leaflet-right{bottom:44px}}.rn-i{flex:none;width:22px;height:8px;border-radius:5px;background:#b1b1b1;outline:2.5px solid #fff;box-shadow:0 0 0 3.5px #c9c9c9}.pst{font-size:12px;font-weight:400;opacity:.8;margin-top:1px}.pstat{display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:800}.pstat img{width:18px;height:20px}.lkey{display:flex;flex-direction:column;gap:3px;margin-top:5px}.lkey span{display:flex;align-items:center;gap:7px;font-weight:700}.lkey i{display:inline-block;width:24px;height:8px;border:2px solid #1b1b1b;border-radius:5px;flex:none}.poi{color:var(--ink);opacity:.38;transform:translate(-50%,-50%);line-height:0;padding:5px;cursor:pointer}
 .poi:hover{opacity:.6}
 .poi-pop .leaflet-popup-content{margin:6px 10px;font-size:12px}
 .z-lo .poi{display:none}.z-lo .leaflet-bridge-pane{display:none}.csb{filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
@@ -257,9 +257,10 @@ const POIS=[
  ['University of Bristol',51.4584,-2.6030,'uni'],['UWE Bristol (Frenchay Campus)',51.5030,-2.5545,'uni'],
  ['Blaise Castle',51.5040,-2.6405,'castle'],['Ashton Court Mansion',51.4447,-2.6440,'castle'],['Clifton Observatory',51.4565,-2.6262,'tower'],
  ['Cabot Circus',51.4589,-2.5850,'shop'],['The Mall, Cribbs Causeway',51.5240,-2.5960,'shop'],
+ ['The Triangle',51.4565,-2.6078,'tri'],
  ['Avonmouth Docks',51.5040,-2.7075,'anchor'],['Royal Portbury Dock',51.4960,-2.7300,'anchor'],
  ['The Bristol Zoo Project',51.5313,-2.6083,'zoo'],
- ['Ashton Gate Stadium',51.4400,-2.6203,'stadfr'],['Gloucestershire County Cricket Ground',51.4792,-2.5862,'stadcr'],['Memorial Stadium',51.4862,-2.5830,'stadf'],
+ ['Ashton Gate Stadium',51.4400,-2.6196,'stadfr'],['Gloucestershire County Cricket Ground',51.4792,-2.5862,'stadcr'],['Memorial Stadium',51.4862,-2.5830,'stadf'],
  ...[['Bristol Royal Infirmary',51.4588,-2.5965],['Southmead Hospital',51.4952,-2.5913],['South Bristol Community Hospital',51.4152,-2.5862],
   ['Weston General Hospital',51.3237,-2.9719]].map(([n,la,lo])=>[n,la,lo,'hosp'])];
 const POI_SVG={rail:'<svg viewBox="2.4 5.6 19.2 12.8" width="18" height="12"><path d="M6.195 6.158l6.076 2.794H2.835v1.884h9.499l-4.616 2.246H2.835v1.868h4.883l5.778 2.795h4.333l-6.092-2.795h9.469v-1.868h-9.453l4.616-2.246h4.837V8.952h-4.868l-5.777-2.794H6.195z" fill="currentColor"/></svg>',
@@ -272,6 +273,7 @@ const POI_SVG={rail:'<svg viewBox="2.4 5.6 19.2 12.8" width="18" height="12"><pa
  ship:'<svg viewBox="0 0 18 12" width="17" height="11"><path d="M1.5 7h15l-2 3.5H3.5zM5 7V4h6v3M7 4V1.5M10.5 4V2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  church:'<svg viewBox="0 0 12 16" width="11" height="15"><path d="M3 15V8l3-3 3 3v7M2 15h8M6 5V1M4.6 2.4h2.8M5 15v-2.5h2V15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  castle:'<svg viewBox="0 0 14 14" width="13" height="13"><path d="M2 13V4h2v1.5h1.5V4h3v1.5H10V4h2v9zM6 13v-3h2v3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ tri:'<svg viewBox="0 0 17 17" width="15" height="15"><path d="M2.5 2.3L1.5 12.8L15.5 13.6Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
  shop:'<svg viewBox="0 0 12 14" width="11" height="13"><path d="M2 5h8l-.7 8H2.7zM4 5V3.5a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  anchor:'<svg viewBox="0 0 14 14" width="13" height="13"><path d="M7 4v9M4.5 6h5M2 9a5 4 0 0 0 10 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="2.6" r="1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  zoo:'<svg viewBox="0 0 14 14" width="13" height="13"><circle cx="7" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3.2" cy="5" r="1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="3" r="1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="3" r="1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11.6" cy="5.2" r="1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -291,7 +293,7 @@ const PLACES=[
  ['Knowle',51.429,-2.575,'sm'],['Bedminster',51.438,-2.598,'sm'],['Southville',51.444,-2.605,'sm'],['Bishopsworth',51.415,-2.617,'sm'],['Hartcliffe',51.409,-2.595,'sm'],
  ['Whitchurch',51.405,-2.560,'sm'],['Longwell Green',51.440,-2.488,'sm'],['City centre',51.4545,-2.5925,'sm mid'],
  ['Broadmead',51.4586,-2.5893,'xs'],['Old City',51.4545,-2.5935,'xs'],['Castle Park',51.4560,-2.5875,'xs'],['Queen Square',51.4514,-2.5958,'xs'],
- ['Redcliffe',51.4472,-2.5900,'xs'],['Temple Meads',51.4490,-2.5808,'xs'],['Harbourside',51.4503,-2.6005,'xs'],['Cabot Circus',51.4594,-2.5845,'xs']];
+ ['Redcliffe',51.4472,-2.5900,'xs'],['Temple Meads',51.4490,-2.5808,'xs'],['Harbourside',51.4503,-2.6005,'xs'],['Cabot Circus',51.4594,-2.5845,'xs'],['The Triangle',51.4565,-2.6078,'xs tri-l']];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -308,7 +310,7 @@ const dn=r=>r[6]&&!sameName(r[2],r[6])?`${r[2]} (prev. ${r[6]})`:r[2];
 const key=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(w=>w&&!STOPW.has(w)).join(' ');
 const kmd=(a,b,c,d)=>Math.hypot((a-c)*111.2,(b-d)*69.3);
 function fmt(x,d=0){return Number(x).toLocaleString('en-GB',{maximumFractionDigits:d,minimumFractionDigits:d})}
-const inK=(m,i)=>m.r[3][i]==='1';
+const isClosed=m=>(D.closed||[]).includes(m.idx),inK=(m,i)=>m.r[3][i]==='1'&&!isClosed(m);   // closed venues aren't counted
 const cnt=k=>{const i=D.order.indexOf(k);return marks.filter(m=>inK(m,i)).length};
 function mix(a,b,t){const h=x=>{x=x.replace('#','');if(x.length===3)x=x.replace(/./g,'$&$&');return[0,2,4].map(j=>parseInt(x.slice(j,j+2),16))},A=h(a),Bc=h(b);return'#'+A.map((v,j)=>Math.round(v*t+Bc[j]*(1-t)).toString(16).padStart(2,'0')).join('')}
 function lum(c){const x=c.replace('#','');return(0.299*parseInt(x.slice(0,2),16)+0.587*parseInt(x.slice(2,4),16)+0.114*parseInt(x.slice(4,6),16))/255}
@@ -402,11 +404,201 @@ function drawOthers(p){
  }
 }
 
+/* hybrid view: the poster's lines drawn on the real map, joining each stop's venue to the next stop along the line.
+   Where two lines share a stretch they take turns along it in short dashes. */
+/* hybrid view only: venues that are practically on top of each other are nudged apart to at least MINSEP metres,
+   and hand-picked runs of stops are laid out in a straight row. Their real positions are put back for the other views. */
+const MINSEP=25;let hyDone=false;
+function hyPositions(on){
+ if(!marks.length)return;
+ if(!on){if(hyDone){marks.forEach(m=>{if(m._ll0)m.setLatLng(m._ll0)});hyDone=false}return}
+ if(hyDone)return;hyDone=true;
+ marks.forEach(m=>{if(!m._ll0)m._ll0=m.getLatLng()});
+ if(!marks._hy){   // work the display positions out once, in metres on a flat local grid
+  const lat0=51.45,kx=111320*Math.cos(lat0*Math.PI/180),ky=110540;
+  const P=marks.map(m=>({x:m._ll0.lng*kx,y:m._ll0.lat*ky,fix:false}));
+  const st=D.pstops||[],row=i=>st[i]?st[i][3]:-1;
+  (D.pchains||[]).forEach(def=>((def&&def.straight)||[]).forEach(g=>{
+   const rs=g.ids.map(row).filter(r=>r>=0&&P[r]);if(!rs.length)return;
+   let dx,dy;if(g.bearing!=null){dx=Math.sin(g.bearing*Math.PI/180);dy=Math.cos(g.bearing*Math.PI/180)}   // compass direction of the street
+   else{const a=P[row(g.from)],b=P[row(g.to)];dx=b.x-a.x;dy=b.y-a.y;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l}
+   const cx=rs.reduce((s,r)=>s+P[r].x,0)/rs.length,cy=rs.reduce((s,r)=>s+P[r].y,0)/rs.length,sp=MINSEP*1.1;
+   rs.forEach((r,k)=>{const t=(k-(rs.length-1)/2)*sp;P[r].x=cx+dx*t;P[r].y=cy+dy*t;P[r].fix=true})}));
+  (D.pchains||[]).forEach(def=>((def&&def.place)||[]).forEach(g=>{   // hand-placed stops: a fraction of the way between two others, 'off' metres to the right of that line
+   const r=row(g.id),a=P[row(g.between[0])],b=P[row(g.between[1])];if(r<0||!P[r]||!a||!b)return;
+   let dx=b.x-a.x,dy=b.y-a.y;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
+   P[r].x=a.x+(b.x-a.x)*g.t+dy*g.off;P[r].y=a.y+(b.y-a.y)*g.t-dx*g.off;P[r].fix=true}));
+  (D.pchains||[]).forEach(def=>((def&&def.at)||[]).forEach(g=>{const r=row(g.id);if(r<0||!P[r])return;P[r].x=g.ll[1]*kx;P[r].y=g.ll[0]*ky;P[r].fix=true}));   // set by hand
+  (D.pchains||[]).forEach(def=>((def&&def.pull)||[]).forEach(g=>{   // drawn part of the way towards the middle of its two neighbours
+   const r=row(g.id),a=P[row(g.to[0])],b=P[row(g.to[1])];if(r<0||!P[r]||!a||!b)return;const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+   P[r].x+=(mx-P[r].x)*g.f;P[r].y+=(my-P[r].y)*g.f;P[r].fix=true}));
+  (D.pchains||[]).forEach(def=>((def&&def.smooth)||[]).forEach(g=>{   // a stop put on the gentle curve through its neighbours (same road)
+   const r=row(g.id),q=g.through.map(i=>P[row(i)]);if(r<0||!P[r]||q.some(x=>!x))return;
+   const [p0,p1,p2,p3]=q,t=.5,t2=t*t,t3=t2*t,cr=(a,b,c,d)=>.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);
+   P[r].x=cr(p0.x,p1.x,p2.x,p3.x);P[r].y=cr(p0.y,p1.y,p2.y,p3.y);P[r].fix=true}));
+  (D.pchains||[]).forEach(def=>((def&&def.curve)||[]).forEach(g=>{   // a run of stops spaced evenly along the gentle curve of their road, between through[1] and through[2]
+   const q=g.through.map(i=>P[row(i)]);if(q.some(x=>!x))return;const [p0,p1,p2,p3]=q,n=g.ids.length;
+   g.ids.forEach((id,k)=>{const r=row(id);if(r<0||!P[r])return;const t=(k+1)/(n+1),t2=t*t,t3=t2*t,cr=(a,b,c,d)=>.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);
+    P[r].x=cr(p0.x,p1.x,p2.x,p3.x);P[r].y=cr(p0.y,p1.y,p2.y,p3.y);P[r].fix=true})}));
+  (D.pchains||[]).forEach(def=>((def&&def.row)||[]).forEach(g=>{   // a straight street: stops evenly spaced from point a to point b, in poster order
+   const ax=g.a[1]*kx,ay=g.a[0]*ky,bx=g.b[1]*kx,by=g.b[0]*ky,n=g.ids.length;
+   g.ids.forEach((id,k)=>{const r=row(id);if(r<0||!P[r])return;const t=n>1?k/(n-1):.5;P[r].x=ax+(bx-ax)*t;P[r].y=ay+(by-ay)*t;P[r].fix=true})}));
+  for(let it=0;it<40;it++){   // push apart anything closer than MINSEP
+   const grid=new Map(),cell=MINSEP,key=(i,j)=>i+','+j;let moved=0;
+   P.forEach((p,i)=>{const k=key(Math.floor(p.x/cell),Math.floor(p.y/cell));if(!grid.has(k))grid.set(k,[]);grid.get(k).push(i)});
+   P.forEach((p,i)=>{const gi=Math.floor(p.x/cell),gj=Math.floor(p.y/cell);
+    for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++)for(const j of grid.get(key(gi+u,gj+v))||[]){if(j<=i)continue;const q=P[j];
+     let dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d>=MINSEP)continue;
+     if(d<.01){const a=(i*2.399963)%(2*Math.PI);dx=Math.cos(a);dy=Math.sin(a);d=1e-6}else{dx/=d;dy/=d}
+     const push=(MINSEP-d)/2,wp=p.fix?0:q.fix?2:1,wq=q.fix?0:p.fix?2:1;
+     if(!wp&&!wq)continue;p.x-=dx*push*wp;p.y-=dy*push*wp;q.x+=dx*push*wq;q.y+=dy*push*wq;moved++}});
+   if(!moved)break}
+  marks._hy=P.map(p=>L.latLng(p.y/ky,p.x/kx));
+ }
+ marks.forEach((m,i)=>{if(marks._hy[i])m.setLatLng(marks._hy[i])})}
+let lineLayer=null,lineItems=[];
+// each line as smooth strokes: hand-checked chains where we have them (D.pchains), otherwise runs of stops joined end to end.
+// Stretches two lines share are drawn once, taking turns in short dashes.
+const PSTY={Grey:{'51-82':'dot','14-15':'hollow'},Red:{'115-116':'hollow'},Lime:{'257-258':'hollow','258-259':'hollow','259-261':'hollow'},
+ Pink:{'400-403':'hollow','400-404':'hollow','401-402':'hollow','401-408':'hollow','402-403':'hollow','404-405':'hollow','405-406':'hollow','406-407':'hollow','407-408':'hollow'}};
+function buildLineItems(){
+ const st=D.pstops||[],hs=D.hstops||{},pos=i=>{const r=st[i]?st[i][3]:hs[i]!=null?hs[i]:-1,m=r>=0?marks[r]:null;return m?m.getLatLng():null};
+ const lerp=(A,B,f)=>L.latLng(A.lat+(B.lat-A.lat)*f,A.lng+(B.lng-A.lng)*f);
+ const lines=(D.plines||[]).map(([n,c],li)=>{
+  const def=(D.pchains||[])[li];let chains=[];
+  if(def&&def.chains){   // a line drawn by hand; one with only stop positions set (no chains) is still drawn from its traced neighbours
+const J={},JW={};
+   for(const [k,v] of Object.entries(def.j||{})){
+    if(v.on){const A=pos(v.on[0]),B=pos(v.on[1]);if(!A||!B)continue;
+     if(v.f!=='auto'&&!v.branch){J[k]=lerp(A,B,v.f);continue}   // a fixed point with a branch still gets its curved approach
+     // the branch joins running alongside the line, already heading towards 'toward' (the way the poster's curve points), like a
+     // real train map: it comes in through a point W just behind the fork. The fork goes where that approach bends least.
+     const X=pos(v.branch),T=pos(v.toward);if(!X||!T){J[k]=lerp(A,B,.5);continue}
+     const kx=111320*Math.cos(A.lat*Math.PI/180),ky=110540,m=q=>[q.lng*kx,q.lat*ky];let best=null;
+     for(let f=v.f==='auto'?.25:v.f;f<=(v.f==='auto'?.751:v.f+.001);f+=.05){const P=lerp(A,B,f),[px,py]=m(P),[tx,ty]=m(T),[xx,xy]=m(X);
+      let ux=tx-px,uy=ty-py;const lu=Math.hypot(ux,uy)||1;ux/=lu;uy/=lu;
+      const O=T.equals(A)?B:A,[ox,oy]=m(O),D=Math.min(v.d||130,.45*Math.hypot(xx-px,xy-py),.85*Math.hypot(ox-px,oy-py)),wx=px-ux*D,wy=py-uy*D;
+      const ax=wx-xx,ay=wy-xy,c=(ax*ux+ay*uy)/(Math.hypot(ax,ay)||1);   // how straight X -> W -> fork runs
+      if(!best||c>best[0])best=[c,P,L.latLng(wy/ky,wx/kx)]}
+     J[k]=best[1];JW[k]=best[2]}
+    else if(v.fork){const A=pos(v.fork[0]),B=pos(v.fork[1][0]),C=pos(v.fork[1][1]);if(A&&B&&C)J[k]=lerp(A,lerp(B,C,.5),v.f)}}
+   chains=def.chains.map(ch=>{
+    const it=ch.map(t=>typeof t==='number'?{id:t,ll:pos(t)}:t[0]==='>'?{lead:pos(+t.slice(1))}:t[0]==='*'?{id:+t.slice(1),ll:pos(+t.slice(1)),big:true}:t[0]==='@'?{ll:L.latLng(+t.slice(1).split(',')[0],+t.slice(1).replace('!','').split(',')[1]),big:t.endsWith('!')}:{ll:J[t],jk:t}).filter(x=>x.ll||x.lead);
+    // on a branch (a fork next to a lead-in), put the approach point W between the fork and the branch's own stop; both bend with a bigger curve
+    for(let i=0;i<it.length;i++){const x=it[i];if(!x.jk||!JW[x.jk])continue;
+     if(it[i+1]&&it[i+1].lead&&it[i-1]&&it[i-1].id!=null){x.big=true;it.splice(i,0,{ll:JW[x.jk],big:true});i++}
+     else if(it[i-1]&&it[i-1].lead&&it[i+1]&&it[i+1].id!=null){x.big=true;it.splice(i+1,0,{ll:JW[x.jk],big:true});i++}}
+    it.forEach(x=>{if(x.jk)x.big=true});   // every branch point bends with the x4 curve
+    return it});
+  }else{   // runs between forks, from the traced neighbours
+   const E=((D.pedges||[])[li]||[]),adj=new Map(),used=new Set(),key=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+   E.forEach(([a,b])=>{[[a,b],[b,a]].forEach(([x,y])=>{if(!adj.has(x))adj.set(x,[]);adj.get(x).push(y)})});
+   const walk=(a,b)=>{const out=[a,b];used.add(key(a,b));let p=a,q=b;
+    while((adj.get(q)||[]).length===2){const nx=adj.get(q).find(z=>z!==p);if(used.has(key(q,nx)))break;used.add(key(q,nx));out.push(nx);p=q;q=nx}return out};
+   const ends=[...adj.keys()].filter(x=>adj.get(x).length!==2);
+   for(const s of ends)for(const t of adj.get(s))if(!used.has(key(s,t)))chains.push(walk(s,t));
+   for(const [a,b] of E)if(!used.has(key(a,b)))chains.push(walk(a,b));
+   chains=chains.map(ch=>ch.map(id=>({id,ll:pos(id)})).filter(x=>x.ll));
+  }
+  return {n,c,chains,raw:!(def&&def.chains)&&!(D.previewed||[]).includes(n)}});   // raw: not yet hand-checked against the poster
+ // which stop-to-stop stretches are on more than one line
+ const share=new Map(),k2=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+ // stretches of a not-yet-corrected line that Jack has marked corrected: both ends among that line's listed stops
+ const CHK=D.checked||{},rawAt=(Ln,a,b)=>Ln.raw&&!((CHK[Ln.n]||[]).includes(a)&&(CHK[Ln.n]||[]).includes(b));
+ lines.forEach(Ln=>{const seen=new Set();Ln.chains.forEach(ch=>{for(let i=1;i<ch.length;i++){const a=ch[i-1].id,b=ch[i].id;if(a==null||b==null)continue;const k=k2(a,b);if(seen.has(k))continue;seen.add(k);
+  if(!share.has(k))share.set(k,{A:ch[i-1].ll,B:ch[i].ll,cols:[],raw:false});share.get(k).cols.push(Ln.c);if(rawAt(Ln,a,b))share.get(k).raw=true}})});
+ lines.forEach(Ln=>{const def=(D.pchains||[])[(D.plines||[]).findIndex(x=>x[0]===Ln.n)];((def&&def.unchecked)||[]).forEach(([a,b])=>def.chains.forEach(ch=>{const ids=ch.filter(t=>typeof t==='number'),i=ids.indexOf(a),j=ids.indexOf(b);if(i<0||j<0)return;
+  for(let q=Math.min(i,j);q<Math.max(i,j);q++){const g=share.get(k2(ids[q],ids[q+1]));if(g)g.raw=true}}))});
+ const items=[];
+ lines.forEach(Ln=>{const RAWE=new Set(),def=(D.pchains||[])[(D.plines||[]).findIndex(x=>x[0]===Ln.n)];   // stretches marked still to check
+  ((def&&def.unchecked)||[]).forEach(([a,b])=>def.chains.forEach(ch=>{const ids=ch.filter(t=>typeof t==='number'),i=ids.indexOf(a),j=ids.indexOf(b);if(i<0||j<0)return;
+   for(let k=Math.min(i,j);k<Math.max(i,j);k++)RAWE.add(k2(ids[k],ids[k+1]))}));
+  Ln.chains.forEach(ch=>{let run=[ch[0]],rs='';const ST=PSTY[Ln.n]||{};
+  for(let i=1;i<ch.length;i++){const a=ch[i-1].id,b=ch[i].id,sh=a!=null&&b!=null&&share.get(k2(a,b)).cols.length>1,s=(a!=null&&b!=null&&ST[k2(a,b)]||'')+(a!=null&&b!=null&&(RAWE.has(k2(a,b))||rawAt(Ln,a,b))||(a==null||b==null)&&Ln.raw?'|raw':'');
+   if(sh){if(run.length>1)items.push({c:Ln.c,pts:run,sty:rs.split('|')[0],raw:rs.endsWith('|raw')});run=[ch[i]];rs=''}
+   else if(s!==rs){if(run.length>1)items.push({c:Ln.c,pts:run,sty:rs.split('|')[0],raw:rs.endsWith('|raw')});run=[ch[i-1],ch[i]];rs=s}
+   else run.push(ch[i])}
+  if(run.length>1)items.push({c:Ln.c,pts:run,sty:rs.split('|')[0],raw:rs.endsWith('|raw')})})});
+ share.forEach(g=>{if(g.cols.length>1&&!g.A.equals(g.B))items.push({cols:g.cols,pts:[{ll:g.A},{ll:g.B}],raw:g.raw})});
+ return items}
+// round every bend with a small radius, in screen pixels, so it looks the same at any zoom
+function roundLines(){
+ if(!lineLayer)return;const R=18,LEAD=40,BIG=4,SHARP=3;   // BIG: where a branch separates; SHARP: a stop on a sharp bend
+ const drawItem=(it,snap)=>{
+  if(it.cols&&it.cols.length>1){   // shared stretch: one lane per line, side by side (always in the same order, whichever way the stretch runs)
+   let a=map.latLngToLayerPoint(it.pts[0].ll),b=map.latLngToLayerPoint(it.pts[1].ll);if(b.x<a.x||(b.x===a.x&&b.y<a.y)){const t=a;a=b;b=t}
+   const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,n=it.cols.length,LANE=4;
+   it.casing.setLatLngs([a,b].map(q=>map.layerPointToLatLng(q)));
+   it.lines.forEach((ln,j)=>{const o=(j-(n-1)/2)*LANE;ln.setLatLngs([a,b].map(q=>map.layerPointToLatLng(L.point(q.x+nx*o,q.y+ny*o))))});
+   return}
+  const P=it.pts.map(x=>x.ll?map.latLngToLayerPoint(x.ll):null);if(snap)for(const k in snap)P[k]=snap[k];
+  it.pts.forEach((x,i)=>{if(x.lead){const nb=it.pts[i-1]||it.pts[i+1],j=P[i-1]||P[i+1],t=map.latLngToLayerPoint(x.lead),v=t.subtract(j),l=Math.hypot(v.x,v.y)||1;P[i]=j.add(v.multiplyBy(Math.min(nb&&nb.big&&nb.id==null?LEAD*2:LEAD,l*.45)/l))}});
+  const keep=it.pts.map((x,i)=>P[i]?i:-1).filter(i=>i>=0),pts=keep.map(i=>P[i]),big=keep.map(i=>!!it.pts[i].big),atStop=keep.map(i=>it.pts[i].id!=null),out=[pts[0]];
+  for(let i=1;i<pts.length-1;i++){const p=pts[i],a=pts[i-1].subtract(p),b=pts[i+1].subtract(p),la=Math.hypot(a.x,a.y),lb=Math.hypot(b.x,b.y);
+   if(la<1||lb<1){out.push(p);continue}
+   const cos=(a.x*b.x+a.y*b.y)/(la*lb);if(cos<-.995){out.push(p);continue}   // nearly straight
+   if(atStop[i]){   // a bend at a stop: a circular arc that passes through the stop itself (x3 on a sharp bend over 80 degrees, x4 where a branch separates)
+    const h=Math.acos(Math.max(-1,Math.min(1,cos)))/2,ua=a.multiplyBy(1/la),ub=b.multiplyBy(1/lb),vx=ua.x+ub.x,vy=ua.y+ub.y,vl=Math.hypot(vx,vy)||1,
+     rt=R*(big[i]?BIG:cos>-.1736?SHARP:1),r=Math.min(rt,Math.min(la,lb)*.45*Math.tan(h)),O=L.point(p.x+vx/vl*r,p.y+vy/vl*r),
+     tan=(Q)=>{const dx=Q.x-O.x,dy=Q.y-O.y,d=Math.hypot(dx,dy);if(d<=r+.5)return null;const th=Math.atan2(dy,dx),al=Math.acos(r/d),pa=Math.atan2(p.y-O.y,p.x-O.x),
+      c1=th+al,c2=th-al,df=x=>Math.abs(Math.atan2(Math.sin(x-pa),Math.cos(x-pa)));return df(c1)<df(c2)?c1:c2},
+     t1=tan(pts[i-1]),t2=tan(pts[i+1]);
+    if(t1==null||t2==null){out.push(p);continue}
+    const pa=Math.atan2(p.y-O.y,p.x-O.x),d1=Math.atan2(Math.sin(pa-t1),Math.cos(pa-t1)),d2=Math.atan2(Math.sin(t2-pa),Math.cos(t2-pa));
+    for(let k=0;k<=8;k++){const g=t1+d1*k/8;out.push(L.point(O.x+r*Math.cos(g),O.y+r*Math.sin(g)))}
+    for(let k=1;k<=8;k++){const g=pa+d2*k/8;out.push(L.point(O.x+r*Math.cos(g),O.y+r*Math.sin(g)))}
+    continue}
+   if(big[i]){   // where a branch separates: a true circular arc, radius BIG x the standard, as far as the room allows
+    const h=Math.acos(Math.max(-1,Math.min(1,cos)))/2,t=Math.min(R*BIG/Math.tan(h),la*.5,lb*.5),s=p.add(a.multiplyBy(t/la)),e=p.add(b.multiplyBy(t/lb)),w=Math.sin(h);
+    for(let k=0;k<=10;k++){const u=k/10,w0=(1-u)*(1-u),w1=2*(1-u)*u*w,w2=u*u,W=w0+w1+w2;out.push(L.point((w0*s.x+w1*p.x+w2*e.x)/W,(w0*s.y+w1*p.y+w2*e.y)/W))}
+    continue}
+   const t=Math.min(big[i]?12:R,la*.45,lb*.45),s=p.add(a.multiplyBy(t/la)),e=p.add(b.multiplyBy(t/lb));
+   for(let k=0;k<=6;k++){const u=k/6,w0=(1-u)*(1-u),w1=2*(1-u)*u,w2=u*u;out.push(L.point(w0*s.x+w1*p.x+w2*e.x,w0*s.y+w1*p.y+w2*e.y))}}
+  out.push(pts[pts.length-1]);
+  const ll=out.map(q=>map.layerPointToLatLng(q));it.casing.setLatLngs(ll);it.lines.forEach(l=>l.setLatLngs(ll));if(it.core)it.core.setLatLngs(ll);it._px=out};
+ lineItems.forEach(it=>drawItem(it));
+ // a branch that ends at a fork the trunk doesn't call at: the trunk is drawn with its own bends, so carry the branch on, in its own
+ // direction, until it meets the trunk as drawn (a few pixels), instead of stopping at the fork's point on the straight chord
+ lineItems.forEach(it=>{if(!it.pts||(it.cols&&it.cols.length>1))return;
+  [0,it.pts.length-1].forEach(e=>{const x=it.pts[e],nb=it.pts[e===0?1:e-1];if(!x||!x.jk||!x.ll||!nb||!nb.ll)return;
+   const J=map.latLngToLayerPoint(x.ll),Nb=map.latLngToLayerPoint(nb.ll),d=J.subtract(Nb);let best=null;
+   lineItems.forEach(o=>{if(o===it||o.c!==it.c||!o._px||(o.pts||[]).some(q=>q.jk===x.jk))return;
+    for(let i=1;i<o._px.length;i++){const A=o._px[i-1],B=o._px[i],sg=B.subtract(A),den=d.x*sg.y-d.y*sg.x;if(Math.abs(den)<1e-9)continue;
+     const w=A.subtract(Nb),t=(w.x*sg.y-w.y*sg.x)/den,u=(w.x*d.y-w.y*d.x)/den;if(u<0||u>1||t<.5||t>1.6)continue;
+     const gap=Math.abs(t-1)*Math.hypot(d.x,d.y);if(gap<Math.max(20,.35*Math.hypot(d.x,d.y))&&(!best||gap<best[0]))best=[gap,Nb.add(d.multiplyBy(t))]}});
+   if(best&&best[0]>.5)(it._snap=it._snap||{})[e]=best[1]})});
+ lineItems.forEach(it=>{if(it._snap){drawItem(it,it._snap);it._snap=null}})}
+let rawNote=null;
+function hybridLines(){
+ const on=PREF.view==='hybrid';
+ if(!rawNote){rawNote=L.control({position:'bottomright'});rawNote.onAdd=()=>{const d=L.DomUtil.create('div','rawnote');d.innerHTML='<span class="rn-i"></span>White-lined lines are yet to be corrected';return d};rawNote.addTo(map)}
+ const anyRaw=(D.plines||[]).some((x,i)=>!(D.pchains||[])[i]&&!(D.previewed||[]).includes(x[0]));
+ rawNote.getContainer().style.display=on&&anyRaw?'':'none';
+ if(!on){if(lineLayer&&map.hasLayer(lineLayer))map.removeLayer(lineLayer);return}
+ if(!lineLayer){
+  lineItems=buildLineItems();lineLayer=L.layerGroup();
+  const LANE=4;   // shared track: lines run side by side, LANE px apart, inside one wider outline
+  lineItems.forEach(it=>{const dot=it.sty==='dot',nl=(it.cols||[]).length;it.casing=L.polyline([],{interactive:false,color:it.raw?'#ffffff':'#1b1b1b',weight:nl>1?7.5+(nl-1)*LANE:7.5,opacity:1,lineCap:dot?'butt':'round',lineJoin:'round',dashArray:dot?'7 5':null}).addTo(lineLayer)});
+  lineItems.forEach(it=>{const cols=it.cols||[it.c],n=cols.length,d=10;
+   const dot=it.sty==='dot';
+   it.lines=cols.map((c,j)=>L.polyline([],{interactive:false,color:c,weight:it.sty==='hollow'?5:n>1?LANE+.3:4.5,opacity:1,lineJoin:'round',lineCap:n>1||dot?'butt':'round',dashArray:dot?'0 1.5 4 6.5':null}).addTo(lineLayer));
+   if(it.sty==='hollow')it.core=L.polyline([],{interactive:false,color:'#ffffff',weight:2,opacity:1,lineJoin:'round',lineCap:'round'}).addTo(lineLayer)});
+  map.on('zoomend',()=>{if(map.hasLayer(lineLayer))roundLines()});
+ }
+ if(!map.hasLayer(lineLayer))lineLayer.addTo(map);
+ roundLines()}
 function styleFeat(p){p=p||pal();
  const zs=Math.max(.6,Math.min(2.2,(map.getZoom()-9)/3+.6));
- feat.forEach(l=>l.setStyle(l._k==='water'?{fillColor:p.sea,fillOpacity:1,stroke:false}:l._k==='river'?{color:p.sea,weight:3.2*zs,opacity:1,fill:false,lineCap:'round'}
+ feat.forEach(l=>l.setStyle(l._k==='water'?{fillColor:p.sea,fillOpacity:1,stroke:false}:l._k==='river'?{color:p.sea,weight:6.4*zs,opacity:1,fill:false,lineCap:'round'}
   :l._k==='park'?{fillColor:p.park,fillOpacity:map.getZoom()>=12?.9:0,stroke:false}:l._k==='mcase'?{color:p.land,weight:4.6*zs,opacity:1,fill:false}:{color:p.mway,weight:2.6*zs,opacity:.95,fill:false}));
 }
+function drawClosed(){   // crosses on the map's canvas, then every other stop brought in front of them
+ if(!window.closedLayer)return;closedLayer.clearLayers();const CL=new Set(D.closed||[]);if(!CL.size)return;
+ CL.forEach(mi=>{const m=marks[mi];if(!m||!map.hasLayer(m))return;const c=map.latLngToLayerPoint(m.getLatLng()),q=(dx,dy)=>map.layerPointToLatLng(L.point(c.x+dx,c.y+dy)),
+  segs=[[q(-4,-4),q(4,4)],[q(4,-4),q(-4,4)]],col=window._closedCol?_closedCol(mi):'#888';
+  segs.forEach(sg=>L.polyline(sg,{interactive:false,color:'#1b1b1b',weight:4.5,lineCap:'round'}).addTo(closedLayer));
+  segs.forEach(sg=>L.polyline(sg,{interactive:false,color:col,weight:2.2,lineCap:'round'}).addTo(closedLayer))});
+ marks.forEach((m,mi)=>{if(!CL.has(mi)&&map.hasLayer(m))m.bringToFront()})}
 function styleAll(){
  const p=pal(),i=D.order.indexOf(cur);
  land.setStyle({fillColor:p.land,fillOpacity:1,color:p.coast,weight:1.3});
@@ -416,17 +608,36 @@ function styleAll(){
  const showD=cur==='bs'||cur==='briz';
  if(showD&&!map.hasLayer(dists)){dists.addTo(map);distLabels.forEach(l=>l.addTo(map))}
  if(!showD&&map.hasLayer(dists)){map.removeLayer(dists);distLabels.forEach(l=>map.removeLayer(l))}
+ const HY=PREF.view==='hybrid';
+ hyPositions(HY);
+ if(HY&&border)border.setStyle({opacity:0,weight:0});
  for(const k of D.order){
-  const on=k===cur;
+  const on=k===cur&&!HY;
   cases[k].setStyle(on?{color:p.line,weight:8.5,opacity:1,fill:false}:{opacity:0,weight:0,fill:false});
   shapes[k].setStyle(on?{color:COL[k],weight:4.5,opacity:1,fill:true,fillColor:COL[k],fillOpacity:.1,dashArray:null}
-                        :D.segs?{opacity:0,weight:0,fill:false,dashArray:null}:{color:p.out,weight:1.4,opacity:.7,fill:false,dashArray:'6 6'});
+                        :HY||D.segs?{opacity:0,weight:0,fill:false,dashArray:null}:{color:p.out,weight:1.4,opacity:.7,fill:false,dashArray:'6 6'});
   if(on){cases[k].bringToFront();shapes[k].bringToFront()}
  }
- drawOthers(p);
+ if(HY)others.clearLayers();else drawOthers(p);
+ hybridLines();
+ const PR=HY?new Set((D.pstops||[]).map(x=>x[3]).concat(Object.values(D.hstops||{})).filter(x=>x>=0)):null;   // hybrid: the venues that are poster stops
  const ps=cur==='pubstops',C=COL[cur],B=!!(beenOn&&V&&V.places),L1=p.line,front=[],W=mix(C,p.card,lum(p.card)<.4?.45:.3);
- marks.forEach(m=>{
+ const CL=new Set(D.closed||[]);   // venues that have closed: a small cross, drawn behind every stop
+ if(!window.closedLayer){window.closedLayer=L.layerGroup().addTo(map);map.on('zoomend',()=>drawClosed())}
+ window._closedCol=(mi)=>HY&&PR.has(mi)&&B&&marks[mi].been?C:'#9a9a9a';   // closed: grey unless you went while it was open
+ marks.forEach((m,mi)=>{
   const r=m.r,k=r[4],inside=r[3][i]==='1',been=!!m.been;
+  if(CL.has(mi)){
+   if(!HY){if(map.hasLayer(m))map.removeLayer(m);return}   // Map view: closed places aren't shown
+   if(!map.hasLayer(m))m.addTo(map);
+   m.setStyle({radius:6,fillOpacity:0,opacity:0,weight:0});   // still tappable
+   return}
+  if(HY){   // hybrid: poster stops in colour, every other venue a small grey dot
+   if(!map.hasLayer(m))m.addTo(map);
+   const onP=PR.has(mi);
+   m.setStyle(onP?{radius:5.2,fillColor:!B||been?C:W,fillOpacity:1,color:L1,weight:1.5,dashArray:null}:{radius:2.4,fillColor:p.out,fillOpacity:.85,color:p.out,weight:0,dashArray:null});
+   if(onP){m.bringToFront();if(B&&been)front.push(m)}
+   return}
   if(k>=2){const vis=!ps||k===2||(beenOn&&been);if(vis&&!map.hasLayer(m))m.addTo(map);if(!vis&&map.hasLayer(m))map.removeLayer(m);if(!vis)return}
   let st;
   const fill=!B||been?C:W;
@@ -442,8 +653,10 @@ function styleAll(){
  const sw=(s,t)=>`<span><i style="${s}"></i>${t}</span>`,
   dot=(bg,o='solid',sz=10)=>`width:${sz}px;height:${sz}px;background:${bg};border:1.5px ${o} ${L1};box-sizing:border-box`,
   grey=`width:7px;height:7px;background:${p.out}`;
+ drawClosed();front.forEach(m=>m.bringToFront());
  let lg;
- if(ps)lg=B
+ if(HY)lg=(B?sw(dot(C),'Been to')+sw(dot(W),'Not been yet'):sw(dot(C),'Poster stop'))+sw(grey,'Other venues');
+ else if(ps)lg=B
   ?sw(dot(C),'Been to')+sw(dot(W),'Not been yet')+sw(dot('transparent','solid',7),'Not on poster')+sw(grey,'Outside zone')
   :sw(dot(C),'On poster')+sw(dot(C,'solid',7),'Not on poster, within zone')+sw(grey,'Outside zone');
  else lg=B
@@ -501,17 +714,21 @@ function lineProg(){
 function notOnPoster(){const i=D.order.indexOf('pubstops');return (D.not_on_poster_in_zone||0)+marks.filter(m=>m.r[4]===3&&m.r[3][i]==='1').length}
 function notOnPB(){const n=notOnPoster()-(D.not_on_poster_in_zone||0);return `Pubs and bars inside the Pubstops zone (the green line on the map) that the poster leaves out: ${fmt(D.not_on_poster_in_zone||0)} from the map data`+(n?`, plus ${fmt(n)} from your saved lists that weren’t in it`:'')+`. A place you save that the map doesn’t already know is added here, so this only grows when you add a new one.`}
 function bestLine(lp){return lp.rows.filter(r=>r.t&&r.x<r.t).sort((a,b)=>b.x/b.t-a.x/a.t||b.t-a.t)[0]}   // complete lines are shown as pills instead, so this is the best one still to finish
+/* keep a line of text on one line: shrink it from 12px a half pixel at a time (down to 9px) until it fits its box */
+function fitOne(el){if(!el||el.hidden)return;el.style.fontSize='';let f=12;while(el.scrollWidth>el.clientWidth+.5&&f>9){f-=.5;el.style.fontSize=f+'px'}}
+addEventListener('resize',()=>fitOne(document.getElementById('bmore')));
 function stat(){
  const k=cur,c=cnt(k),a=(D.land_area||D.areas)[k],tot=cnt('bs'),ps=k==='pubstops',i=D.order.indexOf(k);
  $('stat').style.setProperty('--c','var(--c-'+k+')');
- $('n').textContent=fmt(ps?D.poster_total:c);alignBig();drawPosterMarks();requestAnimationFrame(sizeList);
+ const PV=PREF.view==='poster'||PREF.view==='hybrid';
+ $('n').textContent=fmt(PV?D.poster_total:c);   // Map: every venue inside the line, closed ones left out; Poster and Hybrid: the poster's stopsalignBig();drawPosterMarks();requestAnimationFrame(sizeList);
  $('lname').textContent=SHORT[k];
- $('lab').textContent=LAB[k];
+ $('lab').textContent=k==='pubstops'&&PREF.view==='map'?'stops within area of the poster':LAB[k];
  const facts=ps
   ?[[UL,fmt(ua(a),ua(a)<10?1:0)],['per '+UL,fmt(c/ua(a),c/ua(a)<1?2:1)],['of all in BS',fmt(100*c/tot)+'%'],['On poster',fmt(D.poster_matched+D.est.length)],['Not on poster, within zone',fmt(notOnPoster())]]
   :[[UL,fmt(ua(a),ua(a)<10?1:0)],['per '+UL,fmt(c/ua(a),c/ua(a)<1?2:1)],['of all in BS',fmt(100*c/tot)+'%']];
  let lead='';
- if(PREF.view==='poster'){   // poster view: counts only, no land-area figures
+ if(PREF.view==='poster'||PREF.view==='hybrid'){   // poster and hybrid views: counts only, no land-area figures
   const t=D.ptypes||{},lp=lineProg();
   const pills=lp.rows.filter(r=>r.t&&r.x===r.t).map(r=>`<i class="pill" style="background:${esc(r.c)}" title="${esc(r.n)} line"></i>`).join('');
   facts.splice(0,4,['lines complete',fmt(lp.done),' / '+fmt(lp.total),'',pills?`<span class="pills" aria-label="Complete: ${esc(lp.rows.filter(r=>r.t&&r.x===r.t).map(r=>r.n).join(', '))}">${pills}</span>`:''],(b=>b?[`${b.n} · most complete`,fmt(100*b.x/b.t)+'%','',b.c]:['every line complete','🍺'])(bestLine(lp)));
@@ -522,22 +739,24 @@ function stat(){
  const has=beenOn&&V&&Array.isArray(V.places);
  $('been').hidden=!has;
  if(has){
-  const pool=marks.filter(m=>ps?(m.r[4]===1||m.r[4]===2):inK(m,i)),x=pool.filter(m=>m.been).length,y=ps?D.poster_total:c,pct=y?100*x/y:0;
+  // a closed place still counts if you've been; one you haven't been to can't be visited now, so Map and Hybrid leave it out of the total (Poster keeps 460)
+  const pool=marks.filter(m=>(ps&&PREF.view!=='map')||PREF.view==='poster'?(m.r[4]===1||m.r[4]===2):m.r[3][i]==='1'),x=pool.filter(m=>m.been).length,gone=pool.filter(m=>isClosed(m)&&!m.been).length;
+  const y=PREF.view==='poster'?D.poster_total+Object.keys(D.moved||{}).length-gone:(ps&&PREF.view!=='map'?D.poster_total+Object.keys(D.moved||{}).length:pool.length)-gone,pct=y?100*x/y:0;
   const more=ps?marks.filter(m=>m.been&&inK(m,i)&&(m.r[4]===0||m.r[4]===3)).length:0;
   S={x,y,more,ps};
   $('bx').textContent=fmt(x);$('by').textContent=fmt(y);
   $('bbar').setAttribute('aria-valuenow',Math.round(pct));$('bpct').textContent=fmt(pct)+'%';
   pintTo(x?Math.min(pct,100)/100:0);
-  $('bmore').textContent=more?`+${more} more inside the zone, not on the poster`:'';$('bmore').hidden=!more;
+  $('bmore').textContent=!more?'':PREF.view==='map'?`including ${more} inside the zone, not on the poster`:`+${more} more inside the zone, not on the poster`;$('bmore').hidden=!more;fitOne($('bmore'));
  }
- $('listsum').textContent=ps?`Pubs and bars in the zone · ${fmt(D.poster_total+notOnPoster())}`:`Pubs and bars inside the line · ${fmt(c)}`;
+ $('listsum').textContent=ps&&PV?`Pubs and bars in the zone · ${fmt(D.poster_total+notOnPoster())}`:ps?`Pubs and bars in the zone · ${fmt(c)}`:`Pubs and bars inside the line · ${fmt(c)}`;
  list();
  if(openKey&&openKey!=='about'&&openKey!=='settings')closePop();
 }
 
 function list(){
  const i=D.order.indexOf(cur),q=$('find').value.trim().toLowerCase(),only=beenOn&&$('onlybeen').checked;
- const rows=marks.filter(m=>m.r[3][i]==='1'&&(cur!=='pubstops'||m.r[4]<3||(beenOn&&m.been))&&(!only||m.been)&&(!q||dn(m.r).toLowerCase().includes(q))).sort((a,b)=>a.r[2].localeCompare(b.r[2]));
+ const rows=marks.filter(m=>m.r[3][i]==='1'&&!(PREF.view==='map'&&isClosed(m))&&(cur!=='pubstops'||m.r[4]<3||(beenOn&&m.been))&&(!only||m.been)&&(!q||dn(m.r).toLowerCase().includes(q))).sort((a,b)=>a.r[2].localeCompare(b.r[2]));
  $('list').innerHTML=rows.length?rows.map(m=>`<li><button type="button" data-i="${m.idx}">${esc(dn(m.r))}${(()=>{const t=[];if(cur==='pubstops')t.push(['Not on poster','On poster','On poster','Not on poster'][m.r[4]]);else if(m.r[4]===3)t.push('Not in pub data');const mug=beenOn&&m.been?(m.unposted?'<img class="mugi" src="pint-es.webp" alt="Been, not posted yet" title="Not posted yet">':'<img class="mugi" src="pint-s.webp" alt="Been">'):beenOn?'<span class="mugi" aria-hidden="true"></span>':'';return (t.length?'<em>'+t.join(' · ')+'</em>':'')+mug})()}</button></li>`).join(''):'<li style="padding:8px 2px;color:var(--muted);font-size:13px">Nothing matches that name inside this line.</li>';
 }
 
@@ -549,15 +768,18 @@ function list(){
 let pLayer=null,pSig='';
 function drawPosterMarks(){
  if(!pmap||!D||!D.pstops||!marks.length)return;
- const sig=marks.map(m=>m.been?(m.unposted?2:1):0).join('');if(sig===pSig&&pLayer)return;pSig=sig;
+ const sig=marks.map(m=>m.been?(m.unposted?2:1):0).join('')+'|'+(D.closed||[]).join(',');if(sig===pSig&&pLayer)return;pSig=sig;
  if(pLayer)pLayer.remove();pLayer=L.layerGroup().addTo(pmap);
  const H=1417;let n=0,nu=0;
  for(const [i,name,box,row] of D.pstops){
   if(!Array.isArray(box))continue;
   const m=row>=0?marks[row]:null,been=!!(m&&m.been),up=been&&m.unposted;if(been){n++;if(up)nu++}
   const polys=typeof box[0]==='number'?[[[box[0]-3,box[1]-3],[box[0]+box[2]+3,box[1]-3],[box[0]+box[2]+3,box[1]+box[3]+3],[box[0]-3,box[1]+box[3]+3]]]:box;
-  const shp=L.polygon(polys.map(p=>p.map(([x,y])=>[H-y,x])),{stroke:false,fillColor:up?'#ed7811':'#2fb344',fillOpacity:been?(up?.45:.5):0,className:been?'pbeen':'',smoothFactor:0});
-  shp.bindPopup(()=>`<b>${esc(m?dn(m.r):name)}</b>`+(m&&m.r[2]!==name&&!(m.r[6])?`<br>On the poster as ${esc(name)}`:'')+`<br>${been?(up?'<b>You’ve been here</b><br>Not posted yet':'<b>You’ve been here</b>'):'Not been yet'}`,{closeButton:false});
+  const cl=m&&isClosed(m);
+  const shp=L.polygon(polys.map(p=>p.map(([x,y])=>[H-y,x])),{stroke:false,fillColor:cl&&!been?'#8a8a8a':up?'#ed7811':'#2fb344',fillOpacity:cl&&!been?.55:been?(up?.45:.5):0,className:been?'pbeen':'',smoothFactor:0});
+  if(cl)polys.forEach(pl=>{const xs=pl.map(q=>q[0]),ys=pl.map(q=>q[1]),y=(Math.min(...ys)+Math.max(...ys))/2;   // closed: a line struck through the name
+   L.polyline([[H-y,Math.min(...xs)+1],[H-y,Math.max(...xs)-1]],{color:'#3a3a3a',weight:2,interactive:false}).addTo(pLayer)});
+  shp.bindPopup(()=>`<b>${esc(m?dn(m.r):name)}</b>`+(m&&m.r[2]!==name&&!(m.r[6])?`<br>On the poster as ${esc(name)}`:'')+(cl?'<br><b>Closed</b>':'')+`<br>${been?(up?'<b>You’ve been here</b><br>Not posted yet':'<b>You’ve been here</b>'):'Not been yet'}`,{closeButton:false});
   shp.addTo(pLayer);
  }
  const t=document.getElementById('plegt'),t2=document.getElementById('plegu'),th=document.getElementById('plegh');
@@ -567,9 +789,10 @@ function drawPosterMarks(){
 }
 let pmap=null;
 function pfit(){const el=document.getElementById('pmap'),W=1984,H=1417,h=el.clientHeight||H,z=Math.log2(h/H);pmap.options.minZoom=Math.min(z,Math.log2((el.clientWidth||W)/W))-.75;pmap.setView([H/2,W/2],z,{animate:false})}   // set directly: setMinZoom would start a zoom animation that lands after this
-function setView(){const pv=PREF.view==='poster',box=document.querySelector('.mapcard'),el=document.getElementById('pmap');if(!el)return;
- el.hidden=!pv;box.classList.toggle('poster',pv);document.body.classList.toggle('posterview',pv);
- if(pv&&typeof cur!=='undefined'&&cur!=='pubstops'){const b=document.getElementById('b-pubstops');if(b)b.click()}   // the poster is the Pubstops zone
+function setView(){const pv=PREF.view==='poster',hy=PREF.view==='hybrid',box=document.querySelector('.mapcard'),el=document.getElementById('pmap');if(!el)return;
+ el.hidden=!pv;box.classList.toggle('poster',pv);document.body.classList.toggle('posterview',pv);document.body.classList.toggle('hybridview',hy);
+ if(typeof map!=='undefined'&&map&&typeof styleAll==='function'&&D)try{styleAll()}catch(e){}
+ if((pv||hy)&&typeof cur!=='undefined'&&cur!=='pubstops'){const b=document.getElementById('b-pubstops');if(b)b.click()}   // the poster is the Pubstops zone
  if(pv&&!pmap&&window.L){const W=1984,H=1417,b=[[0,0],[H,W]];
   pmap=L.map(el,{crs:L.CRS.Simple,minZoom:-4,maxZoom:2,zoomSnap:0,zoomDelta:.5,attributionControl:false,maxBoundsViscosity:.8});
   L.imageOverlay('poster.webp',b,{alt:'Pubstops of Bristol poster'}).addTo(pmap);pmap.setMaxBounds(L.latLngBounds(b).pad(.3));
@@ -580,6 +803,7 @@ function setView(){const pv=PREF.view==='poster',box=document.querySelector('.ma
  if(pv&&pmap)setTimeout(()=>{pmap.invalidateSize();drawPosterMarks();if(!pmap._touched)pfit()},0);
  if(!pv&&typeof map!=='undefined'&&map)setTimeout(()=>map.invalidateSize(),0)}
 const PREF=(()=>{try{return JSON.parse(localStorage.getItem('pubstops-prefs'))||{}}catch(e){return {}}})();
+if(!PREF.view)PREF.view='hybrid';   // Hybrid is the default view until a visitor picks another in Settings
 let UL='km²';const ua=a=>PREF.units==='mi'?a*0.386102:a;
 function applyPrefs(){UL=PREF.units==='mi'?'sq mi':'km²';if(typeof setView==='function')setView();
  if(PREF.theme==='dark'||PREF.theme==='light')document.documentElement.dataset.theme=PREF.theme;else delete document.documentElement.dataset.theme;}
@@ -587,7 +811,7 @@ applyPrefs();
 function savePrefs(){try{localStorage.setItem('pubstops-prefs',JSON.stringify(PREF))}catch(e){}}
 function settingsHTML(){const o=(g,v,t,cur)=>`<button type="button" data-set="${g}" data-v="${v}" aria-pressed="${cur===v}">${t}</button>`,u=PREF.units||'km',th=PREF.theme||'system';
  return `<p><b>Settings</b></p><div class="opt"><b>Units</b><div>${o('units','km','Kilometres',u)}${o('units','mi','Miles',u)}</div></div>`+
-  `<div class="opt"><b>Map view</b><div>${o('view','map','Map',PREF.view||'map')}${o('view','poster','Pubstops',PREF.view||'map')}</div></div>`+
+  `<div class="opt"><b>Map view</b><div>${o('view','map','Map',PREF.view)}${o('view','poster','Poster',PREF.view)}${o('view','hybrid','Hybrid',PREF.view)}</div></div>`+
   `<div class="opt"><b>Appearance</b><div>${o('theme','system','System',th)}${o('theme','light','Light',th)}${o('theme','dark','Dark',th)}</div></div>`}
 function info(k){
  const ps=cur==='pubstops';
@@ -598,7 +822,7 @@ function info(k){
   <p><b>Lines</b><br>Council area from ONS, clipped to the coast and the tidal Avon. BS postcodes from district outlines; Briz is 18 of them (BS8 only east of the river), kept to the shore and the Bristol bank of the Avon. The background map of England and Wales is from ONS council outlines. The tidal Avon and New Cut come from the same outlines; the harbour, Feeder Canal, parks and motorways are traced by hand for reference. The Ring Road and City Centre are traced by hand. Greater Bristol joins the Ring Road, the south of the council area, South Gloucestershire ward outlines (ONS, 2013) and built-up areas from postcodes for Avonmouth and Whitchurch. The Pubstops zone is drawn around the poster’s stops. Where two lines run close through open ground, one follows the other; they only part where a pub or bar sits between them, so tidying the lines never moved a venue in or out. Areas are land only.</p>
   <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) and the Office for National Statistics (OGL). Contains OS data © Crown copyright and database right.</p>`;
  if(k==='line')return `<p><b>${esc(SHORT[cur])}</b><br>${esc(DESC[cur])}</p>`+((cur==='outer'||cur==='inner')?'<p>This line is traced by hand from the roads’ route, so a pub right beside it may fall the other way.</p>':cur==='greater'?'<p>Part of this line follows the hand-traced Ring Road, so a pub right beside it may fall the other way.</p>':'');
- if(k==='facts'&&PREF.view==='poster'){const t=D.ptypes||{},lp=lineProg(),rows=lp.rows.slice().sort((a,b)=>b.x/b.t-a.x/a.t||a.t-b.t);
+ if(k==='facts'&&(PREF.view==='poster'||PREF.view==='hybrid')){const t=D.ptypes||{},lp=lineProg(),rows=lp.rows.slice().sort((a,b)=>b.x/b.t-a.x/a.t||a.t-b.t);
   return `<p><b>Lines complete</b><br>A line is complete once you’ve been to every stop on it (posted or not yet). A stop where lines meet counts for each of them. ${fmt(lp.done)} of ${fmt(lp.total)} so far, and the <b>most complete</b> is the unfinished one with the biggest share of its stops been to. Each finished line gets a coloured pill beside the count:</p>`
   +`<ul class="lines">${rows.map(r=>`<li><i style="background:${r.c}"></i><span>${esc(r.n)}</span><em>${fmt(r.x)} / ${fmt(r.t)}</em></li>`).join('')}</ul>`
   +`<p><b>Pubs, bars, restaurants &amp; venues</b><br>Of the ${fmt(D.poster_total)} stops on the poster, `+`${fmt(t.p||0)} are pubs, ${fmt(t.b||0)} are bars (brewery taprooms included), ${fmt(t.r||0)} are restaurants and cafés, and ${fmt(t.v||0)} are venues: arts centres, music and sports venues, and clubs.</p>`+`<p>Every stop that OpenStreetMap tags as a pub counts as a pub. The others were sorted by what each place is, so a few could go either way.</p>`+`<p><b>Not on poster but in Bristol</b><br>${notOnPB()}</p>`}
@@ -648,12 +872,27 @@ function select(k,fly){
  if(fly)fit(k,true);
 }
 
+// Hybrid: which poster lines call at a venue (marks index), as drawn in Hybrid
+let _lineAt=null;
+function linesAt(idx){
+ if(!_lineAt){_lineAt=new Map();const st=D.pstops||[],hs=D.hstops||{},row=i=>st[i]?st[i][3]:hs[i]!=null?hs[i]:-1;
+  (D.plines||[]).forEach(([n,c,ids],li)=>{const ch0=(D.pchains||[])[li],ch=ch0&&ch0.chains?ch0:null,set=new Set(ch?[]:ids);if(!ch)((D.pedges||[])[li]||[]).forEach(([a,b])=>{set.add(a);set.add(b)});   // hand-checked lines: the stops as drawn
+   if(ch)ch.chains.forEach(x=>x.forEach(t=>{if(typeof t==='number')set.add(t);else if(t[0]==='*')set.add(+t.slice(1))}));
+   set.forEach(i=>{const r=row(i);if(r<0)return;if(!_lineAt.has(r))_lineAt.set(r,[]);const a=_lineAt.get(r);if(!a.some(x=>x[0]===n))a.push([n,c])})})}
+ return _lineAt.get(idx)||[]}
+let _pname=null;function posterName(idx){if(!_pname){_pname=new Map();(D.pstops||[]).forEach(p=>{if(p[3]>=0)_pname.set(p[3],p[1])})}return _pname.get(idx)||''}
 function popup(m){
  const r=m.r,ins=D.order.filter((k,i)=>r[3][i]==='1').map(k=>SHORT[k]);
  const been=beenOn&&m.been?'<br><b>You’ve been here</b>':'';
  if(r[4]===3)return `<b>${esc(r[2])}</b>${been}<br>Not in the pub data or on the poster`+(r[7]?`<br>Pinned from its address: ${esc(r[7])}`:'<br>Pinned from its street address');
  
- return `<b>${esc(dn(r))}</b><br>${ins.length?esc(ins.join(' · ')):'Outside all five lines'}`+(r[4]===1?'<br>On the Pubstops poster':'')+(r[7]?`<br>Pinned from its address: ${esc(r[7])}`:'')+been;
+ const mv=(D.moved||{})[m.idx];   // a place that has moved since the poster was made
+ if(PREF.view==='hybrid'){const ls=linesAt(m.idx);
+  const sn=(D.streets||{})[m.idx],pn=posterName(m.idx)||r[6],other=pn&&!sameName(r[2],pn)&&pn!==sn?pn:'';
+  const stat=(D.closed||[]).includes(m.idx)?'<div class="pstat">Closed</div>':!beenOn?'':m.been?(m.unposted?'<div class="pstat">Been · not posted yet<img src="pint-es.webp" alt=""></div>':'<div class="pstat">Been to<img src="pint-s.webp" alt=""></div>'):'<div class="pstat">Not been yet</div>';
+  return `<b>${esc(r[2])}</b>`+(sn?`<div class="pst">${esc(sn)}</div>`:'')+(other?`<div class="pst">Previously: ${esc(other)}</div>`:'')+(mv?`<div class="pst">${esc(mv)}</div>`:'')
+   +(ls.length?`<div class="lkey">${ls.map(([n,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')}</div>`:'<div class="pst" style="margin-top:4px">Not on a Pubstops line</div>')+stat}
+ return `<b>${esc(dn(r))}</b><br>${ins.length?esc(ins.join(' · ')):'Outside all five lines'}`+((D.closed||[]).includes(m.idx)?'<br><b>Closed</b>':'')+(mv?`<br>${esc(mv)}`:r[4]===1?'<br>On the Pubstops poster':'')+(r[7]?`<br>Pinned from its address: ${esc(r[7])}`:'')+been;
 }
 
 function zoomCls(){const z=map.getZoom(),c=map.getContainer().classList;c.toggle('z-lo',z<12);c.toggle('z-hi',z>=12);c.toggle('z-noxs',z<14);c.toggle('z-xs',z>=14)}
