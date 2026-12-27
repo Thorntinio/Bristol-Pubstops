@@ -151,7 +151,7 @@ h1 small{font:500 16px Nunito,sans-serif;color:#fff;margin-left:6px;text-shadow:
 .place.nation{font:400 17px var(--disp);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
 .place.parkl{color:#4f7a35;font-size:10.5px;font-style:italic}.place.mshield{font:800 10px var(--body,Nunito),sans-serif;color:#fff;background:var(--mway);padding:0 4px;border-radius:4px;text-shadow:none;border:1.5px solid var(--line)}
 .place.pc{font-size:11px;color:var(--muted);font-weight:800}
-.place.tri-l{margin-top:-19px}.rawnote{background:var(--card,#fff);color:var(--ink);border:2px solid #1b1b1b;border-radius:10px;padding:5px 9px;font:700 12px/1.3 Nunito,sans-serif;box-shadow:2px 2px 0 #1b1b1b;max-width:190px;display:flex;align-items:center;gap:7px}@media (max-width:620px){.leaflet-bottom.leaflet-right .rawnote{margin-bottom:6px;margin-right:6px;max-width:150px;font-size:11px;padding:4px 7px}.leaflet-bottom.leaflet-right{bottom:44px}}.rn-i{flex:none;width:22px;height:8px;border-radius:5px;background:#b1b1b1;outline:2.5px solid #fff;box-shadow:0 0 0 3.5px #c9c9c9}.pst{font-size:12px;font-weight:400;opacity:.8;margin-top:1px}.pstat{display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:800}.pstat img{width:18px;height:20px}.lkey{display:flex;flex-direction:column;gap:3px;margin-top:5px}.lkey span{display:flex;align-items:center;gap:7px;font-weight:700}.lkey i{display:inline-block;width:24px;height:8px;border:2px solid #1b1b1b;border-radius:5px;flex:none}.poi{color:var(--ink);opacity:.38;transform:translate(-50%,-50%);line-height:0;padding:5px;cursor:pointer}
+.place.tri-l{margin-top:-19px}.rawnote{background:var(--card,#fff);color:var(--ink);border:2px solid #1b1b1b;border-radius:10px;padding:5px 9px;font:700 12px/1.3 Nunito,sans-serif;box-shadow:2px 2px 0 #1b1b1b;max-width:190px;display:flex;align-items:center;gap:7px}@media (max-width:620px){.leaflet-bottom.leaflet-right .rawnote{margin-bottom:6px;margin-right:6px;max-width:150px;font-size:11px;padding:4px 7px}.leaflet-bottom.leaflet-right{bottom:44px}}.rn-p{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.rn-p i{display:inline-block;width:18px;height:7px;border:2px solid #1b1b1b;border-radius:5px}.rn-i{flex:none;width:22px;height:8px;border-radius:5px;background:#b1b1b1;outline:2.5px solid #fff;box-shadow:0 0 0 3.5px #c9c9c9}.pst{font-size:12px;font-weight:400;opacity:.8;margin-top:1px}.pstat{display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:800}.pstat img{width:18px;height:20px}.lkey{display:flex;flex-direction:column;gap:3px;margin-top:5px}.lkey span{display:flex;align-items:center;gap:7px;font-weight:700}.lkey i{display:inline-block;width:24px;height:8px;border:2px solid #1b1b1b;border-radius:5px;flex:none}.poi{color:var(--ink);opacity:.38;transform:translate(-50%,-50%);line-height:0;padding:5px;cursor:pointer}
 .poi:hover{opacity:.6}
 .poi-pop .leaflet-popup-content{margin:6px 10px;font-size:12px}
 .z-lo .poi{display:none}.z-lo .leaflet-bridge-pane{display:none}.csb{filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
@@ -260,7 +260,7 @@ const POIS=[
  ['The Triangle',51.4565,-2.6078,'tri'],
  ['Avonmouth Docks',51.5040,-2.7075,'anchor'],['Royal Portbury Dock',51.4960,-2.7300,'anchor'],
  ['The Bristol Zoo Project',51.5313,-2.6083,'zoo'],
- ['Ashton Gate Stadium',51.4400,-2.6196,'stadfr'],['Gloucestershire County Cricket Ground',51.4792,-2.5862,'stadcr'],['Memorial Stadium',51.4862,-2.5830,'stadf'],
+ ['Ashton Gate Stadium',51.4400,-2.6196,'stadfr'],['Gloucestershire County Cricket Ground',51.47723,-2.58416,'stadcr'],['Memorial Stadium',51.4862,-2.5830,'stadf'],
  ...[['Bristol Royal Infirmary',51.4588,-2.5965],['Southmead Hospital',51.4952,-2.5913],['South Bristol Community Hospital',51.4152,-2.5862],
   ['Weston General Hospital',51.3237,-2.9719]].map(([n,la,lo])=>[n,la,lo,'hosp'])];
 const POI_SVG={rail:'<svg viewBox="2.4 5.6 19.2 12.8" width="18" height="12"><path d="M6.195 6.158l6.076 2.794H2.835v1.884h9.499l-4.616 2.246H2.835v1.868h4.883l5.778 2.795h4.333l-6.092-2.795h9.469v-1.868h-9.453l4.616-2.246h4.837V8.952h-4.868l-5.777-2.794H6.195z" fill="currentColor"/></svg>',
@@ -302,11 +302,17 @@ let ADDR=0,D,V=null,map,cur='pubstops',marks=[],dots=[],shapes={},cases={},land,
 let openKey=null,openBtn=null,pinned=false;
 const STOPW=new Set(['the','bristol','jd','wetherspoon','pub','inn','tavern','bar','and','kitchen','hostel','clifton','theatre','triangle','social','club','house','hotel','at','co']);
 const ALIAS={'bruhaha farm tap':'farm'};
+// whole saved names (lower case, letters and digits only) that stand for a venue under another name: key of the venue's name in the map data
+const NALIAS={'bbb':'bear bbb','bristol bear bar':'bear bbb','the bristol bear bar':'bear bbb','bristol bear bar bbb':'bear bbb'};
+const nkey=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const initials=s=>nkey(s).split(' ').filter(Boolean).map(w=>w[0]).join('');
 const lev=(a,b)=>{let v=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=v[0];v[0]=i;for(let j=1;j<=b.length;j++){const t=v[j];v[j]=Math.min(v[j]+1,v[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return v[b.length]};
 const cmpk=s=>key(s).replace(/\bfourth\b/g,'iv').replace(/ /g,'');
 const sameName=(x,y)=>{const a=cmpk(x),b=cmpk(y);return a===b||(a&&b&&(a.includes(b)||b.includes(a)))||lev(a,b)<=2};
 // a venue that now trades under another name than on the poster: "Current (prev. Poster)"
 const dn=r=>r[6]&&!sameName(r[2],r[6])?`${r[2]} (prev. ${r[6]})`:r[2];
+// popup title: the current name in bold, and any poster name on its own line below, not bold
+const dnH=r=>`<b>${esc(r[2])}</b>`+(r[6]&&!sameName(r[2],r[6])?`<div class="pst">(prev. ${esc(r[6])})</div>`:'');
 const key=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(w=>w&&!STOPW.has(w)).join(' ');
 const kmd=(a,b,c,d)=>Math.hypot((a-c)*111.2,(b-d)*69.3);
 function fmt(x,d=0){return Number(x).toLocaleString('en-GB',{maximumFractionDigits:d,minimumFractionDigits:d})}
@@ -366,22 +372,33 @@ function mergeLists(v,u){
  return out}
 function matchVisited(){
  if(!V||!Array.isArray(V.places))return;
+ (D.aka||[]).forEach(([v,al])=>{const t=key(v);[v,...al].forEach(x=>{NALIAS[nkey(x)]=t})});   // same venue, two names: a saved place under either name
  const keys=marks.map(m=>[key(m.r[2]),m.r[6]?key(m.r[6]):''].filter(Boolean));
  const isX=i=>marks[i].r[4]===3;
  const taken=new Set();V.miss=[];
  for(const p of V.places){
-  let k=key(p.n);k=ALIAS[k]||k;
+  let k=key(p.n);k=NALIAS[nkey(p.n)]||ALIAS[k]||k;
   const kt=k.split(' '),cand=[];
   if(k)marks.forEach((m,i)=>{if(taken.has(i))return;
    if(keys[i].some(c=>{if(c===k)return true;const ct=c.split(' ');const [s,l]=ct.length<=kt.length?[ct,kt]:[kt,ct];return s.length>=2&&s.every(w=>l.includes(w))}))cand.push(i)});
   const main=cand.filter(i=>!isX(i));
   if(main.length)cand.splice(0,cand.length,...main);
+  // no venue by name nearby: one where the place itself is, if the names still agree a little (a shared word, initials such as
+  // BBB for Bristol Bear Bar, or a near spelling); or the only venue within 15 m, whatever it's called
+  const has=typeof p.lat==='number'&&typeof p.lon==='number',far=has&&cand.length&&Math.min(...cand.map(i=>kmd(p.lat,p.lon,marks[i].r[0],marks[i].r[1])))>0.06;
+  if(has&&(!cand.length||far)){
+   const near=marks.map((m,i)=>[kmd(p.lat,p.lon,m.r[0],m.r[1]),i]).filter(([d,i])=>d<0.04&&!taken.has(i)).sort((a,b)=>a[0]-b[0]);
+   const pw=new Set(k.split(' ').filter(w=>w.length>2)),pi=nkey(p.n).replace(/ /g,'');
+   const agree=i=>{const r=marks[i].r,rk=key(r[2]);return rk.split(' ').some(w=>pw.has(w))||initials(r[2])===pi||initials(r[2].replace(/\(.*\)/,''))===pi||lev(cmpk(p.n),cmpk(r[2]))<=3};
+   const hit=near.find(([d,i])=>agree(i))||(near.length&&near[0][0]<0.015&&(near.length===1||near[1][0]>0.03)?near[0]:null);
+   if(hit)cand.splice(0,cand.length,hit[1])}   // ...and a venue right where the place is beats a name match further away
   if(!cand.length){V.miss.push(p);continue}
   let pick=null;
   if(typeof p.lat==='number'&&typeof p.lon==='number'){const nr=cand.map(i=>[kmd(p.lat,p.lon,marks[i].r[0],marks[i].r[1]),i]).sort((a,b)=>a[0]-b[0]);if(nr[0][0]<0.5)pick=nr[0][1]}
   if(pick===null){const pref=cand.filter(i=>marks[i].r[4]>=1),pool=pref.length?pref:cand;pick=pool.map(i=>[kmd(51.4545,-2.5925,marks[i].r[0],marks[i].r[1]),i]).sort((a,b)=>a[0]-b[0])[0][1]}
   taken.add(pick);marks[pick].been=p.n;marks[pick].unposted=!!p.unposted;
  }
+ (D.hyonly||[]).forEach(i=>{const r=marks[i]&&marks[i].r;if(!r)return;const j=marks.findIndex((m,k)=>k!==i&&m.r[0]===r[0]&&m.r[1]===r[1]);if(j>=0){marks[i].been=marks[j].been;marks[i].unposted=marks[j].unposted}});   // a stand-in copy (The Old England for the Beaufort) is been-to when the real one is
 }
 
 function pal(){return{sea:css('--sea'),park:css('--park'),mway:css('--mway'),land:css('--land'),coast:css('--coast'),out:css('--out'),dist:css('--dist'),card:css('--card'),ink:css('--ink'),line:css('--line')}}
@@ -443,23 +460,28 @@ function hyPositions(on){
   (D.pchains||[]).forEach(def=>((def&&def.row)||[]).forEach(g=>{   // a straight street: stops evenly spaced from point a to point b, in poster order
    const ax=g.a[1]*kx,ay=g.a[0]*ky,bx=g.b[1]*kx,by=g.b[0]*ky,n=g.ids.length;
    g.ids.forEach((id,k)=>{const r=row(id);if(r<0||!P[r])return;const t=n>1?k/(n-1):.5;P[r].x=ax+(bx-ax)*t;P[r].y=ay+(by-ay)*t;P[r].fix=true})}));
-  for(let it=0;it<40;it++){   // push apart anything closer than MINSEP
-   const grid=new Map(),cell=MINSEP,key=(i,j)=>i+','+j;let moved=0;
+  (D.pchains||[]).forEach(def=>((def&&def.at)||[]).forEach(g=>{const r=row(g.id);if(r<0||!P[r])return;P[r].x=g.ll[1]*kx;P[r].y=g.ll[0]*ky;P[r].fix=true}));   // a stop set by hand wins over its row
+  (D.pchains||[]).forEach(def=>((def&&def.pubat)||[]).forEach(g=>{const r=g.row;if(!P[r])return;P[r].x=g.ll[1]*kx;P[r].y=g.ll[0]*ky;P[r].fix=true}));   // a pub off the poster, moved by hand (by its data row)
+  const SEP=P.map(()=>0);   // a line can ask for more room between its own stops: def.minsep {m, ids}
+  (D.pchains||[]).forEach(def=>{const g=def&&def.minsep;if(g)g.ids.forEach(id=>{const r=row(id);if(r>=0&&P[r])SEP[r]=Math.max(SEP[r],g.m)})});
+  const CELL=Math.max(MINSEP,...SEP);
+  for(let it=0;it<60;it++){   // push apart anything closer than MINSEP (or the line's own minimum, between two of its stops)
+   const grid=new Map(),cell=CELL,key=(i,j)=>i+','+j;let moved=0;
    P.forEach((p,i)=>{const k=key(Math.floor(p.x/cell),Math.floor(p.y/cell));if(!grid.has(k))grid.set(k,[]);grid.get(k).push(i)});
    P.forEach((p,i)=>{const gi=Math.floor(p.x/cell),gj=Math.floor(p.y/cell);
     for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++)for(const j of grid.get(key(gi+u,gj+v))||[]){if(j<=i)continue;const q=P[j];
-     let dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d>=MINSEP)continue;
+     const thr=SEP[i]&&SEP[j]?Math.max(SEP[i],SEP[j]):MINSEP;let dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d>=thr)continue;
      if(d<.01){const a=(i*2.399963)%(2*Math.PI);dx=Math.cos(a);dy=Math.sin(a);d=1e-6}else{dx/=d;dy/=d}
-     const push=(MINSEP-d)/2,wp=p.fix?0:q.fix?2:1,wq=q.fix?0:p.fix?2:1;
+     const push=(thr-d)/2,wp=p.fix?0:q.fix?2:1,wq=q.fix?0:p.fix?2:1;
      if(!wp&&!wq)continue;p.x-=dx*push*wp;p.y-=dy*push*wp;q.x+=dx*push*wq;q.y+=dy*push*wq;moved++}});
    if(!moved)break}
   marks._hy=P.map(p=>L.latLng(p.y/ky,p.x/kx));
  }
  marks.forEach((m,i)=>{if(marks._hy[i])m.setLatLng(marks._hy[i])})}
-let lineLayer=null,lineItems=[];
+let lineLayer=null,lineItems=[];const WPBK={},WPBQ={};   // waypoint id -> its bend size, for shared runs
 // each line as smooth strokes: hand-checked chains where we have them (D.pchains), otherwise runs of stops joined end to end.
 // Stretches two lines share are drawn once, taking turns in short dashes.
-const PSTY={Grey:{'51-82':'dot','14-15':'hollow'},Red:{'115-116':'hollow'},Lime:{'257-258':'hollow','258-259':'hollow','259-261':'hollow'},
+const PSTY={Grey:{'14-15':'hollow'},Red:{'115-116':'hollow'},Lime:{'257-258':'hollow','258-259':'hollow','259-261':'hollow'},
  Pink:{'400-403':'hollow','400-404':'hollow','401-402':'hollow','401-408':'hollow','402-403':'hollow','404-405':'hollow','405-406':'hollow','406-407':'hollow','407-408':'hollow'}};
 function buildLineItems(){
  const st=D.pstops||[],hs=D.hstops||{},pos=i=>{const r=st[i]?st[i][3]:hs[i]!=null?hs[i]:-1,m=r>=0?marks[r]:null;return m?m.getLatLng():null};
@@ -483,15 +505,21 @@ const J={},JW={};
      J[k]=best[1];JW[k]=best[2]}
     else if(v.fork){const A=pos(v.fork[0]),B=pos(v.fork[1][0]),C=pos(v.fork[1][1]);if(A&&B&&C)J[k]=lerp(A,lerp(B,C,.5),v.f)}}
    chains=def.chains.map(ch=>{
-    const it=ch.map(t=>typeof t==='number'?{id:t,ll:pos(t)}:t[0]==='>'?{lead:pos(+t.slice(1))}:t[0]==='*'?{id:+t.slice(1),ll:pos(+t.slice(1)),big:true}:t[0]==='@'?{ll:L.latLng(+t.slice(1).split(',')[0],+t.slice(1).replace('!','').split(',')[1]),big:t.endsWith('!')}:{ll:J[t],jk:t}).filter(x=>x.ll||x.lead);
+    const it=ch.map(t=>typeof t==='number'?{id:t,ll:pos(t)}:t[0]==='>'?{lead:pos(+t.slice(1)),lid:+t.slice(1)}:t[0]==='*'?(()=>{const m=t.slice(1).split('!'),id=+m[0],bk=m[1]?+m[1]:0;WPBK[id]=bk;return {id,ll:pos(id),big:true,bk:bk||undefined}})():t[0]==='@'?(()=>{const m=t.slice(1).split('!'),q=m[0].split(','),k2=(m[1]||'').split('~'),bk=m.length>1&&k2[0]?+k2[0]:undefined,w=t.split('!')[0];if(m.length>1)WPBK[w]=bk||0;if(k2[1])WPBQ[w]=+k2[1]/100;return {ll:L.latLng(+q[0],+q[1]),big:m.length>1,bk,id:w}})():{ll:J[t],jk:t}).filter(x=>x.ll||x.lead);
     // on a branch (a fork next to a lead-in), put the approach point W between the fork and the branch's own stop; both bend with a bigger curve
     for(let i=0;i<it.length;i++){const x=it[i];if(!x.jk||!JW[x.jk])continue;
-     if(it[i+1]&&it[i+1].lead&&it[i-1]&&it[i-1].id!=null){x.big=true;it.splice(i,0,{ll:JW[x.jk],big:true});i++}
-     else if(it[i-1]&&it[i-1].lead&&it[i+1]&&it[i+1].id!=null){x.big=true;it.splice(i+1,0,{ll:JW[x.jk],big:true});i++}}
-    it.forEach(x=>{if(x.jk)x.big=true});   // every branch point bends with the x4 curve
+     if(it[i+1]&&it[i+1].lead&&it[i-1]&&it[i-1].id!=null){x.big=true;it.splice(i,0,{ll:JW[x.jk],big:true,bk:(def.j[x.jk]||{}).r});i++}
+     else if(it[i-1]&&it[i-1].lead&&it[i+1]&&it[i+1].id!=null){x.big=true;it.splice(i+1,0,{ll:JW[x.jk],big:true,bk:(def.j[x.jk]||{}).r});i++}}
+    it.forEach(x=>{if(x.jk){x.big=true;x.bk=(def.j[x.jk]||{}).r}});   // a junction's 'r' sets its own curve size;   // every branch point bends with the x4 curve
     return it});
-  }else{   // runs between forks, from the traced neighbours
-   const E=((D.pedges||[])[li]||[]),adj=new Map(),used=new Set(),key=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+   chains.forEach(c=>c.hand=true);
+   if(def.partial){   // only part of this line is hand-drawn so far: the rest still runs between its traced neighbours
+    const H=new Set();def.chains.forEach(ch=>ch.forEach(t=>{if(typeof t==='number')H.add(t);else if(typeof t==='string'&&t[0]==='*')H.add(+t.slice(1).split('!')[0])}));
+    chains=chains.concat(walkE(((D.pedges||[])[li]||[]).filter(([a,b])=>!(H.has(a)&&H.has(b)))))}
+  }else chains=walkE((D.pedges||[])[li]||[]);
+  return {n,c,chains,right:!!(def&&def.right),inside:!!(def&&def.inside),lanes:(def&&def.lanes)||[],raw:(!(def&&def.chains)||!!def.partial)&&!(D.previewed||[]).includes(n)}});   // raw: not yet hand-checked against the poster
+ function walkE(E){let chains=[];{   // runs between forks, from the traced neighbours
+   const adj=new Map(),used=new Set(),key=(a,b)=>a<b?a+'-'+b:b+'-'+a;
    E.forEach(([a,b])=>{[[a,b],[b,a]].forEach(([x,y])=>{if(!adj.has(x))adj.set(x,[]);adj.get(x).push(y)})});
    const walk=(a,b)=>{const out=[a,b];used.add(key(a,b));let p=a,q=b;
     while((adj.get(q)||[]).length===2){const nx=adj.get(q).find(z=>z!==p);if(used.has(key(q,nx)))break;used.add(key(q,nx));out.push(nx);p=q;q=nx}return out};
@@ -499,47 +527,59 @@ const J={},JW={};
    for(const s of ends)for(const t of adj.get(s))if(!used.has(key(s,t)))chains.push(walk(s,t));
    for(const [a,b] of E)if(!used.has(key(a,b)))chains.push(walk(a,b));
    chains=chains.map(ch=>ch.map(id=>({id,ll:pos(id)})).filter(x=>x.ll));
-  }
-  return {n,c,chains,raw:!(def&&def.chains)&&!(D.previewed||[]).includes(n)}});   // raw: not yet hand-checked against the poster
+  }return chains}
  // which stop-to-stop stretches are on more than one line
- const share=new Map(),k2=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+ const share=new Map(),k2=(a,b)=>typeof a===typeof b?(a<b?a+'-'+b:b+'-'+a):(String(a)<String(b)?a+'-'+b:b+'-'+a);
  // stretches of a not-yet-corrected line that Jack has marked corrected: both ends among that line's listed stops
  const CHK=D.checked||{},rawAt=(Ln,a,b)=>Ln.raw&&!((CHK[Ln.n]||[]).includes(a)&&(CHK[Ln.n]||[]).includes(b));
  lines.forEach(Ln=>{const seen=new Set();Ln.chains.forEach(ch=>{for(let i=1;i<ch.length;i++){const a=ch[i-1].id,b=ch[i].id;if(a==null||b==null)continue;const k=k2(a,b);if(seen.has(k))continue;seen.add(k);
-  if(!share.has(k))share.set(k,{A:ch[i-1].ll,B:ch[i].ll,cols:[],raw:false});share.get(k).cols.push(Ln.c);if(rawAt(Ln,a,b))share.get(k).raw=true}})});
+  if(!share.has(k))share.set(k,{A:ch[i-1].ll,B:ch[i].ll,a,b,cols:[],raw:false});share.get(k).cols.push(Ln.c);if(!ch.hand&&rawAt(Ln,a,b))share.get(k).raw=true}})});
+ lines.forEach(Ln=>Ln.lanes.forEach(l=>{const g=share.get(k2(l.on[0],l.on[1]));if(g&&l.bottom)g.bottom=Ln.c}));
+ lines.forEach(Ln=>{if(Ln.right)share.forEach(g=>{if(g.cols.length>1&&g.cols.includes(Ln.c))g.right=Ln.c})});   // a line set to take the right-hand lane wherever it shares (Orange beside Lilac)   // a line set to take the bottom lane on one stretch
+ // a line that runs a circuit ('inside'): on its shared stretches round the loop it takes the lane on the inside of the circle
+ lines.forEach(Ln=>{if(!Ln.inside)return;Ln.chains.forEach(ch=>{if(ch.length<4||ch[0].id==null||ch[0].id!==ch[ch.length-1].id)return;
+  const C=L.latLng(ch.slice(1).reduce((s,x)=>s+x.ll.lat,0)/(ch.length-1),ch.slice(1).reduce((s,x)=>s+x.ll.lng,0)/(ch.length-1));
+  for(let i=1;i<ch.length;i++){const g=share.get(k2(ch[i-1].id,ch[i].id));if(g&&g.cols.length>1)g.inner={c:Ln.c,C}}})});
  lines.forEach(Ln=>{const def=(D.pchains||[])[(D.plines||[]).findIndex(x=>x[0]===Ln.n)];((def&&def.unchecked)||[]).forEach(([a,b])=>def.chains.forEach(ch=>{const ids=ch.filter(t=>typeof t==='number'),i=ids.indexOf(a),j=ids.indexOf(b);if(i<0||j<0)return;
   for(let q=Math.min(i,j);q<Math.max(i,j);q++){const g=share.get(k2(ids[q],ids[q+1]));if(g)g.raw=true}}))});
  const items=[];
  lines.forEach(Ln=>{const RAWE=new Set(),def=(D.pchains||[])[(D.plines||[]).findIndex(x=>x[0]===Ln.n)];   // stretches marked still to check
   ((def&&def.unchecked)||[]).forEach(([a,b])=>def.chains.forEach(ch=>{const ids=ch.filter(t=>typeof t==='number'),i=ids.indexOf(a),j=ids.indexOf(b);if(i<0||j<0)return;
    for(let k=Math.min(i,j);k<Math.max(i,j);k++)RAWE.add(k2(ids[k],ids[k+1]))}));
+  const nid=(ch,k,d)=>{for(;k>=0&&k<ch.length;k+=d){const v=typeof ch[k].id==='number'?ch[k].id:ch[k].lid;if(v!=null)return v}};   // nearest stop either side of a junction or bend, for its stretch's style
   Ln.chains.forEach(ch=>{let run=[ch[0]],rs='';const ST=PSTY[Ln.n]||{};
-  for(let i=1;i<ch.length;i++){const a=ch[i-1].id,b=ch[i].id,sh=a!=null&&b!=null&&share.get(k2(a,b)).cols.length>1,s=(a!=null&&b!=null&&ST[k2(a,b)]||'')+(a!=null&&b!=null&&(RAWE.has(k2(a,b))||rawAt(Ln,a,b))||(a==null||b==null)&&Ln.raw?'|raw':'');
+  for(let i=1;i<ch.length;i++){const a=ch[i-1].id,b=ch[i].id,sh=a!=null&&b!=null&&share.get(k2(a,b)).cols.length>1,ka=a??nid(ch,i-1,-1),kb=b??nid(ch,i,1),s=(ka!=null&&kb!=null&&ST[k2(ka,kb)]||'')+(a!=null&&b!=null&&(RAWE.has(k2(a,b))||!ch.hand&&rawAt(Ln,a,b))||(a==null||b==null)&&Ln.raw&&!ch.hand?'|raw':'');
    if(sh){if(run.length>1)items.push({c:Ln.c,pts:run,sty:rs.split('|')[0],raw:rs.endsWith('|raw')});run=[ch[i]];rs=''}
    else if(s!==rs){if(run.length>1)items.push({c:Ln.c,pts:run,sty:rs.split('|')[0],raw:rs.endsWith('|raw')});run=[ch[i-1],ch[i]];rs=s}
    else run.push(ch[i])}
   if(run.length>1)items.push({c:Ln.c,pts:run,sty:rs.split('|')[0],raw:rs.endsWith('|raw')})})});
- share.forEach(g=>{if(g.cols.length>1&&!g.A.equals(g.B))items.push({cols:g.cols,pts:[{ll:g.A},{ll:g.B}],raw:g.raw})});
+ // shared track: consecutive stretches with the same lines are joined into one run, so it bends round its stops like a single line does
+ {const sh=[];share.forEach(g=>{if(g.cols.length>1&&!g.A.equals(g.B))sh.push(g)});
+  const sig=g=>g.cols.join('|')+(g.raw?'R':'')+(g.inner?g.inner.c:'')+'/'+(g.bottom||'')+'/'+(g.right||''),adj=new Map(),used=new Set();
+  sh.forEach(g=>[g.a,g.b].forEach(x=>{if(!adj.has(x))adj.set(x,[]);adj.get(x).push(g)}));
+  const other=(g,x)=>g.a===x?g.b:g.a,llOf=(g,x)=>g.a===x?g.A:g.B,
+   next=(x,g)=>{const l=adj.get(x)||[];if(l.length!==2)return null;const f=l[0]===g?l[1]:l[0];return sig(f)===sig(g)&&!used.has(f)?f:null};
+  sh.forEach(g=>{if(used.has(g))return;
+   let s=g,x=g.a;const seen=new Set([g]);   // back up to the start of the run
+   for(let f;(f=next(x,s))&&!seen.has(f);){seen.add(f);x=other(f,x);s=f}
+   const ids=[x],pts=[{id:x,ll:llOf(s,x)}];let cur=s,node=x;
+   while(cur&&!used.has(cur)){used.add(cur);node=other(cur,node);pts.push({id:node,ll:llOf(cur,node)});cur=next(node,cur)}
+   pts.forEach(p=>{if(p.id!=null&&p.id in WPBK){p.big=true;p.bk=WPBK[p.id]||undefined;if(p.id in WPBQ)p.bq=WPBQ[p.id]}});   // a hand-set bend keeps its size on shared track
+   items.push({cols:g.cols,pts,raw:g.raw,inner:g.inner,bottom:g.bottom,right:g.right})})}
  return items}
 // round every bend with a small radius, in screen pixels, so it looks the same at any zoom
 function roundLines(){
  if(!lineLayer)return;const R=18,LEAD=40,BIG=4,SHARP=3;   // BIG: where a branch separates; SHARP: a stop on a sharp bend
  const drawItem=(it,snap)=>{
-  if(it.cols&&it.cols.length>1){   // shared stretch: one lane per line, side by side (always in the same order, whichever way the stretch runs)
-   let a=map.latLngToLayerPoint(it.pts[0].ll),b=map.latLngToLayerPoint(it.pts[1].ll);if(b.x<a.x||(b.x===a.x&&b.y<a.y)){const t=a;a=b;b=t}
-   const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,n=it.cols.length,LANE=4;
-   it.casing.setLatLngs([a,b].map(q=>map.layerPointToLatLng(q)));
-   it.lines.forEach((ln,j)=>{const o=(j-(n-1)/2)*LANE;ln.setLatLngs([a,b].map(q=>map.layerPointToLatLng(L.point(q.x+nx*o,q.y+ny*o))))});
-   return}
   const P=it.pts.map(x=>x.ll?map.latLngToLayerPoint(x.ll):null);if(snap)for(const k in snap)P[k]=snap[k];
-  it.pts.forEach((x,i)=>{if(x.lead){const nb=it.pts[i-1]||it.pts[i+1],j=P[i-1]||P[i+1],t=map.latLngToLayerPoint(x.lead),v=t.subtract(j),l=Math.hypot(v.x,v.y)||1;P[i]=j.add(v.multiplyBy(Math.min(nb&&nb.big&&nb.id==null?LEAD*2:LEAD,l*.45)/l))}});
-  const keep=it.pts.map((x,i)=>P[i]?i:-1).filter(i=>i>=0),pts=keep.map(i=>P[i]),big=keep.map(i=>!!it.pts[i].big),atStop=keep.map(i=>it.pts[i].id!=null),out=[pts[0]];
+  it.pts.forEach((x,i)=>{if(x.lead){const nb=it.pts[i-1]||it.pts[i+1],j=P[i-1]||P[i+1],t=map.latLngToLayerPoint(x.lead),v=t.subtract(j),l=Math.hypot(v.x,v.y)||1;P[i]=nb&&nb.id in WPBQ?t:j.add(v.multiplyBy(Math.min(nb&&nb.big&&nb.id==null?LEAD*2:LEAD,l*.45)/l))}});
+  const keep=it.pts.map((x,i)=>P[i]?i:-1).filter(i=>i>=0),pts=keep.map(i=>P[i]),big=keep.map(i=>it.pts[i].big?(it.pts[i].bk||BIG):0),bq=keep.map(i=>it.pts[i].bq||(it.pts[i].id in WPBQ?WPBQ[it.pts[i].id]:0)),atStop=keep.map(i=>typeof it.pts[i].id==='number'),out=[pts[0]];
   for(let i=1;i<pts.length-1;i++){const p=pts[i],a=pts[i-1].subtract(p),b=pts[i+1].subtract(p),la=Math.hypot(a.x,a.y),lb=Math.hypot(b.x,b.y);
    if(la<1||lb<1){out.push(p);continue}
    const cos=(a.x*b.x+a.y*b.y)/(la*lb);if(cos<-.995){out.push(p);continue}   // nearly straight
    if(atStop[i]){   // a bend at a stop: a circular arc that passes through the stop itself (x3 on a sharp bend over 80 degrees, x4 where a branch separates)
     const h=Math.acos(Math.max(-1,Math.min(1,cos)))/2,ua=a.multiplyBy(1/la),ub=b.multiplyBy(1/lb),vx=ua.x+ub.x,vy=ua.y+ub.y,vl=Math.hypot(vx,vy)||1,
-     rt=R*(big[i]?BIG:cos>-.1736?SHARP:1),r=Math.min(rt,Math.min(la,lb)*.45*Math.tan(h)),O=L.point(p.x+vx/vl*r,p.y+vy/vl*r),
+     rt=R*(big[i]?big[i]:cos>-.1736?SHARP:1),r=Math.min(rt,Math.min(la,lb)*.45*Math.tan(h)),O=L.point(p.x+vx/vl*r,p.y+vy/vl*r),
      tan=(Q)=>{const dx=Q.x-O.x,dy=Q.y-O.y,d=Math.hypot(dx,dy);if(d<=r+.5)return null;const th=Math.atan2(dy,dx),al=Math.acos(r/d),pa=Math.atan2(p.y-O.y,p.x-O.x),
       c1=th+al,c2=th-al,df=x=>Math.abs(Math.atan2(Math.sin(x-pa),Math.cos(x-pa)));return df(c1)<df(c2)?c1:c2},
      t1=tan(pts[i-1]),t2=tan(pts[i+1]);
@@ -549,12 +589,27 @@ function roundLines(){
     for(let k=1;k<=8;k++){const g=pa+d2*k/8;out.push(L.point(O.x+r*Math.cos(g),O.y+r*Math.sin(g)))}
     continue}
    if(big[i]){   // where a branch separates: a true circular arc, radius BIG x the standard, as far as the room allows
-    const h=Math.acos(Math.max(-1,Math.min(1,cos)))/2,t=Math.min(R*BIG/Math.tan(h),la*.5,lb*.5),s=p.add(a.multiplyBy(t/la)),e=p.add(b.multiplyBy(t/lb)),w=Math.sin(h);
+    const h=Math.acos(Math.max(-1,Math.min(1,cos)))/2,q=bq[i]||(big[i]>BIG?.9:.5),t=Math.min(R*big[i]/Math.tan(h),la*q,lb*q),s=p.add(a.multiplyBy(t/la)),e=p.add(b.multiplyBy(t/lb)),w=Math.sin(h);
     for(let k=0;k<=10;k++){const u=k/10,w0=(1-u)*(1-u),w1=2*(1-u)*u*w,w2=u*u,W=w0+w1+w2;out.push(L.point((w0*s.x+w1*p.x+w2*e.x)/W,(w0*s.y+w1*p.y+w2*e.y)/W))}
     continue}
    const t=Math.min(big[i]?12:R,la*.45,lb*.45),s=p.add(a.multiplyBy(t/la)),e=p.add(b.multiplyBy(t/lb));
    for(let k=0;k<=6;k++){const u=k/6,w0=(1-u)*(1-u),w1=2*(1-u)*u,w2=u*u;out.push(L.point(w0*s.x+w1*p.x+w2*e.x,w0*s.y+w1*p.y+w2*e.y))}}
   out.push(pts[pts.length-1]);
+  // a branch's lead-in runs along the trunk to the fork: where the fork is a straight run-through, start the branch where its curve meets the trunk,
+  // so it merges cleanly instead of being drawn twice over the trunk
+  if(it.pts[keep[0]].lead&&out.length>3&&out[1]===pts[1]&&it.pts[keep[1]].jk){out.shift();out.shift()}
+  if(it.pts[keep[keep.length-1]].lead&&out.length>3&&out[out.length-2]===pts[pts.length-2]&&it.pts[keep[keep.length-2]].jk){out.pop();out.pop()}
+  if(it.cols&&it.cols.length>1){   // shared track: one lane per line, side by side along the rounded run (same order whichever way it runs)
+   const n=it.cols.length,LANE=4,f=out.length,fl=(out[f-1].x<out[0].x||(out[f-1].x===out[0].x&&out[f-1].y<out[0].y))?-1:1;
+   const N=out.map((p,k)=>{const A=out[Math.max(0,k-1)],B=out[Math.min(f-1,k+1)],dx=B.x-A.x,dy=B.y-A.y,l=Math.hypot(dx,dy)||1;return L.point(-dy/l*fl,dx/l*fl)});
+   let ord=it.cols.map((c,j)=>j);
+   if(it.inner){const ci=it.cols.indexOf(it.inner.c),C=map.latLngToLayerPoint(it.inner.C);let s=0;out.forEach((p,k)=>{s+=(C.x-p.x)*N[k].x+(C.y-p.y)*N[k].y});
+    const rest=ord.filter(j=>j!==ci);ord=s>0?[...rest,ci]:[ci,...rest]}
+   if(it.bottom){const ci=it.cols.indexOf(it.bottom),s=N.reduce((t,q)=>t+q.y,0),rest=ord.filter(j=>j!==ci);ord=s>0?[...rest,ci]:[ci,...rest]}   // that line's lane lowest on screen
+   if(it.right){const ci=it.cols.indexOf(it.right),s=N.reduce((t,q)=>t+q.x,0),rest=ord.filter(j=>j!==ci);ord=s>0?[...rest,ci]:[ci,...rest]}   // that line's lane on the right on screen
+   it.casing.setLatLngs(out.map(q=>map.layerPointToLatLng(q)));
+   ord.forEach((jj,j)=>{const o=(j-(n-1)/2)*LANE;it.lines[jj].setLatLngs(out.map((q,k)=>map.layerPointToLatLng(L.point(q.x+N[k].x*o,q.y+N[k].y*o))))});
+   it._px=out;return}
   const ll=out.map(q=>map.layerPointToLatLng(q));it.casing.setLatLngs(ll);it.lines.forEach(l=>l.setLatLngs(ll));if(it.core)it.core.setLatLngs(ll);it._px=out};
  lineItems.forEach(it=>drawItem(it));
  // a branch that ends at a fork the trunk doesn't call at: the trunk is drawn with its own bends, so carry the branch on, in its own
@@ -571,7 +626,8 @@ function roundLines(){
 let rawNote=null;
 function hybridLines(){
  const on=PREF.view==='hybrid';
- if(!rawNote){rawNote=L.control({position:'bottomright'});rawNote.onAdd=()=>{const d=L.DomUtil.create('div','rawnote');d.innerHTML='<span class="rn-i"></span>White-lined lines are yet to be corrected';return d};rawNote.addTo(map)}
+ if(!rawNote){rawNote=L.control({position:'bottomright'});rawNote.onAdd=()=>{const d=L.DomUtil.create('div','rawnote');const left=(D.plines||[]).filter((x,i)=>{const p=(D.pchains||[])[i];return (!p||!p.chains||p.partial)&&!(D.previewed||[]).includes(x[0])});   // the lines still to correct, as pills in their own colours
+  d.innerHTML='<span>Yet to be corrected<span class="rn-p">'+left.map(x=>'<i title="'+esc(x[0])+'" style="background:'+x[1]+'"></i>').join('')+'</span></span>';return d};rawNote.addTo(map)}
  const anyRaw=(D.plines||[]).some((x,i)=>!(D.pchains||[])[i]&&!(D.previewed||[]).includes(x[0]));
  rawNote.getContainer().style.display=on&&anyRaw?'':'none';
  if(!on){if(lineLayer&&map.hasLayer(lineLayer))map.removeLayer(lineLayer);return}
@@ -627,8 +683,9 @@ function styleAll(){
  window._closedCol=(mi)=>HY&&PR.has(mi)&&B&&marks[mi].been?C:'#9a9a9a';   // closed: grey unless you went while it was open
  marks.forEach((m,mi)=>{
   const r=m.r,k=r[4],inside=r[3][i]==='1',been=!!m.been;
+  if(!HY&&(D.hyonly||[]).includes(mi)){if(map.hasLayer(m))map.removeLayer(m);return}   // a stand-in copy of a venue that's already on the map: Hybrid only
   if(CL.has(mi)){
-   if(!HY){if(map.hasLayer(m))map.removeLayer(m);return}   // Map view: closed places aren't shown
+   if(!HY||!(PR.has(mi)||(D.hyclosed||[]).includes(mi))){if(map.hasLayer(m))map.removeLayer(m);return}   // a closed pub a stop was swapped away from still shows in Hybrid   // Map view, and Hybrid off the poster: closed places aren't shown
    if(!map.hasLayer(m))m.addTo(map);
    m.setStyle({radius:6,fillOpacity:0,opacity:0,weight:0});   // still tappable
    return}
@@ -721,7 +778,7 @@ function stat(){
  const k=cur,c=cnt(k),a=(D.land_area||D.areas)[k],tot=cnt('bs'),ps=k==='pubstops',i=D.order.indexOf(k);
  $('stat').style.setProperty('--c','var(--c-'+k+')');
  const PV=PREF.view==='poster'||PREF.view==='hybrid';
- $('n').textContent=fmt(PV?D.poster_total:c);   // Map: every venue inside the line, closed ones left out; Poster and Hybrid: the poster's stopsalignBig();drawPosterMarks();requestAnimationFrame(sizeList);
+ $('n').textContent=fmt(PV?D.poster_total:c);alignBig();drawPosterMarks();requestAnimationFrame(sizeList);   // count: Map: every venue inside the line, closed ones left out; Poster and Hybrid: the poster's stops
  $('lname').textContent=SHORT[k];
  $('lab').textContent=k==='pubstops'&&PREF.view==='map'?'stops within area of the poster':LAB[k];
  const facts=ps
@@ -768,6 +825,33 @@ function list(){
 /* the poster's stops: an invisible box over each stop's name, tied to the same pub as on the map; been-to ones are
    highlighted like a marker pen, and any stop can be tapped for its name */
 let pLayer=null,pSig='';
+// a poster label painted over in white with a venue's current name, fitted to the old label's box (one text line per ~12px of height)
+const _rc=document.createElement('canvas').getContext('2d');
+// a touch of blur so painted-in names sit with the poster's own slightly soft lettering rather than looking crisply drawn on top
+const PSOFT='<defs><filter id="psoft" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="0.28"/></filter></defs>';
+function relabel(polys,txt,fr,BOX){
+ if(BOX||String(txt).includes('\n')){   // a set layout: the given lines, in the given cover box (or the old label's box)
+  const H=1417,xs=polys.flat().map(q=>q[0]),ys=polys.flat().map(q=>q[1]),[x0,y0,x1,y1]=BOX||[Math.min(...xs)-1,Math.min(...ys)-1,Math.max(...xs)+1,Math.max(...ys)+1],w=x1-x0,h=y1-y0,bg=fr[2]||'#fff',lines=String(txt).split('\n'),lh=h/lines.length;
+  _rc.font='700 9px Nunito, sans-serif';const wd=Math.max(...lines.map(s=>_rc.measureText(s).width))+2,fs=Math.min(9,lh*.8,9*w/wd);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');const X0=Math.min(x0,...xs)-1,Y0=Math.min(y0,...ys)-1,X1=Math.max(x1,...xs)+1,Y1=Math.max(y1,...ys)+1;svg.setAttribute('viewBox',`${X0} ${Y0} ${X1-X0} ${Y1-Y0}`);
+  svg.innerHTML=PSOFT+polys.map(pl=>`<polygon points="${pl.map(q=>q.join(',')).join(' ')}" style="fill:${bg};stroke:${bg};stroke-width:1.5;stroke-linejoin:round"/>`).join('')+`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="2" style="fill:${bg};stroke:none"/>`+lines.map((s,k)=>`<text x="${x0+w/2}" y="${y0+lh*(k+.5)}" text-anchor="middle" dominant-baseline="central" font-family="Nunito, sans-serif" font-weight="700" font-size="${fs.toFixed(2)}" fill="#1c1c1c" filter="url(#psoft)">${esc(s)}</text>`).join('');
+  L.svgOverlay(svg,[[H-Y1,X0],[H-Y0,X1]],{interactive:false,pane:'plabel'}).addTo(pLayer);return}
+ const H=1417,xs=polys.flat().map(q=>q[0]),ys=polys.flat().map(q=>q[1]),bx0=Math.min(...xs)-1,bx1=Math.max(...xs)+1,y0=Math.min(...ys)-1,y1=Math.max(...ys)+1,h=y1-y0;
+ const N=Math.max(1,Math.round((h-2)/12)),words=String(txt).split(' '),FS=9,FL=fr[0]||0,FR=fr[1]||0,bg=fr[2]||'#fff',bw=bx1-bx0;
+ const tries=(ws,k)=>k===1?[[ws.join(' ')]]:ws.slice(1).flatMap((_,i)=>tries(ws.slice(i+1),k-1).map(r=>[ws.slice(0,i+1).join(' '),...r]));
+ // width the text needs at size f; it may spread into blank poster either side of the old label before it is made smaller
+ const need=(ls,f)=>{_rc.font=`700 ${f}px Nunito, sans-serif`;return Math.max(...ls.map(s=>_rc.measureText(s).width))+2};
+ const fit=ls=>{const f=Math.min(FS,h/ls.length*.8),wd=need(ls,f),room=bw+FL+FR;return wd>room?f*room/wd:f};
+ let lines=[txt],fs=fit(lines);   // one line at full size if the blank space allows, else as many lines as the old label had
+ for(let k=2;k<=Math.min(N,words.length)&&fs<FS-.01;k++){let best=null;for(const t of tries(words,k)){const f=fit(t);if(!best||f>best[0])best=[f,t]}if(best[0]>fs){fs=best[0];lines=best[1]}}
+ // spread evenly both ways from the old label, taking more from one side when the other runs out
+ const extra=Math.max(0,need(lines,fs)-bw);let el=Math.min(FL,extra/2),er=Math.min(FR,extra-el);el=Math.min(FL,extra-er);
+ const x0=bx0-el,x1=bx1+er,w=x1-x0,lh=h/lines.length;
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`${x0} ${y0} ${w} ${h}`);
+ svg.innerHTML=PSOFT+polys.map(pl=>`<polygon points="${pl.map(q=>q.join(',')).join(' ')}" style="fill:${bg};stroke:${bg};stroke-width:1.5;stroke-linejoin:round"/>`).join('')+(el||er?`<rect x="${x0}" y="${y0+1}" width="${w}" height="${h-2}" style="fill:${bg};stroke:none"/>`:'')+lines.map((s,k)=>`<text x="${x0+w/2}" y="${y0+lh*(k+.5)}" text-anchor="middle" dominant-baseline="central" font-family="Nunito, sans-serif" font-weight="700" font-size="${fs.toFixed(2)}" fill="#1c1c1c" filter="url(#psoft)">${esc(s)}</text>`).join('');
+ L.svgOverlay(svg,[[H-y1,x0],[H-y0,x1]],{interactive:false,pane:'plabel'}).addTo(pLayer);
+}
+
 function drawPosterMarks(){
  if(!pmap||!D||!D.pstops||!marks.length)return;
  const sig=marks.map(m=>m.been?(m.unposted?2:1):0).join('')+'|'+(D.closed||[]).join(',');if(sig===pSig&&pLayer)return;pSig=sig;
@@ -778,10 +862,11 @@ function drawPosterMarks(){
   const m=row>=0?marks[row]:null,been=!!(m&&m.been),up=been&&m.unposted;if(been){n++;if(up)nu++}
   const polys=typeof box[0]==='number'?[[[box[0]-3,box[1]-3],[box[0]+box[2]+3,box[1]-3],[box[0]+box[2]+3,box[1]+box[3]+3],[box[0]-3,box[1]+box[3]+3]]]:box;
   const cl=m&&isClosed(m);
+  const PL=D.plabel||{},ov=PL[i];if(m&&!sameName(m.r[2],name)&&ov!==null)relabel(polys,(ov&&ov.t)||ov||m.r[2],(D.pfree||[])[i]||[0,0],ov&&ov.box);   // plabel: a different poster label, or null to keep the poster's own   // renamed since the poster: white out the old name and write the current one, as in Hybrid
   const shp=L.polygon(polys.map(p=>p.map(([x,y])=>[H-y,x])),{stroke:false,fillColor:cl&&!been?'#8a8a8a':up?'#ed7811':'#2fb344',fillOpacity:cl&&!been?.55:been?(up?.45:.5):0,className:been?'pbeen':'',smoothFactor:0});
   if(cl)polys.forEach(pl=>{const xs=pl.map(q=>q[0]),ys=pl.map(q=>q[1]),y=(Math.min(...ys)+Math.max(...ys))/2;   // closed: a line struck through the name
    L.polyline([[H-y,Math.min(...xs)+1],[H-y,Math.max(...xs)-1]],{color:'#3a3a3a',weight:2,interactive:false}).addTo(pLayer)});
-  shp.bindPopup(()=>`<b>${esc(m?dn(m.r):name)}</b>`+(m&&m.r[2]!==name&&!(m.r[6])?`<br>On the poster as ${esc(name)}`:'')+(cl?'<br><b>Closed</b>':'')+`<br>${been?(up?'<b>You’ve been here</b><br>Not posted yet':'<b>You’ve been here</b>'):'Not been yet'}`,{closeButton:false});
+  shp.bindPopup(()=>(m?dnH(m.r):`<b>${esc(name)}</b>`)+(m&&m.r[2]!==name&&!(m.r[6])?`<br>On the poster as ${esc(name)}`:'')+(cl?'<br><b>Closed</b>':'')+`<br>${been?(up?'<b>You’ve been here</b><br>Not posted yet':'<b>You’ve been here</b>'):'Not been yet'}`,{closeButton:false});
   shp.addTo(pLayer);
  }
  const t=document.getElementById('plegt'),t2=document.getElementById('plegu'),th=document.getElementById('plegh');
@@ -797,7 +882,8 @@ function setView(){const pv=PREF.view==='poster',hy=PREF.view==='hybrid',box=doc
  if((pv||hy)&&typeof cur!=='undefined'&&cur!=='pubstops'){const b=document.getElementById('b-pubstops');if(b)b.click()}   // the poster is the Pubstops zone
  if(pv&&!pmap&&window.L){const W=1984,H=1417,b=[[0,0],[H,W]];
   pmap=L.map(el,{crs:L.CRS.Simple,minZoom:-4,maxZoom:2,zoomSnap:0,zoomDelta:.5,attributionControl:false,maxBoundsViscosity:.8});
-  L.imageOverlay('poster.webp',b,{alt:'Pubstops of Bristol poster'}).addTo(pmap);pmap.setMaxBounds(L.latLngBounds(b).pad(.3));
+  pmap.createPane('pimg').style.zIndex=396;pmap.createPane('plabel').style.zIndex=398;   // poster, then renamed-stop labels, then the highlights (overlay pane) on top
+  L.imageOverlay('poster.webp',b,{alt:'Pubstops of Bristol poster',pane:'pimg'}).addTo(pmap);pmap.setMaxBounds(L.latLngBounds(b).pad(.3));
   pmap._pb=b;pmap.setView([H/2,W/2],-2);
   // open with the poster's height filling the box, and keep it so while the page settles, until it's first touched
   ['pointerdown','wheel','touchstart','keydown'].forEach(e=>el.addEventListener(e,()=>{pmap._touched=1},{passive:true}));
@@ -807,7 +893,7 @@ function setView(){const pv=PREF.view==='poster',hy=PREF.view==='hybrid',box=doc
 const PREF=(()=>{try{return JSON.parse(localStorage.getItem('pubstops-prefs'))||{}}catch(e){return {}}})();
 if(!PREF.view)PREF.view='hybrid';   // Hybrid is the default view until a visitor picks another in Settings
 let UL='km²';const ua=a=>PREF.units==='mi'?a*0.386102:a;
-function applyPrefs(){UL=PREF.units==='mi'?'sq mi':'km²';if(typeof setView==='function')setView();
+function applyPrefs(){UL=PREF.units==='mi'?'sq mi':'km²';if(typeof setView==='function')setView();if(typeof placePois==='function')placePois();
  if(PREF.theme==='dark'||PREF.theme==='light')document.documentElement.dataset.theme=PREF.theme;else delete document.documentElement.dataset.theme;}
 applyPrefs();
 function savePrefs(){try{localStorage.setItem('pubstops-prefs',JSON.stringify(PREF))}catch(e){}}
@@ -847,7 +933,7 @@ function info(k){
    return h+`The big number is always the poster’s ${fmt(S.N)} stops. Your total (${fmt(S.y)}) is the stops you can still visit:<br>`+parts.map(t=>'· '+t).join('<br>')+`.${keep}</p>`};
   const dt=V&&V.updated?new Date(V.updated+'T12:00:00'):null;
   return `<p><b>${fmt(S.x||0)} of ${fmt(S.y||0)}</b><br>${S.ps&&S.view!=='map'?'Poster stops':'Pubs and bars inside this line'} that are on your Google Maps list “${esc(V&&V.list||'saved places')}”.</p>`+
-   (S.more&&!(S.view==='map')?`<p>${S.ps?`${S.more} other place${S.more>1?'s':''} you’ve been inside the zone aren’t on the poster.`:`${S.more} other place${S.more>1?'s':''} you’ve been inside this line are bars or venues that aren’t in the pub data. They’re coloured in on the map but aren’t counted in the pint.`}</p>`:'')+
+(S.more&&!(S.view==='map')?`<p>${S.ps?`${S.more} other place${S.more>1?'s':''} you’ve been inside the zone aren’t on the poster.`:`${S.more} other place${S.more>1?'s':''} you’ve been inside this line are bars or venues that aren’t in the pub data. They’re coloured in on the map but aren’t counted in the pint.`}</p>`:'')+
    `<p>${V?V.places.length:0} saved places in all${dt&&!isNaN(dt)?`, updated ${esc(dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}`:''}${V&&V.unposted?`, ${V.unposted} of them on the “yet to post” list (orange on the poster)`:''}. Both lists refresh every Monday morning.</p>`;
  }
  return '';
@@ -881,6 +967,9 @@ addEventListener('resize',()=>{if(openBtn)place(openBtn)});
 document.querySelector('.more').addEventListener('scroll',()=>{if(openBtn)place(openBtn)},{passive:true});
 
 function fit(k,fly){const o={paddingTopLeft:[12,12],paddingBottomRight:[12,$('legend').offsetHeight+28]},b=shapes[k].getBounds();fly?map.flyToBounds(b,{...o,duration:.6}):map.fitBounds(b,o)}
+// in Hybrid a few wayfinding markers are nudged off the lines so they can be seen (Map keeps the true spot)
+const POI_HY={'Bedminster station':[51.4395,-2.5952],'Lawrence Hill station':[51.4571,-2.5652]};   // Lawrence Hill: moved just south, clear of Black   // Lilac's Rising Sun branch runs over the real spot: moved south-west
+function placePois(){if(!window.POIM)return;const hy=PREF.view==='hybrid';POIS.forEach(([n,la,lo])=>{const m=POIM[n],h=POI_HY[n];if(m&&h)m.setLatLng(hy?h:[la,lo])})}
 function select(k,fly){
  cur=k;
  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
@@ -892,8 +981,8 @@ function select(k,fly){
 let _lineAt=null;
 function linesAt(idx){
  if(!_lineAt){_lineAt=new Map();const st=D.pstops||[],hs=D.hstops||{},row=i=>st[i]?st[i][3]:hs[i]!=null?hs[i]:-1;
-  (D.plines||[]).forEach(([n,c,ids],li)=>{const ch0=(D.pchains||[])[li],ch=ch0&&ch0.chains?ch0:null,set=new Set(ch?[]:ids);if(!ch)((D.pedges||[])[li]||[]).forEach(([a,b])=>{set.add(a);set.add(b)});   // hand-checked lines: the stops as drawn
-   if(ch)ch.chains.forEach(x=>x.forEach(t=>{if(typeof t==='number')set.add(t);else if(t[0]==='*')set.add(+t.slice(1))}));
+  (D.plines||[]).forEach(([n,c,ids],li)=>{const ch0=(D.pchains||[])[li],ch=ch0&&ch0.chains?ch0:null,set=new Set(ch&&!ch.partial?[]:ids);if(!ch||ch.partial)((D.pedges||[])[li]||[]).forEach(([a,b])=>{set.add(a);set.add(b)});   // hand-checked lines: the stops as drawn
+   if(ch)ch.chains.forEach(x=>x.forEach(t=>{if(typeof t==='number')set.add(t);else if(t[0]==='*')set.add(+t.slice(1).split('!')[0])}));
    set.forEach(i=>{const r=row(i);if(r<0)return;if(!_lineAt.has(r))_lineAt.set(r,[]);const a=_lineAt.get(r);if(!a.some(x=>x[0]===n))a.push([n,c])})})}
  return _lineAt.get(idx)||[]}
 let _pname=null;function posterName(idx){if(!_pname){_pname=new Map();(D.pstops||[]).forEach(p=>{if(p[3]>=0)_pname.set(p[3],p[1])})}return _pname.get(idx)||''}
@@ -903,12 +992,13 @@ function popup(m){
  if(r[4]===3)return `<b>${esc(r[2])}</b>${been}<br>Not in the pub data or on the poster`+(r[7]?`<br>Pinned from its address: ${esc(r[7])}`:'<br>Pinned from its street address');
  
  const mv=(D.moved||{})[m.idx];   // a place that has moved since the poster was made
+ const nt=(D.notes||{})[m.idx];   // a hand-written explanation, in place of 'Previously' (e.g. a stop the poster labels with another pub's name)
  if(PREF.view==='hybrid'){const ls=linesAt(m.idx);
-  const sn=(D.streets||{})[m.idx],pn=posterName(m.idx)||r[6],other=pn&&!sameName(r[2],pn)&&pn!==sn?pn:'';
+  const sn=(D.streets||{})[m.idx],pn=posterName(m.idx)||r[6],other=!nt&&pn&&!sameName(r[2],pn)&&pn!==sn?pn:'';
   const stat=(D.closed||[]).includes(m.idx)?'<div class="pstat">Closed</div>':!beenOn?'':m.been?(m.unposted?'<div class="pstat">Been · not posted yet<img src="pint-es.webp" alt=""></div>':'<div class="pstat">Been to<img src="pint-s.webp" alt=""></div>'):'<div class="pstat">Not been yet</div>';
-  return `<b>${esc(r[2])}</b>`+(sn?`<div class="pst">${esc(sn)}</div>`:'')+(other?`<div class="pst">Previously: ${esc(other)}</div>`:'')+(mv?`<div class="pst">${esc(mv)}</div>`:'')
+  return `<b>${esc(r[2])}</b>`+(sn?`<div class="pst">${esc(sn)}</div>`:'')+(other?`<div class="pst">(prev. ${esc(other)})</div>`:'')+(nt?`<div class="pst">${esc(nt)}</div>`:'')+(mv?`<div class="pst">${esc(mv)}</div>`:'')
    +(ls.length?`<div class="lkey">${ls.map(([n,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')}</div>`:'<div class="pst" style="margin-top:4px">Not on a Pubstops line</div>')+stat}
- return `<b>${esc(dn(r))}</b><br>${ins.length?esc(ins.join(' · ')):'Outside all five lines'}`+((D.closed||[]).includes(m.idx)?'<br><b>Closed</b>':'')+(mv?`<br>${esc(mv)}`:r[4]===1?'<br>On the Pubstops poster':'')+(r[7]?`<br>Pinned from its address: ${esc(r[7])}`:'')+been;
+ return (nt?`<b>${esc(r[2])}</b>`:dnH(r))+(nt?`<br>${esc(nt)}`:'')+`<br>${ins.length?esc(ins.join(' · ')):'Outside all five lines'}`+((D.closed||[]).includes(m.idx)?'<br><b>Closed</b>':'')+(mv?`<br>${esc(mv)}`:r[4]===1?'<br>On the Pubstops poster':'')+(r[7]?`<br>Pinned from its address: ${esc(r[7])}`:'')+been;
 }
 
 function zoomCls(){const z=map.getZoom(),c=map.getContainer().classList;c.toggle('z-lo',z<12);c.toggle('z-hi',z>=12);c.toggle('z-noxs',z<14);c.toggle('z-xs',z>=14)}
@@ -954,9 +1044,13 @@ async function build(){
    return [[lat-hm*(ih-deck)/ih,lon-dl/2],[lat+hm*deck/ih,lon+dl/2]]};
   const csb=L.imageOverlay('clifton.webp',bounds(map.getZoom()),{pane:'bridge',alt:'Clifton Suspension Bridge',className:'csb'}).addTo(map);
   map.on('zoomanim',e=>csb.setBounds(bounds(e.zoom)));map.on('zoomend',()=>csb.setBounds(bounds(map.getZoom())));}
- POIS.forEach(([n,la,lo,k])=>L.marker([la,lo],{keyboard:false,title:n,alt:n,icon:L.divIcon({className:'poi-w',html:`<div class="poi">${POI_SVG[k]}</div>`,iconSize:null})}).bindPopup(`<b>${esc(n)}</b>`,{closeButton:false,className:'poi-pop'}).addTo(map));
+ /* Inner ring road, as one faint grey line (not a full ring): from Anchor Road onto the A38 at St Augustine's Parade, clockwise up Colston Avenue,
+    Lewins Mead and the Haymarket to the Bearpit, along Bond Street to Old Market, then south down Temple Way and Temple Gate, then a 100 m straight over Bath Bridge at right angles to the New Cut, ending on its south bank */
+ L.polyline([[51.452472,-2.598432],[51.4528,-2.59794],[51.45288,-2.59782],[51.453,-2.59772],[51.4532,-2.5977],[51.454,-2.5976],[51.4548,-2.5974],[51.4555,-2.5969],[51.4561,-2.5963],[51.4567,-2.5956],[51.4574,-2.5946],[51.45773,-2.59316],[51.4586,-2.5921],[51.459,-2.5911],[51.4593,-2.5903],[51.4596,-2.5896],[51.4598,-2.588],[51.4598,-2.586],[51.4598,-2.5845],[51.4596,-2.5838],[51.459,-2.5835],[51.458,-2.5835],[51.457,-2.5836],[51.4563,-2.5838],[51.4555,-2.584],[51.4545,-2.5843],[51.4535,-2.5846],[51.4518,-2.585],[51.4506,-2.585],[51.4497,-2.5844],[51.4488,-2.5838],[51.4479,-2.5837],[51.44757,-2.5837],[51.446911,-2.582717]],{color:'#6b6b6b',weight:5,opacity:.28,lineCap:'round',lineJoin:'round',smoothFactor:1.5,interactive:false}).addTo(map);
+ POIS.forEach(([n,la,lo,k])=>(window.POIM=window.POIM||{})[n]=L.marker([la,lo],{keyboard:false,title:n,alt:n,icon:L.divIcon({className:'poi-w',html:`<div class="poi">${POI_SVG[k]}</div>`,iconSize:null})}).bindPopup(`<b>${esc(n)}</b>`,{closeButton:false,className:'poi-pop'}).addTo(map));
+ placePois();
  PLACES.forEach(([n,la,lo,c])=>L.marker([la,lo],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="place ${c}">${esc(n)}</div>`,iconSize:null})}).addTo(map));
- const rows=D.pubs.concat(D.est.map(([la,lo,n,f])=>[la,lo,n,f,2]),(D.extra||[]).map(([la,lo,n,f])=>[la,lo,n,f,3]));
+ const rows=D.pubs.concat(D.est.map(([la,lo,n,f])=>[la,lo,n,f,2]),(D.extra||[]).map(([la,lo,n,f,c])=>[la,lo,n,f,c===1?2:3]));
  marks=rows.map((r,idx)=>{const m=L.circleMarker([r[0],r[1]],{radius:3});m.r=r;m.idx=idx;m.bindPopup(()=>popup(m));return r[4]>=2?m:m.addTo(map)});
  map.on('zoomend',zoomCls);map.on('zoomend',()=>styleFeat());
  map.on('movestart',()=>{if(openBtn&&!pinned)closePop()});
