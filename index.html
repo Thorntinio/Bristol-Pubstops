@@ -933,7 +933,7 @@ function info(k){
    return h+`The big number is always the poster’s ${fmt(S.N)} stops. Your total (${fmt(S.y)}) is the stops you can still visit:<br>`+parts.map(t=>'· '+t).join('<br>')+`.${keep}</p>`};
   const dt=V&&V.updated?new Date(V.updated+'T12:00:00'):null;
   return `<p><b>${fmt(S.x||0)} of ${fmt(S.y||0)}</b><br>${S.ps&&S.view!=='map'?'Poster stops':'Pubs and bars inside this line'} that are on your Google Maps list “${esc(V&&V.list||'saved places')}”.</p>`+
-(S.more&&!(S.view==='map')?`<p>${S.ps?`${S.more} other place${S.more>1?'s':''} you’ve been inside the zone aren’t on the poster.`:`${S.more} other place${S.more>1?'s':''} you’ve been inside this line are bars or venues that aren’t in the pub data. They’re coloured in on the map but aren’t counted in the pint.`}</p>`:'')+
+   mismatch()+(S.more&&!(S.view==='map')?`<p>${S.ps?`${S.more} other place${S.more>1?'s':''} you’ve been inside the zone aren’t on the poster.`:`${S.more} other place${S.more>1?'s':''} you’ve been inside this line are bars or venues that aren’t in the pub data. They’re coloured in on the map but aren’t counted in the pint.`}</p>`:'')+
    `<p>${V?V.places.length:0} saved places in all${dt&&!isNaN(dt)?`, updated ${esc(dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}`:''}${V&&V.unposted?`, ${V.unposted} of them on the “yet to post” list (orange on the poster)`:''}. Both lists refresh every Monday morning.</p>`;
  }
  return '';
