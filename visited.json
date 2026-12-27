@@ -1,7 +1,15 @@
 {
-"updated": "2026-12-19",
+"updated": "2026-12-27",
 "list": "Bristol Pubstops - Complete",
 "places": [
+{
+"n": "Daisy's Bristol",
+"id": "0x48718d003efcbc85:0x471918740bd4ea1e",
+"lat": 51.44432,
+"lon": -2.64593,
+"addr": "38-40 Triangle West, Clifton",
+"pc": "BS8 1ER"
+},
 {
 "n": "The Rising Sun Windmill Hill",
 "id": "0x48718e82073a0163:0xc6843ec1beccbb75",

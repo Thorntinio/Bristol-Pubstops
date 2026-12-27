@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-21",
-"list": "Bristol Pubstops - Yet to Post",
+"updated": "2026-12-27",
+"list": "Bristol Pubstops - Yet to Post + Bristol Pubstops - Been No Photos",
 "places": [
 {
 "n": "The Rising Sun Windmill Hill",
@@ -127,6 +127,36 @@
 "id": "0x48718e770a0919b1:0xb47ee7f35f7d627f",
 "lat": 51.45647,
 "lon": -2.59284
+},
+{
+"n": "The Upton",
+"id": "0x4871844a9709673d:0x3febbdda938e1a06",
+"lat": 51.42731,
+"lon": -2.44382,
+"src": "C"
+},
+{
+"n": "Lock Keeper",
+"id": "0x487185f3ff45baf9:0x8afc69a9d3f06453",
+"lat": 51.42065,
+"lon": -2.48794,
+"src": "C"
+},
+{
+"n": "Old Lock & Weir",
+"id": "0x48718f689207a627:0x1cb1ddca493cf7a3",
+"lat": 51.42848,
+"lon": -2.50834,
+"src": "C"
+},
+{
+"n": "KIBOU Japanese Restaurant & Bar - Clifton",
+"id": "0x48718df9274d890f:0xa631b71b25aef5d0",
+"lat": 51.48346,
+"lon": -2.60577,
+"addr": "16 Kings Road, Clifton",
+"pc": "BS8 4AB",
+"src": "C"
 }
 ]
 }

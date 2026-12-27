@@ -590,7 +590,7 @@ function roundLines(){
     continue}
    if(big[i]){   // where a branch separates: a true circular arc, radius BIG x the standard, as far as the room allows
     const h=Math.acos(Math.max(-1,Math.min(1,cos)))/2,q=bq[i]||(big[i]>BIG?.9:.5),t=Math.min(R*big[i]/Math.tan(h),la*q,lb*q),s=p.add(a.multiplyBy(t/la)),e=p.add(b.multiplyBy(t/lb)),w=Math.sin(h);
-    for(let k=0;k<=10;k++){const u=k/10,w0=(1-u)*(1-u),w1=2*(1-u)*u*w,w2=u*u,W=w0+w1+w2;out.push(L.point((w0*s.x+w1*p.x+w2*e.x)/W,(w0*s.y+w1*p.y+w2*e.y)/W))}
+    for(let k=0;k<=24;k++){const u=k/24,w0=(1-u)*(1-u),w1=2*(1-u)*u*w,w2=u*u,W=w0+w1+w2;out.push(L.point((w0*s.x+w1*p.x+w2*e.x)/W,(w0*s.y+w1*p.y+w2*e.y)/W))}
     continue}
    const t=Math.min(big[i]?12:R,la*.45,lb*.45),s=p.add(a.multiplyBy(t/la)),e=p.add(b.multiplyBy(t/lb));
    for(let k=0;k<=6;k++){const u=k/6,w0=(1-u)*(1-u),w1=2*(1-u)*u,w2=u*u;out.push(L.point(w0*s.x+w1*p.x+w2*e.x,w0*s.y+w1*p.y+w2*e.y))}}
@@ -634,11 +634,11 @@ function hybridLines(){
  if(!lineLayer){
   lineItems=buildLineItems();lineLayer=L.layerGroup();
   const LANE=4;   // shared track: lines run side by side, LANE px apart, inside one wider outline
-  lineItems.forEach(it=>{const dot=it.sty==='dot',nl=(it.cols||[]).length;it.casing=L.polyline([],{interactive:false,color:it.raw?'#ffffff':'#1b1b1b',weight:nl>1?7.5+(nl-1)*LANE:7.5,opacity:1,lineCap:dot?'butt':'round',lineJoin:'round',dashArray:dot?'7 5':null}).addTo(lineLayer)});
+  lineItems.forEach(it=>{const dot=it.sty==='dot',nl=(it.cols||[]).length;it.casing=L.polyline([],{interactive:false,smoothFactor:0,color:it.raw?'#ffffff':'#1b1b1b',weight:nl>1?7.5+(nl-1)*LANE:7.5,opacity:1,lineCap:dot?'butt':'round',lineJoin:'round',dashArray:dot?'7 5':null}).addTo(lineLayer)});
   lineItems.forEach(it=>{const cols=it.cols||[it.c],n=cols.length,d=10;
    const dot=it.sty==='dot';
-   it.lines=cols.map((c,j)=>L.polyline([],{interactive:false,color:c,weight:it.sty==='hollow'?5:n>1?LANE+.3:4.5,opacity:1,lineJoin:'round',lineCap:n>1||dot?'butt':'round',dashArray:dot?'0 1.5 4 6.5':null}).addTo(lineLayer));
-   if(it.sty==='hollow')it.core=L.polyline([],{interactive:false,color:'#ffffff',weight:2,opacity:1,lineJoin:'round',lineCap:'round'}).addTo(lineLayer)});
+   it.lines=cols.map((c,j)=>L.polyline([],{interactive:false,smoothFactor:0,color:c,weight:it.sty==='hollow'?5:n>1?LANE+.3:4.5,opacity:1,lineJoin:'round',lineCap:n>1||dot?'butt':'round',dashArray:dot?'0 1.5 4 6.5':null}).addTo(lineLayer));
+   if(it.sty==='hollow')it.core=L.polyline([],{interactive:false,smoothFactor:0,color:'#ffffff',weight:2,opacity:1,lineJoin:'round',lineCap:'round'}).addTo(lineLayer)});
   map.on('zoomend',()=>{if(map.hasLayer(lineLayer))roundLines()});
  }
  if(!map.hasLayer(lineLayer))lineLayer.addTo(map);
