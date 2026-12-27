@@ -994,7 +994,7 @@ function popup(m){
  const mv=(D.moved||{})[m.idx];   // a place that has moved since the poster was made
  const nt=(D.notes||{})[m.idx];   // a hand-written explanation, in place of 'Previously' (e.g. a stop the poster labels with another pub's name)
  if(PREF.view==='hybrid'){const ls=linesAt(m.idx);
-  const sn=(D.streets||{})[m.idx],pn=posterName(m.idx)||r[6],other=!nt&&pn&&!sameName(r[2],pn)&&pn!==sn?pn:'';
+  const sn=[(D.streets||{})[m.idx],(D.hoods||{})[m.idx]].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(', '),pn=posterName(m.idx)||r[6],other=!nt&&pn&&!sameName(r[2],pn)&&pn!==sn?pn:'';
   const stat=(D.closed||[]).includes(m.idx)?'<div class="pstat">Closed</div>':!beenOn?'':m.been?(m.unposted?'<div class="pstat">Been · not posted yet<img src="pint-es.webp" alt=""></div>':'<div class="pstat">Been to<img src="pint-s.webp" alt=""></div>'):'<div class="pstat">Not been yet</div>';
   return `<b>${esc(r[2])}</b>`+(sn?`<div class="pst">${esc(sn)}</div>`:'')+(other?`<div class="pst">(prev. ${esc(other)})</div>`:'')+(nt?`<div class="pst">${esc(nt)}</div>`:'')+(mv?`<div class="pst">${esc(mv)}</div>`:'')
    +(ls.length?`<div class="lkey">${ls.map(([n,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')}</div>`:'<div class="pst" style="margin-top:4px">Not on a Pubstops line</div>')+stat}
