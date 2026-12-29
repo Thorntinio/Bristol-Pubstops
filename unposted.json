@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-27",
+"updated": "2026-12-28",
 "list": "Bristol Pubstops - Yet to Post + Bristol Pubstops - Been No Photos",
 "places": [
 {
@@ -127,6 +127,15 @@
 "id": "0x48718e770a0919b1:0xb47ee7f35f7d627f",
 "lat": 51.45647,
 "lon": -2.59284
+},
+{
+"n": "The Fleece",
+"id": "0x48718e7bd5fd30fd:0x9acbbf4d84e5ca8c",
+"lat": 51.45201,
+"lon": -2.58931,
+"addr": "12 St Thomas Street, Redcliffe",
+"pc": "BS1 6JJ",
+"src": "C"
 },
 {
 "n": "The Upton",
